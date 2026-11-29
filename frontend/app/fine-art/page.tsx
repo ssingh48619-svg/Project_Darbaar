@@ -52,10 +52,10 @@ export default function FineArtPage() {
             <span>Curatorial Discipline • DARBAAR</span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-serif font-normal leading-tight">
-            Imperial Fine Art & Miniatures
+            Fine Art & Miniatures
           </h1>
           <p className="text-sm sm:text-base text-[#EAE5DC]/80 font-light leading-relaxed">
-            From the illuminated ateliers of Rajasthani royal courts to pivotal modernist sculptural milestones. DARBAAR coordinates confidential acquisition, archival provenance tracing, and museum-grade condition reports for discerning private collectors and institutions.
+            Curating authenticated Indian miniature paintings, Mughal miniature paintings, and Rajasthani miniature paintings alongside traditional Indian art and modernist masterworks. DARBAAR coordinates confidential acquisition, archival provenance tracing, and museum-grade condition reports for discerning private collectors and institutions.
           </p>
         </div>
       </section>
@@ -69,7 +69,7 @@ export default function FineArtPage() {
               Areas of Specialization
             </span>
             <h2 className="text-2xl sm:text-3xl font-serif text-[#111111] font-normal mt-1">
-              Historic Court Ateliers & Sculptural Traditions
+              Traditional Indian Art & Historic Court Ateliers
             </h2>
           </div>
 
@@ -82,7 +82,7 @@ export default function FineArtPage() {
                 <div className="lg:col-span-5 relative h-72 sm:h-84 w-full bg-[#EAE5DC] overflow-hidden border border-[#E5E5EA]">
                   <LuxuryImage
                     src={t.image}
-                    alt={t.title}
+                    alt={`${t.title} - Traditional Indian Art | DARBAAR`}
                     fallbackTitle={t.title}
                     categoryLabel={t.period}
                     fill
@@ -129,7 +129,7 @@ export default function FineArtPage() {
                   Archival Inventory
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-serif text-[#111111] font-normal mt-1">
-                  Fine Art Holdings & Live Valuations
+                  Curated Fine Art & Miniatures Inventory
                 </h2>
               </div>
               <div className="flex items-center space-x-2 bg-[#F7F5F0] border border-[#E5E5EA] px-3.5 py-1.5 rounded-xs self-start sm:self-auto">
@@ -149,7 +149,7 @@ export default function FineArtPage() {
                   <div className="relative h-64 sm:h-72 w-full bg-[#EAE5DC] overflow-hidden">
                     <LuxuryImage
                       src={asset.image}
-                      alt={asset.title}
+                      alt={`${asset.title} - Traditional Indian Paintings & Fine Art | DARBAAR`}
                       fallbackTitle={asset.title}
                       categoryLabel={asset.categoryLabel}
                       fill

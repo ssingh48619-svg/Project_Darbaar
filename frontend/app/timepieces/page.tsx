@@ -49,7 +49,7 @@ export default function TimepiecesPage() {
             <span>Haute Horlogerie • DARBAAR</span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-serif font-normal leading-tight">
-            Rare & Historical Timepieces
+            Rare Timepieces & Haute Horlogerie
           </h1>
           <p className="text-sm sm:text-base text-[#EAE5DC]/80 font-light leading-relaxed">
             Curated advisory for the world&apos;s most discerning collectors. Every horological specimen evaluated by DARBAAR undergoes rigorous physical examination in our Geneva and London vault suites, prioritizing untouched original condition and unquestioned provenance.
@@ -78,7 +78,7 @@ export default function TimepiecesPage() {
                 <div className="lg:col-span-5 relative h-72 sm:h-84 w-full bg-[#EAE5DC] overflow-hidden border border-[#E5E5EA]">
                   <LuxuryImage
                     src={c.image}
-                    alt={c.title}
+                    alt={`${c.title} - Rare Timepieces | DARBAAR`}
                     fallbackTitle={c.title}
                     categoryLabel={c.maisons}
                     fill
@@ -121,7 +121,7 @@ export default function TimepiecesPage() {
                   Archival Horological Inventory
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-serif text-[#111111] font-normal mt-1">
-                  Timepiece Specimens & Live Valuations
+                  Archival Rare Timepieces & Live Valuations
                 </h2>
               </div>
               <div className="flex items-center space-x-2 bg-[#F7F5F0] border border-[#E5E5EA] px-3.5 py-1.5 rounded-xs self-start sm:self-auto">
@@ -141,7 +141,7 @@ export default function TimepiecesPage() {
                   <div className="relative h-64 sm:h-72 w-full bg-[#EAE5DC] overflow-hidden">
                     <LuxuryImage
                       src={asset.image}
-                      alt={asset.title}
+                      alt={`${asset.title} - Rare Timepieces | DARBAAR`}
                       fallbackTitle={asset.title}
                       categoryLabel={asset.categoryLabel}
                       fill

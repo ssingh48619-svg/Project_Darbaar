@@ -38,7 +38,7 @@ export default function CollectiblesPage() {
         "Priceless lost-wax cast sacred bronzes from the Imperial Chola Dynasty alongside ceremonial toshakhana decorative heirlooms, huqqa bases in bidriware, and rock crystal cups from courtly treasuries.",
       focus: "Utsava Murti temple procession bronzes, royal treasury silver, and bidriware masterworks.",
       protocols: "Thermoluminescence core testing, XRF copper alloy metallurgy report, and international cultural property title clearance.",
-      image: "https://upload.wikimedia.org/wikipedia/commons/d/d8/75_-_Mus%C3%A9e_Rodin_-_%C3%88ve_au_rocher%2C_grand_mod%C3%A8le_%E2%80%93_Auguste_Rodin.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/b/bf/Shiva_as_the_Lord_of_Dance_LACMA_edit.jpg",
     },
   ];
 
@@ -81,7 +81,7 @@ export default function CollectiblesPage() {
                 <div className="lg:col-span-5 relative h-72 sm:h-84 w-full bg-[#EAE5DC] overflow-hidden border border-[#E5E5EA]">
                   <LuxuryImage
                     src={t.image}
-                    alt={t.title}
+                    alt={`${t.title} - Antique & Heritage Collectibles | DARBAAR`}
                     fallbackTitle={t.title}
                     categoryLabel={t.period}
                     fill
@@ -128,7 +128,7 @@ export default function CollectiblesPage() {
                   Archival Heritage Inventory
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-serif text-[#111111] font-normal mt-1">
-                  Royal Regalia & Toshakhana Holdings
+                  Antique & Heritage Collectibles Inventory
                 </h2>
               </div>
               <div className="flex items-center space-x-2 bg-[#F7F5F0] border border-[#E5E5EA] px-3.5 py-1.5 rounded-xs self-start sm:self-auto">
@@ -148,7 +148,7 @@ export default function CollectiblesPage() {
                   <div className="relative h-64 sm:h-72 w-full bg-[#EAE5DC] overflow-hidden">
                     <LuxuryImage
                       src={asset.image}
-                      alt={asset.title}
+                      alt={`${asset.title} - Antique & Heritage Collectibles | DARBAAR`}
                       fallbackTitle={asset.title}
                       categoryLabel={asset.categoryLabel}
                       fill
