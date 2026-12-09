@@ -8,10 +8,11 @@
   --color-warm-ivory: #F7F5F0;
   --color-gallery-stone: #EAE5DC;
   --color-charcoal: #111111;
-  --color-secondary-text: #686868;
+  --color-secondary-text: #5A5A5A;
   --color-border-subtle: #E5E5EA;
-  --color-gold: #A68A55;
-  --color-gold-hover: #8C7243;
+  --color-gold: #745B2D;
+  --color-gold-decorative: #A68A55;
+  --color-gold-hover: #5E4822;
   --color-gold-light: #C4AC79;
   --color-gold-subtle: #F6F2EA;
   --color-heritage-green: #263A31;
@@ -47,13 +48,60 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Prevent iOS Safari zoom-in on form inputs & improve mobile touch ergonomics */
-@media (max-width: 639px) {
+/* Prevent iOS Safari zoom-in on form inputs (<16px) */
+@media (max-width: 767px) {
   input:not([type="checkbox"]):not([type="radio"]),
   select,
   textarea {
     font-size: 16px !important;
   }
+}
+
+/* Visible keyboard focus ring for WCAG accessibility */
+:focus-visible {
+  outline: 2px solid #A68A55;
+  outline-offset: 2px;
+}
+
+/* Skip to main content link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 12px 18px;
+  background-color: #263A31;
+  color: #F7F5F0;
+  border: 1px solid #C4AC79;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Standard container & long heading wrapping */
+.darbaar-container {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 5vw, 64px);
+}
+
+.darbaar-balance {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* Anchor scroll-margin matching sticky header height */
+[id="collection"],
+[id="valuations"],
+[id="curated-collection"],
+[id="curated-specimens"] {
+  scroll-margin-top: 96px;
 }
 
 ::selection {
@@ -85,9 +133,25 @@ body {
   filter: saturate(0.86) contrast(1.04) sepia(0.11);
 }
 
+/* Light-mode WCAG AA contrast upgrade for muted gold / secondary text */
+html:not(.dark) .text-\[\#A68A55\],
+html:not(.dark) .text-\[\#8C7243\] {
+  color: #745B2D;
+}
+
+html:not(.dark) .text-\[\#686868\] {
+  color: #555555;
+}
+
+/* Dark green section gold eyebrow readability */
+.bg-\[\#263A31\] .text-\[\#A68A55\],
+.bg-\[\#1B2A23\] .text-\[\#A68A55\],
+footer .text-\[\#A68A55\] {
+  color: #D2BC89 !important;
+}
+
 /* ============================================================
-   DARBAAR NOCTURNE VAULT — BESPOKE ROYAL DARK MODE
-   (Refined, Velvet Obsidian & Warm Antique Parchment — Non-AI)
+   DARBAAR NOCTURNE VAULT — WCAG AA/AAA DARK MODE
    ============================================================ */
 html.dark {
   color-scheme: dark;
@@ -101,11 +165,10 @@ html.dark body {
 }
 
 html.dark ::selection {
-  background-color: #A68A55;
+  background-color: #C4AC79;
   color: #0E1210;
 }
 
-/* Dark scrollbar */
 html.dark ::-webkit-scrollbar-thumb {
   background: #2D3730;
 }
@@ -114,21 +177,27 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   background: #C4AC79;
 }
 
-/* Header & Navigation in Dark Mode */
 html.dark header {
   background-color: rgba(14, 18, 16, 0.95) !important;
-  border-color: #222B24 !important;
+  border-color: #242E27 !important;
+}
+
+html.dark footer {
+  background-color: #0B100E !important;
 }
 
 /* Surfaces and Canvas Backgrounds */
 html.dark .bg-white,
+html.dark .bg-\[\#FFFFFF\],
 html.dark .bg-white\/98,
 html.dark .bg-white\/95,
-html.dark .bg-white\/90 {
+html.dark .bg-white\/90,
+html.dark .bg-white\/60 {
   background-color: #141916 !important;
 }
 
-html.dark .bg-\[\#F7F5F0\] {
+html.dark .bg-\[\#F7F5F0\],
+html.dark .bg-\[\#F7F5F0\]\/60 {
   background-color: #0E1210 !important;
 }
 
@@ -140,18 +209,19 @@ html.dark .bg-\[\#F6F2EA\] {
   background-color: #171E19 !important;
 }
 
-/* Borders in Dark Mode (Antique Muted Bronze/Ebony) */
+/* Borders in Dark Mode */
 html.dark .border-\[\#E5E5EA\],
 html.dark .border-\[\#E5E5EA\]\/60,
+html.dark .border-\[\#E5E5EA\]\/70,
 html.dark .border-\[\#E5E5EA\]\/40 {
-  border-color: #242E27 !important;
+  border-color: #26312A !important;
 }
 
 html.dark .border-\[\#1B2A23\] {
-  border-color: #16221C !important;
+  border-color: #1C2B24 !important;
 }
 
-/* Typography in Dark Mode (WCAG AAA contrast, warm ivory & accessible stone) */
+/* Typography in Dark Mode (WCAG AA/AAA) */
 html.dark .text-\[\#111111\],
 html.dark h1.text-\[\#111111\],
 html.dark h2.text-\[\#111111\],
@@ -165,31 +235,50 @@ html.dark .text-\[\#5A5A5A\] {
   color: #B4AEA3 !important;
 }
 
-/* Dark mode footer surface — deep green/obsidian charcoal instead of pure #000000 */
-html.dark footer {
-  background-color: #0B100E !important;
+html.dark .text-\[\#263A31\] {
+  color: #B9D0C3 !important;
 }
 
-/* Interactive States & Hovers */
-html.dark .hover\:bg-\[\#F7F5F0\]:hover {
-  background-color: #1A221D !important;
+html.dark .text-\[\#745B2D\],
+html.dark .text-\[\#8C7243\],
+html.dark .text-\[\#A68A55\] {
+  color: #D2BC89 !important;
 }
 
-html.dark .hover\:bg-white:hover {
-  background-color: #1E2721 !important;
+/* Preserve dark charcoal ink on light/gold buttons in dark mode */
+html.dark .bg-\[\#C4AC79\],
+html.dark .bg-\[\#C4AC79\] * {
+  color: #111111 !important;
 }
 
-html.dark .hover\:text-\[\#111111\]:hover {
-  color: #FFFFFF !important;
+html.dark button.bg-\[\#F7F5F0\],
+html.dark a.bg-\[\#F7F5F0\] {
+  background-color: #EDE8DF !important;
+  color: #111111 !important;
 }
 
-/* Form Inputs & Textareas */
+/* Interactive States & Hovers (only when hover is supported) */
+@media (hover: hover) {
+  html.dark .hover\:bg-\[\#F7F5F0\]:hover {
+    background-color: #1A221D !important;
+  }
+
+  html.dark .hover\:bg-white:hover {
+    background-color: #1E2721 !important;
+  }
+
+  html.dark .hover\:text-\[\#111111\]:hover {
+    color: #FFFFFF !important;
+  }
+}
+
+/* Form Inputs & Textareas in Dark Mode */
 html.dark input,
 html.dark textarea,
 html.dark select {
   background-color: #111513 !important;
   color: #EDE8DF !important;
-  border-color: #29342C !important;
+  border-color: #2D3830 !important;
 }
 
 html.dark input:focus,
@@ -198,7 +287,6 @@ html.dark select:focus {
   border-color: #C4AC79 !important;
 }
 
-/* Shadow refinement in Nocturne Mode */
 html.dark .shadow-xl,
 html.dark .shadow-2xl,
 html.dark .shadow-lg,
@@ -206,7 +294,6 @@ html.dark .shadow-md {
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65) !important;
 }
 
-/* Ensure CTA buttons and badges remain crisp */
 html.dark .bg-\[\#263A31\] {
   background-color: #18261F !important;
 }
@@ -227,14 +314,14 @@ html.lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
 
-/* Subtle Film Grain Overlay (SVG fractalNoise, GPU-friendly, zero external asset) */
+/* Lightweight static 64x64 PNG noise grain overlay */
 .darbaar-film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-image: url("/images/grain.png");
   background-repeat: repeat;
-  background-size: 180px 180px;
+  background-size: 64px 64px;
 }
 
-/* Slow Gold Underline Sweep on Hover (cubic-bezier(0.22, 1, 0.36, 1)) */
+/* Slow Gold Underline Sweep on Hover (desktop hover-capable only) */
 .darbaar-gold-sweep {
   position: relative;
 }
@@ -253,12 +340,6 @@ html.lenis.lenis-smooth {
   pointer-events: none;
 }
 
-.darbaar-gold-sweep:hover::after,
-.darbaar-gold-sweep:focus-visible::after {
-  transform: scaleX(1);
-}
-
-/* Hairline Gold Border Draw Around Cards on Hover */
 .darbaar-hairline-edge-x {
   transform: scaleX(0);
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
@@ -269,12 +350,19 @@ html.lenis.lenis-smooth {
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.group:hover .darbaar-hairline-edge-x {
-  transform: scaleX(1);
-}
+@media (hover: hover) {
+  .darbaar-gold-sweep:hover::after,
+  .darbaar-gold-sweep:focus-visible::after {
+    transform: scaleX(1);
+  }
 
-.group:hover .darbaar-hairline-edge-y {
-  transform: scaleY(1);
+  .group:hover .darbaar-hairline-edge-x {
+    transform: scaleX(1);
+  }
+
+  .group:hover .darbaar-hairline-edge-y {
+    transform: scaleY(1);
+  }
 }
 
 /* Outlined Numeral Base for Advisory Section */

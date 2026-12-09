@@ -66,8 +66,12 @@ export const darbaarApi = {
 
   // Curated Assets
   assets: {
-    list: (params?: Record<string, string>) => {
+    list: async (params?: Record<string, string>) => {
       const query = params ? `?${new URLSearchParams(params).toString()}` : "";
+      if (typeof window !== "undefined" && !process.env.NEXT_PUBLIC_API_URL) {
+        const res = await fetch(`/api/assets${query}`, { cache: "no-store" });
+        return res.json() as Promise<{ success: boolean; count: number; assets: any[] }>;
+      }
       return request<{ success: boolean; count: number; assets: any[] }>(`/assets${query}`);
     },
     getById: (id: string) =>

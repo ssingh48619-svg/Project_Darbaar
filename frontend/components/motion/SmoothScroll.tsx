@@ -8,10 +8,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ensureGsapPlugins, useReducedMotion, scheduleScrollTriggerRefresh } from "@/lib/motion";
 import { useDarbaar } from "@/features/context/DarbaarContext";
 
-// Tweakable SmoothScroll constants
+// Tweakable SmoothScroll constants (Desktop pointer:fine + >=1024px only)
 const LENIS_LERP = 0.08;
 const LENIS_WHEEL_MULTIPLIER = 0.9;
-const LENIS_TOUCH_MULTIPLIER = 1.0;
 
 export function SmoothScroll() {
   const pathname = usePathname();
@@ -22,22 +21,25 @@ export function SmoothScroll() {
   useEffect(() => {
     ensureGsapPlugins();
 
-    // Respect prefers-reduced-motion: disable Lenis smooth scrolling
-    if (reducedMotion) {
+    const isDesktopPointer =
+      typeof window !== "undefined" &&
+      window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
+
+    // Disable Lenis on reduced-motion, touch devices, and < 1024px viewports
+    if (reducedMotion || !isDesktopPointer) {
       document.documentElement.classList.remove("lenis", "lenis-smooth");
-      return;
+      const handleLoad = () => scheduleScrollTriggerRefresh(120);
+      window.addEventListener("load", handleLoad);
+      return () => window.removeEventListener("load", handleLoad);
     }
 
     const lenis = new Lenis({
       lerp: LENIS_LERP,
       smoothWheel: true,
       wheelMultiplier: LENIS_WHEEL_MULTIPLIER,
-      touchMultiplier: LENIS_TOUCH_MULTIPLIER,
     });
 
     lenisRef.current = lenis;
-
-    // Sync Lenis scroll events with GSAP ScrollTrigger
     lenis.on("scroll", ScrollTrigger.update);
 
     const tick = (time: number) => {
@@ -50,13 +52,21 @@ export function SmoothScroll() {
     const handleLoad = () => scheduleScrollTriggerRefresh(100);
     window.addEventListener("load", handleLoad);
 
-    // Refresh ScrollTrigger once fonts finish loading
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => scheduleScrollTriggerRefresh(80));
     }
 
+    // Listen to drawer open/close events to stop/start Lenis smoothly
+    const onDrawerToggle = (e: Event) => {
+      const open = (e as CustomEvent<boolean>).detail;
+      if (open) lenis.stop();
+      else lenis.start();
+    };
+    window.addEventListener("darbaar:drawer", onDrawerToggle);
+
     return () => {
       window.removeEventListener("load", handleLoad);
+      window.removeEventListener("darbaar:drawer", onDrawerToggle);
       gsap.ticker.remove(tick);
       lenis.off("scroll", ScrollTrigger.update);
       lenis.destroy();
@@ -75,7 +85,7 @@ export function SmoothScroll() {
     }
   }, [specimenAsset, inquiryOpen, searchOpen]);
 
-  // Reset scroll position and refresh ScrollTrigger after page transition completes
+  // Reset scroll position and refresh ScrollTrigger after route transition completes
   useEffect(() => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });

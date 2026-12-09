@@ -20,6 +20,8 @@ export function Preloader() {
 
   useEffect(() => {
     if (typeof window === "undefined" || reducedMotion) return;
+    // Skip blocking preloader on small mobile viewports to protect mobile LCP/Speed Index
+    if (!window.matchMedia("(min-width: 768px)").matches) return;
     try {
       if (sessionStorage.getItem(PRELOADER_SESSION_KEY)) return;
       sessionStorage.setItem(PRELOADER_SESSION_KEY, "1");

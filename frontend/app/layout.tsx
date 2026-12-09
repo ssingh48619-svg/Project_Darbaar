@@ -36,23 +36,24 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://project-darbaar.ve
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
   themeColor: "#263A31",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "DARBAAR | Where Heritage Meets Rarity — Global Luxury House of Fine Art & Rare Timepieces",
-    template: "%s | DARBAAR Sovereign Luxury House",
+    default: "DARBAAR | Fine Art, Rare Timepieces & Collectibles",
+    template: "%s | DARBAAR",
   },
   description:
-    "Sovereign house curating rare vintage timepieces, classical & modern Indian fine art, Mughal antiquities, and heirloom collectible assets. Private treaty sales, archival provenance stewardship, and museum-grade condition scorecards for discerning collectors.",
+    "Private advisory for rare vintage timepieces, Indian fine art, and historic collectibles—backed by verifiable provenance and independent reports.",
   applicationName: "DARBAAR",
-  authors: [{ name: "DARBAAR Curatorial Directorate & Sovereign Advisory" }],
+  authors: [{ name: "DARBAAR Advisory" }],
   generator: "Next.js",
   referrer: "origin-when-cross-origin",
-  creator: "DARBAAR Curatorial Directorate",
-  publisher: "DARBAAR Luxury Holdings",
+  creator: "DARBAAR",
+  publisher: "DARBAAR",
   formatDetection: {
     email: false,
     address: false,
@@ -66,11 +67,11 @@ export const metadata: Metadata = {
     apple: "/favicon.svg",
   },
   openGraph: {
-    title: "DARBAAR | Where Heritage Meets Rarity — Global Luxury House",
+    title: "DARBAAR | Fine Art, Rare Timepieces & Collectibles",
     description:
-      "A Global House of Fine Art, Rare Timepieces and Collectible Assets. Inspired by India's royal courts and the discretion of international private auction houses.",
+      "Private advisory for rare vintage timepieces, Indian fine art, and historic collectibles—backed by verifiable provenance and independent reports.",
     url: BASE_URL,
-    siteName: "DARBAAR Sovereign Luxury House",
+    siteName: "DARBAAR",
     images: [
       {
         url: "/og-darbaar.png",
@@ -84,11 +85,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DARBAAR | Where Heritage Meets Rarity — Global Luxury House",
+    title: "DARBAAR | Fine Art, Rare Timepieces & Collectibles",
     description:
-      "Discreet private acquisitions, museum-standard condition assessments, and archival provenance stewardship for exceptional fine art, rare horology, and heirloom assets.",
+      "Private advisory for rare vintage timepieces, Indian fine art, and historic collectibles—backed by verifiable provenance and independent reports.",
     images: ["/og-darbaar.png"],
-    creator: "@DarbaarLuxury",
   },
   robots: {
     index: true,
@@ -189,6 +189,9 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-white text-[#111111] font-sans selection:bg-[#263A31] selection:text-[#F7F5F0]">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <DarbaarProvider>
           <Preloader />
           <SmoothScroll />
@@ -196,7 +199,7 @@ export default function RootLayout({
           <FilmGrain />
           <CustomCursor />
           <Header />
-          <main className="flex-grow">
+          <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none">
             <PageTransition>{children}</PageTransition>
           </main>
           <Footer />

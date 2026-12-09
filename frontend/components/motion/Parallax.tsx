@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ensureGsapPlugins, useReducedMotion } from "@/lib/motion";
 
-// Tweakable Parallax constants
+// Tweakable Parallax constants (Desktop pointer:fine >= 1024px only)
 const DEFAULT_FROM_Y_PERCENT = 0;
 const DEFAULT_TO_Y_PERCENT = 15;
 
@@ -37,7 +37,9 @@ export function Parallax({
     const inner = innerRef.current;
     if (!wrapper || !inner || reducedMotion) return;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 1024px) and (pointer: fine)", () => {
       gsap.fromTo(
         inner,
         { yPercent: fromYPercent },
@@ -52,9 +54,9 @@ export function Parallax({
           },
         }
       );
-    }, wrapperRef);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, [fromYPercent, toYPercent, scrub, start, end, reducedMotion]);
 
   return (
