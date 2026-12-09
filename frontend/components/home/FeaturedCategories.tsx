@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
 import { LuxuryImage } from "@/components/LuxuryImage";
-import { Reveal } from "@/components/motion";
+import { HairlineRule, Reveal, SplitLines } from "@/components/motion";
 import {
+  DARBAAR_APERTURE_DURATION,
   DARBAAR_EASE,
   DARBAAR_REDUCED_DURATION,
   ensureGsapPlugins,
@@ -14,9 +16,9 @@ import {
 } from "@/lib/motion";
 
 // Tweakable Featured Categories Motion Constants
-const CARD_STAGGER = 0.16;
-const CLIP_REVEAL_DURATION = 1.15;
-const IMAGE_SCALE_START = 1.2;
+const CARD_STAGGER = 0.14;
+const CLIP_REVEAL_DURATION = DARBAAR_APERTURE_DURATION;
+const IMAGE_SCALE_START = 1.12;
 const TRIGGER_START = "top 82%";
 
 export function FeaturedCategories() {
@@ -53,17 +55,18 @@ export function FeaturedCategories() {
     },
   ];
 
-  useEffect(() => {
-    ensureGsapPlugins();
-    const grid = gridRef.current;
-    if (!grid) return;
+  useGSAP(
+    () => {
+      ensureGsapPlugins();
+      const grid = gridRef.current;
+      if (!grid) return;
 
-    const mm = gsap.matchMedia();
-    const cards = grid.querySelectorAll<HTMLElement>("[data-pillar-card]");
-    const imageFrames = grid.querySelectorAll<HTMLElement>("[data-pillar-img-scale]");
+      const mm = gsap.matchMedia();
+      const cards = grid.querySelectorAll<HTMLElement>("[data-pillar-card]");
+      const frames = grid.querySelectorAll<HTMLElement>("[data-pillar-frame]");
+      const imageScales = grid.querySelectorAll<HTMLElement>("[data-pillar-img-scale]");
 
-    if (reducedMotion) {
-      const ctx = gsap.context(() => {
+      if (reducedMotion) {
         gsap.fromTo(
           cards,
           { opacity: 0 },
@@ -75,90 +78,123 @@ export function FeaturedCategories() {
             scrollTrigger: { trigger: grid, start: TRIGGER_START, once: true },
           }
         );
-      }, gridRef);
-      return () => ctx.revert();
-    }
+        return;
+      }
 
-    // Desktop (hover-capable pointer): clip-path reveal + inner image scale 1.2 -> 1
-    mm.add("(min-width: 1024px) and (pointer: fine)", () => {
-      gsap.fromTo(
-        cards,
-        { clipPath: "inset(100% 0% 0% 0%)", opacity: 0 },
-        {
-          clipPath: "inset(0% 0% 0% 0%)",
-          opacity: 1,
-          duration: CLIP_REVEAL_DURATION,
-          stagger: CARD_STAGGER,
-          ease: DARBAAR_EASE,
-          clearProps: "clipPath",
-          scrollTrigger: { trigger: grid, start: TRIGGER_START, once: true },
-        }
-      );
-
-      gsap.fromTo(
-        imageFrames,
-        { scale: IMAGE_SCALE_START },
-        {
-          scale: 1,
-          duration: CLIP_REVEAL_DURATION + 0.15,
-          stagger: CARD_STAGGER,
-          ease: DARBAAR_EASE,
-          clearProps: "transform",
-          scrollTrigger: { trigger: grid, start: TRIGGER_START, once: true },
-        }
-      );
-    });
-
-    // Mobile & Tablet / Touch: simple fade-up instead of clip-path
-    mm.add("(max-width: 1023px), (pointer: coarse)", () => {
-      cards.forEach((card) => {
+      // Desktop (>= 768px): Camera Aperture clip-path reveal + inner scale + editorial asymmetric parallax
+      mm.add("(min-width: 768px)", () => {
         gsap.fromTo(
-          card,
-          { opacity: 0, y: 24 },
+          frames,
+          { clipPath: "inset(10% 10% 10% 10%)", opacity: 0.4 },
           {
+            clipPath: "inset(0% 0% 0% 0%)",
             opacity: 1,
-            y: 0,
-            duration: 0.95,
+            duration: CLIP_REVEAL_DURATION,
+            stagger: CARD_STAGGER,
+            ease: DARBAAR_EASE,
+            clearProps: "clipPath",
+            scrollTrigger: { trigger: grid, start: TRIGGER_START, once: true },
+          }
+        );
+
+        gsap.fromTo(
+          imageScales,
+          { scale: IMAGE_SCALE_START },
+          {
+            scale: 1,
+            duration: CLIP_REVEAL_DURATION + 0.1,
+            stagger: CARD_STAGGER,
             ease: DARBAAR_EASE,
             clearProps: "transform",
-            scrollTrigger: { trigger: card, start: "top 88%", once: true },
+            scrollTrigger: { trigger: grid, start: TRIGGER_START, once: true },
           }
         );
       });
-    });
 
-    return () => mm.revert();
-  }, [reducedMotion]);
+      // Staggered vertical velocity drift on desktop columns with fine pointer
+      mm.add("(min-width: 1024px) and (pointer: fine)", () => {
+        cards.forEach((card, idx) => {
+          const offsetY = idx === 1 ? 5 : -5;
+          gsap.fromTo(
+            card,
+            { yPercent: -offsetY },
+            {
+              yPercent: offsetY,
+              ease: "none",
+              scrollTrigger: {
+                trigger: grid,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1.2,
+              },
+            }
+          );
+        });
+      });
+
+      // Mobile (< 768px): simple fade-up instead of clip-path or parallax
+      mm.add("(max-width: 767px)", () => {
+        cards.forEach((card) => {
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: 20 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.85,
+              ease: DARBAAR_EASE,
+              clearProps: "transform",
+              scrollTrigger: { trigger: card, start: "top 88%", once: true },
+            }
+          );
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: gridRef, dependencies: [reducedMotion] }
+  );
 
   return (
-    <section className="py-20 sm:py-32 lg:py-36 bg-white border-b border-[#E5E5EA] overflow-x-hidden">
+    <section
+      data-chamber="II"
+      className="py-20 sm:py-32 lg:py-36 bg-white border-b border-[#E5E5EA] overflow-x-hidden"
+    >
       <div className="darbaar-container">
         {/* Section Header */}
-        <Reveal direction="up" duration={1.0}>
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 border-b border-[#E5E5EA] pb-6">
+        <div className="mb-12 sm:mb-16 space-y-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
-              <span className="text-xs uppercase tracking-[0.25em] text-[#8C7243] font-semibold block">
-                Curated Fields of Excellence
-              </span>
-              <h2 className="text-[clamp(1.85rem,3.6vw,3.15rem)] font-serif text-[#111111] font-normal leading-tight">
-                Three Pillars of Enduring Rarity
-              </h2>
+              <Reveal direction="up" duration={0.9}>
+                <span className="text-xs uppercase tracking-[0.25em] text-[#8C7243] font-semibold block">
+                  Curated Fields of Excellence
+                </span>
+              </Reveal>
+              <SplitLines
+                as="h2"
+                lines={[{ text: "Three Pillars of Enduring Rarity" }]}
+                className="text-[clamp(1.85rem,3.6vw,3.15rem)] font-serif text-[#111111] font-normal leading-tight"
+              />
             </div>
-            <p className="text-xs sm:text-sm text-[#5A5A5A] max-w-[52ch] font-light mt-4 md:mt-0 leading-relaxed">
-              Every object we place satisfies strict historical integrity, verifiable provenance, and enduring aesthetic merit.
-            </p>
+            <Reveal direction="up" delay={0.12} duration={0.95}>
+              <p className="text-xs sm:text-sm text-[#5A5A5A] max-w-[52ch] font-light leading-relaxed">
+                Every object we place satisfies strict historical integrity, verifiable provenance, and enduring aesthetic merit.
+              </p>
+            </Reveal>
           </div>
-        </Reveal>
+          <HairlineRule className="w-full h-[1px] bg-[#E5E5EA]" />
+        </div>
 
-        {/* 3 Categories Grid */}
-        <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        {/* 3 Categories Editorial Staggered Grid */}
+        <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:items-start">
           {categories.map((cat, idx) => (
             <Link
               key={idx}
               href={cat.link}
               data-pillar-card=""
-              data-cursor="view"
-              className="group relative block min-w-0 bg-[#F7F5F0] border border-[#E5E5EA] overflow-hidden transition-colors duration-500"
+              className={`group relative block min-w-0 bg-[#F7F5F0] border border-[#E5E5EA] overflow-hidden transition-colors duration-500 ${
+                idx === 1 ? "lg:mt-8" : ""
+              }`}
             >
               {/* Animated Gold Hairline Border Edges on Hover */}
               <span
@@ -178,8 +214,12 @@ export function FeaturedCategories() {
                 className="darbaar-hairline-edge-y pointer-events-none absolute top-0 left-0 bottom-0 w-[1px] bg-[#A68A55] origin-bottom z-20"
               />
 
-              {/* Image Frame */}
-              <div className="relative h-60 sm:h-72 md:h-80 w-full overflow-hidden bg-[#1B2A23]">
+              {/* Image Frame (Aperture Reveal + Loupe Target) */}
+              <div
+                data-pillar-frame=""
+                data-cursor="inspect"
+                className="relative h-60 sm:h-72 md:h-80 w-full overflow-hidden bg-[#1B2A23]"
+              >
                 <div
                   data-pillar-img-scale=""
                   className="relative w-full h-full will-change-transform"
@@ -219,7 +259,9 @@ export function FeaturedCategories() {
                 </p>
 
                 <div className="darbaar-gold-sweep min-h-[44px] pt-2 pb-1 flex items-center justify-between text-xs uppercase tracking-[0.18em] text-[#263A31] font-medium group-hover:text-[#A68A55] transition-colors duration-500">
-                  <span>Consult Department</span>
+                  <span className="darbaar-text-roll" data-roll="Consult Department">
+                    <span>Consult Department</span>
+                  </span>
                   <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-500" />
                 </div>
               </div>

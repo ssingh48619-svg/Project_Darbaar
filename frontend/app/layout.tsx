@@ -29,6 +29,7 @@ import {
   CustomCursor,
   Preloader,
   PageTransition,
+  ArchivalScrollIndex,
 } from "@/components/motion";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://project-darbaar.vercel.app";
@@ -198,6 +199,7 @@ export default function RootLayout({
           <ScrollProgress />
           <FilmGrain />
           <CustomCursor />
+          <ArchivalScrollIndex />
           <Header />
           <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none">
             <PageTransition>{children}</PageTransition>

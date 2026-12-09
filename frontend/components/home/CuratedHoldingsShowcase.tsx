@@ -6,7 +6,14 @@ import { ShieldCheck, Eye, ArrowRight, ArrowUpRight, Scale } from "lucide-react"
 import { useDarbaar } from "@/features/context/DarbaarContext";
 import { CURRENCIES } from "@/lib/currency";
 import { LuxuryImage } from "@/components/LuxuryImage";
-import { MagneticButton, Reveal } from "@/components/motion";
+import {
+  ApertureReveal,
+  HairlineRule,
+  MagneticButton,
+  Parallax,
+  Reveal,
+  SplitLines,
+} from "@/components/motion";
 
 export function CuratedHoldingsShowcase() {
   const { assets, formatRange, currency, openSpecimenModal, openInquiryModal } = useDarbaar();
@@ -18,15 +25,19 @@ export function CuratedHoldingsShowcase() {
     <section id="curated-specimens" className="py-20 sm:py-32 lg:py-36 bg-white border-b border-[#E5E5EA] overflow-x-hidden">
       <div className="darbaar-container space-y-12 sm:space-y-14">
         {/* Section Header */}
-        <Reveal direction="up" duration={1.0}>
-          <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-[#E5E5EA] pb-6 gap-5 sm:gap-6">
+        <div className="space-y-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
             <div className="space-y-2 min-w-0">
-              <h2 className="text-[clamp(1.85rem,3.6vw,3.15rem)] font-serif text-[#111111] font-normal leading-tight">
-                Curated Masterpieces & Rare Holdings
-              </h2>
-              <p className="text-xs sm:text-sm text-[#5A5A5A] font-light max-w-[65ch] leading-relaxed">
-                Every specimen is preserved under strict museum conservation guidelines, authenticated via laboratory spectrometry, and inscribed into the DARBAAR archival registry.
-              </p>
+              <SplitLines
+                as="h2"
+                lines={[{ text: "Curated Masterpieces & Rare Holdings" }]}
+                className="text-[clamp(1.85rem,3.6vw,3.15rem)] font-serif text-[#111111] font-normal leading-tight"
+              />
+              <Reveal direction="up" delay={0.1} duration={0.9}>
+                <p className="text-xs sm:text-sm text-[#5A5A5A] font-light max-w-[65ch] leading-relaxed">
+                  Every specimen is preserved under strict museum conservation guidelines, authenticated via laboratory spectrometry, and inscribed into the DARBAAR archival registry.
+                </p>
+              </Reveal>
             </div>
 
             {/* Active Valuation Currency Pill */}
@@ -40,7 +51,8 @@ export function CuratedHoldingsShowcase() {
               </div>
             </div>
           </div>
-        </Reveal>
+          <HairlineRule className="w-full h-[1px] bg-[#E5E5EA]" />
+        </div>
 
         {/* Specimen Cards Grid or Authentic Empty State */}
         {specimens.length === 0 ? (
@@ -61,32 +73,46 @@ export function CuratedHoldingsShowcase() {
               </p>
             </div>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => openInquiryModal()}
-                className="min-h-[44px] inline-flex items-center justify-center space-x-2 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] px-6 py-3 transition-colors"
-              >
-                <span>Initiate Private Mandate</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#C4AC79]" />
-              </button>
+              <MagneticButton>
+                <button
+                  type="button"
+                  onClick={() => openInquiryModal()}
+                  className="min-h-[44px] inline-flex items-center justify-center space-x-2 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] px-6 py-3 transition-colors"
+                >
+                  <span className="darbaar-text-roll" data-roll="Initiate Private Mandate">
+                    <span>Initiate Private Mandate</span>
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#C4AC79]" />
+                </button>
+              </MagneticButton>
               <Link
                 href="/sell"
                 className="min-h-[44px] inline-flex items-center justify-center space-x-2 text-xs uppercase tracking-[0.2em] font-medium text-[#263A31] bg-white border border-[#263A31] hover:bg-[#F7F5F0] px-6 py-3 transition-colors"
               >
-                <span>Consign an Heirloom</span>
+                <span className="darbaar-text-roll" data-roll="Consign an Heirloom">
+                  <span>Consign an Heirloom</span>
+                </span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {specimens.map((asset) => (
-              <div
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:items-start">
+            {specimens.map((asset, sIdx) => (
+              <Parallax
                 key={asset.id}
-                className="min-w-0 bg-[#F7F5F0] border border-[#E5E5EA] overflow-hidden flex flex-col justify-between group hover:border-[#A68A55] transition-all duration-300 shadow-xs"
+                fromYPercent={sIdx % 3 === 1 ? -5 : 5}
+                toYPercent={sIdx % 3 === 1 ? 5 : -5}
+                scrub={1.2}
+                className={sIdx % 3 === 1 ? "lg:mt-8" : ""}
               >
-                {/* Image Frame */}
-                <div className="relative h-56 sm:h-72 w-full bg-[#EAE5DC] overflow-hidden">
+                <div className="min-w-0 bg-[#F7F5F0] border border-[#E5E5EA] overflow-hidden flex flex-col justify-between group hover:border-[#A68A55] transition-all duration-300 shadow-xs">
+                  {/* Image Frame (Aperture Reveal + Collector Loupe Target) */}
+                  <ApertureReveal delay={(sIdx % 3) * 0.1}>
+                    <div
+                      data-cursor="inspect"
+                      className="relative h-56 sm:h-72 w-full bg-[#1B2A23] overflow-hidden"
+                    >
                   <LuxuryImage
                     src={asset.image}
                     alt={asset.title}
@@ -103,6 +129,7 @@ export function CuratedHoldingsShowcase() {
                     {asset.referenceNumber}
                   </div>
                 </div>
+                </ApertureReveal>
 
                 {/* Card Body */}
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
@@ -143,14 +170,17 @@ export function CuratedHoldingsShowcase() {
                       <button
                         type="button"
                         onClick={() => openInquiryModal(asset)}
-                        className="w-full text-center py-2 text-[10px] uppercase tracking-[0.16em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
+                        className="w-full min-h-[44px] text-center py-2 text-[10px] uppercase tracking-[0.16em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
                       >
-                        Inquire
+                        <span className="darbaar-text-roll" data-roll="Inquire">
+                          <span>Inquire</span>
+                        </span>
                       </button>
                     </div>
                   </div>
                 </div>
-              </div>
+                </div>
+              </Parallax>
             ))}
           </div>
         )}
@@ -162,7 +192,9 @@ export function CuratedHoldingsShowcase() {
               href="/marketplace"
               className="darbaar-gold-sweep w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center space-x-2 px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors duration-500 shadow-sm"
             >
-              <span>See what&apos;s coming</span>
+              <span className="darbaar-text-roll" data-roll="See what's coming">
+                <span>See what&apos;s coming</span>
+              </span>
               <ArrowRight className="w-3.5 h-3.5 text-[#C4AC79] flex-shrink-0" />
             </Link>
           </MagneticButton>

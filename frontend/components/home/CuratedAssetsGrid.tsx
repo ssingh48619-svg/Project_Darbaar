@@ -1,13 +1,14 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { ShieldCheck, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
 import { LuxuryImage } from "@/components/LuxuryImage";
-import { MagneticButton, Reveal } from "@/components/motion";
+import { HairlineRule, MagneticButton, Reveal, SplitLines } from "@/components/motion";
 import {
   DARBAAR_EASE,
   ensureGsapPlugins,
@@ -76,112 +77,130 @@ export function CuratedAssetsGrid() {
     },
   ];
 
-  // Desktop pinned split layout + scroll-driven active discipline tracking
-  useEffect(() => {
-    ensureGsapPlugins();
-    const wrapper = splitWrapperRef.current;
-    const leftStage = leftStageRef.current;
-    const rightList = rightListRef.current;
-    if (!wrapper || !leftStage || !rightList) return;
+  // Pinned Artifact Provenance Chapter + scrub-driven active chamber tracking
+  useGSAP(
+    () => {
+      ensureGsapPlugins();
+      const wrapper = splitWrapperRef.current;
+      const leftStage = leftStageRef.current;
+      const rightList = rightListRef.current;
+      if (!wrapper || !leftStage || !rightList) return;
 
-    const mm = gsap.matchMedia();
+      const mm = gsap.matchMedia();
 
-    mm.add("(min-width: 1024px) and (pointer: fine)", () => {
-      setIsDesktop(true);
+      mm.add("(min-width: 1024px) and (pointer: fine)", () => {
+        setIsDesktop(true);
+        const items = rightList.querySelectorAll<HTMLElement>("[data-discipline-step]");
 
-      const items = rightList.querySelectorAll<HTMLElement>("[data-discipline-step]");
+        if (!reducedMotion) {
+          ScrollTrigger.create({
+            trigger: wrapper,
+            start: `top ${PIN_TOP_OFFSET_PX}px`,
+            end: () =>
+              `+=${Math.max(0, rightList.offsetHeight - leftStage.offsetHeight)}`,
+            pin: ".artifact-media",
+            pinSpacing: false,
+            scrub: true,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              const count = Math.max(1, items.length);
+              const idx = Math.min(count - 1, Math.floor(self.progress * count));
+              setActiveIndex(idx);
+            },
+          });
+        } else {
+          items.forEach((item, idx) => {
+            ScrollTrigger.create({
+              trigger: item,
+              start: "top 58%",
+              end: "bottom 42%",
+              onEnter: () => setActiveIndex(idx),
+              onEnterBack: () => setActiveIndex(idx),
+            });
+          });
+        }
 
-      if (!reducedMotion) {
-        ScrollTrigger.create({
-          trigger: wrapper,
-          start: `top ${PIN_TOP_OFFSET_PX}px`,
-          end: () =>
-            `+=${Math.max(0, rightList.offsetHeight - leftStage.offsetHeight)}`,
-          pin: leftStage,
-          pinSpacing: false,
-          invalidateOnRefresh: true,
-        });
-      }
-
-      items.forEach((item, idx) => {
-        ScrollTrigger.create({
-          trigger: item,
-          start: "top 58%",
-          end: "bottom 42%",
-          onEnter: () => setActiveIndex(idx),
-          onEnterBack: () => setActiveIndex(idx),
-        });
+        return () => {
+          setIsDesktop(false);
+        };
       });
 
-      return () => {
+      mm.add("(max-width: 1023px), (pointer: coarse)", () => {
         setIsDesktop(false);
-      };
-    });
+        setActiveIndex(0);
+      });
 
-    mm.add("(max-width: 1023px)", () => {
-      setIsDesktop(false);
-      setActiveIndex(0);
-    });
+      return () => mm.revert();
+    },
+    { scope: splitWrapperRef, dependencies: [reducedMotion] }
+  );
 
-    return () => mm.revert();
-  }, [reducedMotion]);
+  // Clip-path cross-fade wipe on the pinned .artifact-media frame
+  useGSAP(
+    () => {
+      const prevIdx = prevActiveRef.current;
+      prevActiveRef.current = activeIndex;
 
-  // Clip-path cross-fade wipe on the pinned left image when active discipline changes
-  useEffect(() => {
-    const prevIdx = prevActiveRef.current;
-    prevActiveRef.current = activeIndex;
+      const nextLayer = imageLayerRefs.current[activeIndex];
+      if (!nextLayer) return;
 
-    const nextLayer = imageLayerRefs.current[activeIndex];
-    if (!nextLayer) return;
+      imageLayerRefs.current.forEach((layer, idx) => {
+        if (!layer) return;
+        if (idx === activeIndex) {
+          gsap.set(layer, { zIndex: 2 });
+        } else if (idx === prevIdx) {
+          gsap.set(layer, { zIndex: 1 });
+        } else {
+          gsap.set(layer, { zIndex: 0, opacity: 0 });
+        }
+      });
 
-    imageLayerRefs.current.forEach((layer, idx) => {
-      if (!layer) return;
-      if (idx === activeIndex) {
-        gsap.set(layer, { zIndex: 2 });
-      } else if (idx === prevIdx) {
-        gsap.set(layer, { zIndex: 1 });
-      } else {
-        gsap.set(layer, { zIndex: 0, opacity: 0 });
+      if (reducedMotion || prevIdx === activeIndex) {
+        gsap.set(nextLayer, { opacity: 1, clipPath: "inset(0% 0% 0% 0%)" });
+        return;
       }
-    });
 
-    if (reducedMotion || prevIdx === activeIndex) {
-      gsap.set(nextLayer, { opacity: 1, clipPath: "inset(0% 0% 0% 0%)" });
-      return;
-    }
-
-    gsap.fromTo(
-      nextLayer,
-      { clipPath: "inset(100% 0% 0% 0%)", opacity: 0.4 },
-      {
-        clipPath: "inset(0% 0% 0% 0%)",
-        opacity: 1,
-        duration: WIPE_DURATION,
-        ease: DARBAAR_EASE,
-        overwrite: "auto",
-      }
-    );
-  }, [activeIndex, reducedMotion]);
+      gsap.fromTo(
+        nextLayer,
+        { clipPath: "inset(10% 10% 10% 10%)", opacity: 0.45 },
+        {
+          clipPath: "inset(0% 0% 0% 0%)",
+          opacity: 1,
+          duration: WIPE_DURATION,
+          ease: DARBAAR_EASE,
+          overwrite: "auto",
+        }
+      );
+    },
+    { dependencies: [activeIndex, reducedMotion] }
+  );
 
   return (
     <section
       id="curated-collection"
+      data-chamber="III"
       className="py-20 sm:py-32 lg:py-36 bg-[#F7F5F0] border-b border-[#E5E5EA] overflow-x-hidden"
     >
       <div className="darbaar-container space-y-12 sm:space-y-16">
         {/* Section Heading */}
-        <Reveal direction="up" duration={1.0}>
-          <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-[#E5E5EA] pb-6 gap-5 sm:gap-6">
+        <div className="space-y-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
             <div className="space-y-2">
-              <span className="text-xs uppercase tracking-[0.25em] text-[#8C7243] font-semibold block">
-                Curatorial Scope & Departmental Focus
-              </span>
-              <h2 className="text-[clamp(1.85rem,3.6vw,3.15rem)] font-serif text-[#111111] font-normal leading-tight">
-                Three Curatorial Disciplines of DARBAAR
-              </h2>
-              <p className="text-xs sm:text-sm text-[#5A5A5A] font-light max-w-[65ch] leading-relaxed">
-                DARBAAR operates as a private advisory house, handling confidential due diligence and off-market sourcing across three historical disciplines.
-              </p>
+              <Reveal direction="up" duration={0.9}>
+                <span className="text-xs uppercase tracking-[0.25em] text-[#8C7243] font-semibold block">
+                  Curatorial Scope & Departmental Focus
+                </span>
+              </Reveal>
+              <SplitLines
+                as="h2"
+                lines={[{ text: "Three Curatorial Disciplines of DARBAAR" }]}
+                className="text-[clamp(1.85rem,3.6vw,3.15rem)] font-serif text-[#111111] font-normal leading-tight"
+              />
+              <Reveal direction="up" delay={0.12} duration={0.95}>
+                <p className="text-xs sm:text-sm text-[#5A5A5A] font-light max-w-[65ch] leading-relaxed">
+                  DARBAAR operates as a private advisory house, handling confidential due diligence and off-market sourcing across three historical disciplines.
+                </p>
+              </Reveal>
             </div>
 
             <MagneticButton className="w-full md:w-auto flex-shrink-0">
@@ -190,20 +209,23 @@ export function CuratedAssetsGrid() {
                 onClick={() => openInquiryModal()}
                 className="darbaar-gold-sweep w-full md:w-auto min-h-[44px] inline-flex items-center justify-center space-x-2 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] px-6 py-3 transition-colors duration-500"
               >
-                <span>Retain Advisory Desk</span>
+                <span className="darbaar-text-roll" data-roll="Retain Advisory Desk">
+                  <span>Retain Advisory Desk</span>
+                </span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#C4AC79]" />
               </button>
             </MagneticButton>
           </div>
-        </Reveal>
+          <HairlineRule className="w-full h-[1px] bg-[#E5E5EA]" />
+        </div>
 
         {/* Pinned Split Editorial Stage (Desktop) / Stacked Reveal (Mobile) */}
         <div
           ref={splitWrapperRef}
           className="bg-[#263A31] text-[#F7F5F0] border border-[#1B2A23] p-5 sm:p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start shadow-sm"
         >
-          {/* Left Pinned Visual Frame (Desktop Only) */}
-          <div ref={leftStageRef} data-cursor="view" className="hidden lg:block lg:col-span-5 min-w-0">
+          {/* Left Pinned Visual Frame (.artifact-media on Desktop Only) */}
+          <div ref={leftStageRef} data-cursor="inspect" className="artifact-media hidden lg:block lg:col-span-5 min-w-0">
             <div className="relative h-[460px] xl:h-[520px] w-full bg-[#1B2A23] overflow-hidden border border-[#344D42] shadow-xl">
               {disciplines.map((item, idx) => (
                 <div
@@ -354,7 +376,9 @@ export function CuratedAssetsGrid() {
                 onClick={() => openInquiryModal()}
                 className="darbaar-gold-sweep w-full md:w-auto min-h-[44px] px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors duration-500"
               >
-                Initiate Confidential Consultation
+                <span className="darbaar-text-roll" data-roll="Initiate Confidential Consultation">
+                  <span>Initiate Confidential Consultation</span>
+                </span>
               </button>
             </MagneticButton>
           </div>

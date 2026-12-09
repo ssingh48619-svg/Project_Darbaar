@@ -47,8 +47,8 @@ export default function AboutPage() {
 
           <div className="lg:col-span-6">
             <div
-              data-cursor="view"
-              className="relative h-[280px] sm:h-[400px] lg:h-[460px] w-full border border-[#E5E5EA] overflow-hidden bg-[#EAE5DC]"
+              data-cursor="inspect"
+              className="relative h-[280px] sm:h-[400px] lg:h-[460px] w-full border border-[#E5E5EA] overflow-hidden bg-[#1B2A23]"
             >
               <LuxuryImage
                 src="/images/editorial/udaipur-palace.jpg"
@@ -67,7 +67,7 @@ export default function AboutPage() {
         <div className="bg-[#F7F5F0] border border-[#E5E5EA] p-6 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           <div className="lg:col-span-5">
             <div
-              data-cursor="view"
+              data-cursor="inspect"
               className="relative h-[340px] sm:h-[440px] w-full bg-[#1B2A23] border border-[#E5E5EA] overflow-hidden"
             >
               <LuxuryImage

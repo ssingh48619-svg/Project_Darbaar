@@ -1,55 +1,75 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { Sparkles, ChevronRight } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
 import { LuxuryImage } from "@/components/LuxuryImage";
 import {
   CountUp,
+  HairlineRule,
   MagneticButton,
   Parallax,
   Reveal,
   SplitLines,
 } from "@/components/motion";
-import { DARBAAR_EASE, useReducedMotion } from "@/lib/motion";
+import { DARBAAR_APERTURE_DURATION, DARBAAR_EASE, ensureGsapPlugins, useReducedMotion } from "@/lib/motion";
 
 // Tweakable Hero Motion Constants
-const HERO_H1_STAGGER = 0.12;
-const HERO_H1_DURATION = 1.1;
+const HERO_H1_STAGGER = 0.11;
+const HERO_H1_DURATION = 1.25;
 const HERO_COPY_DELAY = 0.35;
-const HERO_CTA_DELAY = 0.52;
-const PALACE_INITIAL_SCALE = 1.15;
-const PALACE_SCALE_DURATION = 1.4;
+const HERO_CTA_DELAY = 0.5;
+const PALACE_INITIAL_SCALE = 1.12;
 const PALACE_PARALLAX_FROM_Y = 0;
-const PALACE_PARALLAX_TO_Y = 15;
-const WATCH_PARALLAX_FROM_Y = 10;
-const WATCH_PARALLAX_TO_Y = -18;
+const PALACE_PARALLAX_TO_Y = 12;
+const WATCH_PARALLAX_FROM_Y = 8;
+const WATCH_PARALLAX_TO_Y = -12;
 
 export function Hero() {
   const { openInquiryModal } = useDarbaar();
+  const sectionRef = useRef<HTMLElement>(null);
+  const palaceFrameRef = useRef<HTMLDivElement>(null);
   const palaceScaleRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    const el = palaceScaleRef.current;
-    if (!el || reducedMotion) return;
+  useGSAP(
+    () => {
+      ensureGsapPlugins();
+      const frameEl = palaceFrameRef.current;
+      const scaleEl = palaceScaleRef.current;
+      if (!frameEl || !scaleEl || reducedMotion) return;
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el,
-        { scale: PALACE_INITIAL_SCALE },
-        {
-          scale: 1,
-          duration: PALACE_SCALE_DURATION,
-          ease: DARBAAR_EASE,
-          clearProps: "transform",
-        }
-      );
-    }, palaceScaleRef);
+      const mm = gsap.matchMedia();
 
-    return () => ctx.revert();
-  }, [reducedMotion]);
+      mm.add("(min-width: 768px)", () => {
+        gsap.fromTo(
+          frameEl,
+          { clipPath: "inset(10% 10% 10% 10%)" },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: DARBAAR_APERTURE_DURATION,
+            ease: DARBAAR_EASE,
+            clearProps: "clipPath",
+          }
+        );
+        gsap.fromTo(
+          scaleEl,
+          { scale: PALACE_INITIAL_SCALE },
+          {
+            scale: 1,
+            duration: DARBAAR_APERTURE_DURATION + 0.1,
+            ease: DARBAAR_EASE,
+            clearProps: "transform",
+          }
+        );
+      });
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef, dependencies: [reducedMotion] }
+  );
 
   const scrollToCollection = () => {
     const el = document.getElementById("curated-collection");
@@ -59,7 +79,11 @@ export function Hero() {
   };
 
   return (
-    <section className="relative w-full min-h-[100svh] flex items-center bg-[#F7F5F0] border-b border-[#E5E5EA] overflow-hidden">
+    <section
+      ref={sectionRef}
+      data-chamber="I"
+      className="relative w-full min-h-[100svh] flex items-center bg-[#F7F5F0] border-b border-[#E5E5EA] overflow-hidden"
+    >
       {/* Decorative Subtle Royal Watermark Texture / Framing */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#263A31_1px,transparent_1px)] [background-size:24px_24px]"></div>
 
@@ -121,7 +145,9 @@ export function Hero() {
                     onClick={scrollToCollection}
                     className="darbaar-gold-sweep w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center px-7 sm:px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] border border-[#263A31] shadow-sm hover:shadow transition-colors duration-500 group"
                   >
-                    <span>Curatorial Disciplines</span>
+                    <span className="darbaar-text-roll" data-roll="Curatorial Disciplines">
+                      <span>Curatorial Disciplines</span>
+                    </span>
                     <ChevronRight className="w-3.5 h-3.5 ml-2 group-hover:translate-x-1 transition-transform duration-500" />
                   </button>
                 </MagneticButton>
@@ -132,14 +158,18 @@ export function Hero() {
                     onClick={() => openInquiryModal()}
                     className="darbaar-gold-sweep w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center px-7 sm:px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-[#111111] bg-white hover:bg-[#F7F5F0] border border-[#E5E5EA] transition-colors duration-500"
                   >
-                    <span>Request Private Advisory</span>
+                    <span className="darbaar-text-roll" data-roll="Request Private Advisory">
+                      <span>Request Private Advisory</span>
+                    </span>
                   </button>
                 </MagneticButton>
               </div>
             </Reveal>
 
+            <HairlineRule className="w-full h-[1px] bg-[#E5E5EA]" start="top 95%" />
+
             {/* Distinctive Credentials Highlight */}
-            <div className="pt-5 sm:pt-6 border-t border-[#E5E5EA] grid grid-cols-1 min-[480px]:grid-cols-3 gap-4 text-left">
+            <div className="pt-1 sm:pt-2 grid grid-cols-1 min-[480px]:grid-cols-3 gap-4 text-left">
               <div>
                 <p className="text-lg sm:text-2xl font-serif text-[#111111] font-normal">
                   <CountUp end={100} suffix="%" />
@@ -168,9 +198,10 @@ export function Hero() {
           {/* Right Editorial Visual Composition */}
           <div className="lg:col-span-6 min-w-0 relative">
             <div className="relative mx-auto max-w-md lg:max-w-none">
-              {/* Primary Architectural / Fine Object Image — Parallax + Load Scale */}
+              {/* Primary Architectural / Fine Object Image — Aperture + Parallax */}
               <div
-                data-cursor="view"
+                ref={palaceFrameRef}
+                data-cursor="inspect"
                 className="relative h-[340px] sm:h-[480px] lg:h-[540px] w-full bg-white border border-[#E5E5EA] shadow-xl overflow-hidden"
               >
                 <Parallax
@@ -224,7 +255,7 @@ export function Hero() {
                 end="bottom top"
                 className="hidden sm:block absolute -bottom-6 left-2 lg:-left-8 w-44 lg:w-48 h-52 lg:h-56 z-10"
               >
-                <div className="w-full h-full bg-white border border-[#E5E5EA] shadow-2xl p-2">
+                <div data-cursor="inspect" className="w-full h-full bg-white border border-[#E5E5EA] shadow-2xl p-2">
                   <div className="relative w-full h-full overflow-hidden bg-[#F7F5F0]">
                     <LuxuryImage
                       src="/images/editorial/watch-mechanical-2.jpg"

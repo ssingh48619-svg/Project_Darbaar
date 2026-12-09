@@ -20,6 +20,7 @@ import { useDarbaar } from "@/features/context/DarbaarContext";
 import { CURATED_ASSETS } from "@/lib/data";
 import { LuxuryImage } from "@/components/LuxuryImage";
 import { ArchivalDossierModal } from "@/components/ArchivalDossierModal";
+import { ApertureReveal } from "@/components/motion";
 
 export default function AssetDetailPage() {
   const params = useParams();
@@ -78,10 +79,12 @@ export default function AssetDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
           {/* Left Column: Visual Gallery */}
           <div className="lg:col-span-7 space-y-4">
-            <div
-              className="relative w-full h-[300px] sm:h-[440px] lg:h-[540px] bg-[#F7F5F0] border border-[#E5E5EA] overflow-hidden group cursor-crosshair"
-              onClick={() => setIsZoomed(!isZoomed)}
-            >
+            <ApertureReveal>
+              <div
+                data-cursor="inspect"
+                className="relative w-full h-[300px] sm:h-[440px] lg:h-[540px] bg-[#1B2A23] border border-[#E5E5EA] overflow-hidden group cursor-crosshair"
+                onClick={() => setIsZoomed(!isZoomed)}
+              >
               <LuxuryImage
                 src={currentImage}
                 alt={asset.title}
@@ -106,6 +109,7 @@ export default function AssetDetailPage() {
                 <span>{isZoomed ? "Click to reset" : "Click to magnify"}</span>
               </div>
             </div>
+            </ApertureReveal>
 
             {/* Thumbnail Strip */}
             {asset.galleryImages.length > 1 && (

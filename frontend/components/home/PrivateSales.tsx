@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useMemo, useRef } from "react";
 import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { Lock, FileSearch, Handshake, Scale, ArrowRight } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
-import { MagneticButton, Reveal } from "@/components/motion";
+import { MagneticButton, Reveal, SplitLines } from "@/components/motion";
 import { DARBAAR_EASE, ensureGsapPlugins, useReducedMotion } from "@/lib/motion";
 
 // Tweakable Private Treaty Banner Motion Constants
@@ -48,95 +49,95 @@ export function PrivateSales() {
     },
   ];
 
-  useEffect(() => {
-    ensureGsapPlugins();
-    const section = sectionRef.current;
-    const darkShift = darkShiftRef.current;
-    const paragraph = paragraphRef.current;
-    const ctaWrap = ctaWrapRef.current;
-    if (!section || !paragraph) return;
+  useGSAP(
+    () => {
+      ensureGsapPlugins();
+      const section = sectionRef.current;
+      const darkShift = darkShiftRef.current;
+      const paragraph = paragraphRef.current;
+      const ctaWrap = ctaWrapRef.current;
+      if (!section || !paragraph) return;
 
-    const mm = gsap.matchMedia();
+      const mm = gsap.matchMedia();
 
-    const setup = (desktopMotion: boolean) => {
-      const wordEls = paragraph.querySelectorAll<HTMLElement>("[data-scrub-word]");
+      const setup = (desktopMotion: boolean) => {
+        const wordEls = paragraph.querySelectorAll<HTMLElement>("[data-scrub-word]");
 
-      if (reducedMotion || !desktopMotion) {
-        gsap.set(wordEls, { opacity: 1 });
-        if (darkShift) gsap.set(darkShift, { opacity: 0.35 });
-        if (ctaWrap) gsap.set(ctaWrap, { opacity: 1, y: 0 });
-        return;
-      }
+        if (reducedMotion || !desktopMotion) {
+          gsap.set(wordEls, { opacity: 1 });
+          if (darkShift) gsap.set(darkShift, { opacity: 0.35 });
+          if (ctaWrap) gsap.set(ctaWrap, { opacity: 1, y: 0 });
+          return;
+        }
 
-      // Section background shifts slightly darker green on scroll (desktop only)
-      if (darkShift) {
-        gsap.fromTo(
-          darkShift,
-          { opacity: 0 },
-          {
-            opacity: DARK_SHIFT_MAX_OPACITY,
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top 85%",
-              end: "center center",
-              scrub: true,
-            },
-          }
-        );
-      }
+        if (darkShift) {
+          gsap.fromTo(
+            darkShift,
+            { opacity: 0 },
+            {
+              opacity: DARK_SHIFT_MAX_OPACITY,
+              ease: "none",
+              scrollTrigger: {
+                trigger: section,
+                start: "top 85%",
+                end: "center center",
+                scrub: true,
+              },
+            }
+          );
+        }
 
-      // Keep CTA hidden until the last word finishes lighting up
-      let ctaRevealed = false;
-      const revealCta = () => {
-        if (ctaRevealed || !ctaWrap) return;
-        ctaRevealed = true;
-        gsap.to(ctaWrap, {
-          opacity: 1,
-          y: 0,
-          duration: 0.95,
-          ease: DARBAAR_EASE,
-          clearProps: "transform",
-        });
+        let ctaRevealed = false;
+        const revealCta = () => {
+          if (ctaRevealed || !ctaWrap) return;
+          ctaRevealed = true;
+          gsap.to(ctaWrap, {
+            opacity: 1,
+            y: 0,
+            duration: 0.95,
+            ease: DARBAAR_EASE,
+            clearProps: "transform",
+          });
+        };
+
+        if (ctaWrap) {
+          gsap.set(ctaWrap, { opacity: 0, y: 16 });
+        }
+
+        if (wordEls.length) {
+          gsap.fromTo(
+            wordEls,
+            { opacity: INITIAL_WORD_OPACITY },
+            {
+              opacity: 1,
+              stagger: 0.08,
+              ease: "none",
+              scrollTrigger: {
+                trigger: paragraph,
+                start: "top 84%",
+                end: "bottom 50%",
+                scrub: true,
+                onUpdate: (self) => {
+                  if (self.progress >= CTA_REVEAL_PROGRESS) {
+                    revealCta();
+                  }
+                },
+                onLeave: revealCta,
+              },
+            }
+          );
+        } else {
+          revealCta();
+        }
       };
 
-      if (ctaWrap) {
-        gsap.set(ctaWrap, { opacity: 0, y: 16 });
-      }
+      mm.add("(min-width: 1024px) and (pointer: fine)", () => setup(true));
+      mm.add("(max-width: 1023px), (pointer: coarse)", () => setup(false));
 
-      // Paragraph words light up from 20% to 100% one by one on scroll
-      if (wordEls.length) {
-        gsap.fromTo(
-          wordEls,
-          { opacity: INITIAL_WORD_OPACITY },
-          {
-            opacity: 1,
-            stagger: 0.08,
-            ease: "none",
-            scrollTrigger: {
-              trigger: paragraph,
-              start: "top 84%",
-              end: "bottom 50%",
-              scrub: true,
-              onUpdate: (self) => {
-                if (self.progress >= CTA_REVEAL_PROGRESS) {
-                  revealCta();
-                }
-              },
-              onLeave: revealCta,
-            },
-          }
-        );
-      } else {
-        revealCta();
-      }
-    };
-
-    mm.add("(min-width: 1024px) and (pointer: fine)", () => setup(true));
-    mm.add("(max-width: 1023px), (pointer: coarse)", () => setup(false));
-
-    return () => mm.revert();
-  }, [reducedMotion]);
+      return () => mm.revert();
+    },
+    { scope: sectionRef, dependencies: [reducedMotion] }
+  );
 
   return (
     <section
@@ -162,12 +163,14 @@ export function PrivateSales() {
               </div>
             </Reveal>
 
-            <Reveal direction="up" duration={1.05} delay={0.1}>
-              <h2 className="text-[clamp(2rem,4vw,3.35rem)] font-serif font-normal leading-tight text-white">
-                Access Beyond <br />
-                <span className="italic text-[#C4AC79]">the Ordinary.</span>
-              </h2>
-            </Reveal>
+            <SplitLines
+              as="h2"
+              lines={[
+                { text: "Access Beyond" },
+                { text: "the Ordinary.", className: "italic text-[#C4AC79]" },
+              ]}
+              className="text-[clamp(2rem,4vw,3.35rem)] font-serif font-normal leading-tight text-white"
+            />
 
             {/* Scrubbed Word-by-Word Fill-In Paragraph */}
             <p
@@ -195,7 +198,9 @@ export function PrivateSales() {
                   onClick={() => openInquiryModal()}
                   className="darbaar-gold-sweep w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center space-x-3 px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.2em] sm:tracking-[0.22em] font-medium text-[#111111] bg-[#F7F5F0] hover:bg-white border border-[#A68A55]/60 transition-colors duration-500 shadow-md"
                 >
-                  <span>Initiate Private Mandate</span>
+                  <span className="darbaar-text-roll" data-roll="Initiate Private Mandate">
+                    <span>Initiate Private Mandate</span>
+                  </span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#263A31]" />
                 </button>
               </MagneticButton>

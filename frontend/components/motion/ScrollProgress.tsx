@@ -1,35 +1,31 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { ensureGsapPlugins } from "@/lib/motion";
 
-// Tweakable ScrollProgress constants
 const PROGRESS_HEIGHT_PX = 2;
 
 export function ScrollProgress() {
   const barRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useGSAP(() => {
     ensureGsapPlugins();
     const el = barRef.current;
     if (!el) return;
 
-    const ctx = gsap.context(() => {
-      gsap.set(el, { scaleX: 0, transformOrigin: "left center" });
-      gsap.to(el, {
-        scaleX: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: document.documentElement,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: true,
-        },
-      });
+    gsap.set(el, { scaleX: 0, transformOrigin: "left center" });
+    gsap.to(el, {
+      scaleX: 1,
+      ease: "none",
+      scrollTrigger: {
+        trigger: document.documentElement,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: true,
+      },
     });
-
-    return () => ctx.revert();
   }, []);
 
   return (

@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { UserCheck, FileCheck, SearchCode, Eye, ShieldCheck, FileKey } from "lucide-react";
-import { Reveal } from "@/components/motion";
+import { HairlineRule, Reveal, SplitLines } from "@/components/motion";
 import {
   DARBAAR_EASE,
   DARBAAR_REDUCED_DURATION,
@@ -54,13 +55,14 @@ export function TrustIntegrity() {
     },
   ];
 
-  useEffect(() => {
-    ensureGsapPlugins();
-    const container = timelineRef.current;
-    const svgPath = svgPathRef.current;
-    if (!container) return;
+  useGSAP(
+    () => {
+      ensureGsapPlugins();
+      const container = timelineRef.current;
+      const svgPath = svgPathRef.current;
+      if (!container) return;
 
-    const mm = gsap.matchMedia();
+      const mm = gsap.matchMedia();
 
     const setupTimeline = (isDesktop: boolean) => {
       const rows = container.querySelectorAll<HTMLElement>("[data-verify-row]");
@@ -184,24 +186,34 @@ export function TrustIntegrity() {
     });
 
     return () => mm.revert();
-  }, [reducedMotion]);
+  },
+    { scope: timelineRef, dependencies: [reducedMotion] }
+  );
 
   return (
-    <section className="py-20 sm:py-32 lg:py-36 bg-[#FFFFFF] border-b border-[#E5E5EA] overflow-x-hidden">
+    <section
+      data-chamber="IV"
+      className="py-20 sm:py-32 lg:py-36 bg-[#FFFFFF] border-b border-[#E5E5EA] overflow-x-hidden"
+    >
       <div className="darbaar-container">
-        <Reveal direction="up" duration={1.0}>
-          <div className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-20">
+        <div className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-20">
+          <Reveal direction="up" duration={0.9}>
             <span className="text-xs uppercase tracking-[0.25em] text-[#8C7243] font-semibold block">
               Verification Protocol & Methodology
             </span>
-            <h2 className="text-[clamp(1.85rem,3.6vw,3.35rem)] font-serif text-[#111111] font-normal leading-tight">
-              Every Detail Matters.
-            </h2>
+          </Reveal>
+          <SplitLines
+            as="h2"
+            lines={[{ text: "Every Detail Matters." }]}
+            className="text-[clamp(1.85rem,3.6vw,3.35rem)] font-serif text-[#111111] font-normal leading-tight"
+          />
+          <Reveal direction="up" delay={0.1} duration={0.95}>
             <p className="text-xs sm:text-sm text-[#5A5A5A] font-light leading-relaxed pt-1 max-w-[62ch] mx-auto">
               Every object entering our registry undergoes a documented six-stage physical and archival review before presentation.
             </p>
-          </div>
-        </Reveal>
+          </Reveal>
+          <HairlineRule className="w-24 h-[1px] bg-[#A68A55]/70 mx-auto mt-4" />
+        </div>
 
         {/* 6 Step Connected SVG Spine Timeline */}
         <div ref={timelineRef} className="relative max-w-5xl mx-auto py-4">

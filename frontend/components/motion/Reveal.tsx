@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import {
   DARBAAR_DURATION,
   DARBAAR_EASE,
@@ -10,7 +11,6 @@ import {
   useReducedMotion,
 } from "@/lib/motion";
 
-// Tweakable Reveal constants
 const DEFAULT_DISTANCE_PX = 28;
 const DEFAULT_DURATION = 1.05;
 const DEFAULT_TRIGGER_START = "top 86%";
@@ -39,12 +39,12 @@ export function Reveal({
   const ref = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    ensureGsapPlugins();
-    const el = ref.current;
-    if (!el) return;
+  useGSAP(
+    () => {
+      ensureGsapPlugins();
+      const el = ref.current;
+      if (!el) return;
 
-    const ctx = gsap.context(() => {
       if (reducedMotion) {
         gsap.fromTo(
           el,
@@ -83,10 +83,9 @@ export function Reveal({
             : undefined,
         }
       );
-    }, ref);
-
-    return () => ctx.revert();
-  }, [direction, distance, duration, delay, triggerOnScroll, start, reducedMotion]);
+    },
+    { scope: ref, dependencies: [direction, distance, duration, delay, triggerOnScroll, start, reducedMotion] }
+  );
 
   return (
     <div ref={ref} className={className}>

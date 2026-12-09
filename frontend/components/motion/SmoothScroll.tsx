@@ -5,12 +5,13 @@ import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { ensureGsapPlugins, useReducedMotion, scheduleScrollTriggerRefresh } from "@/lib/motion";
 import { useDarbaar } from "@/features/context/DarbaarContext";
 
-// Tweakable SmoothScroll constants (Desktop pointer:fine + >=1024px only)
-const LENIS_LERP = 0.08;
-const LENIS_WHEEL_MULTIPLIER = 0.9;
+// Tweakable SmoothScroll constants (Desktop >= 768px + pointer:fine only)
+const LENIS_LERP = 0.09;
+const LENIS_WHEEL_MULTIPLIER = 0.92;
 
 export function SmoothScroll() {
   const pathname = usePathname();
@@ -18,61 +19,65 @@ export function SmoothScroll() {
   const { specimenAsset, inquiryOpen, searchOpen } = useDarbaar();
   const lenisRef = useRef<Lenis | null>(null);
 
-  useEffect(() => {
-    ensureGsapPlugins();
+  useGSAP(
+    () => {
+      ensureGsapPlugins();
 
-    const isDesktopPointer =
-      typeof window !== "undefined" &&
-      window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
+      if (reducedMotion) {
+        document.documentElement.classList.remove("lenis", "lenis-smooth");
+        const handleLoad = () => scheduleScrollTriggerRefresh(120);
+        window.addEventListener("load", handleLoad);
+        return () => window.removeEventListener("load", handleLoad);
+      }
 
-    // Disable Lenis on reduced-motion, touch devices, and < 1024px viewports
-    if (reducedMotion || !isDesktopPointer) {
-      document.documentElement.classList.remove("lenis", "lenis-smooth");
-      const handleLoad = () => scheduleScrollTriggerRefresh(120);
-      window.addEventListener("load", handleLoad);
-      return () => window.removeEventListener("load", handleLoad);
-    }
+      const mm = gsap.matchMedia();
 
-    const lenis = new Lenis({
-      lerp: LENIS_LERP,
-      smoothWheel: true,
-      wheelMultiplier: LENIS_WHEEL_MULTIPLIER,
-    });
+      mm.add("(min-width: 768px) and (pointer: fine)", () => {
+        const lenis = new Lenis({
+          lerp: LENIS_LERP,
+          smoothWheel: true,
+          wheelMultiplier: LENIS_WHEEL_MULTIPLIER,
+        });
 
-    lenisRef.current = lenis;
-    lenis.on("scroll", ScrollTrigger.update);
+        lenisRef.current = lenis;
+        lenis.on("scroll", ScrollTrigger.update);
 
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
+        const tick = (time: number) => {
+          lenis.raf(time * 1000);
+        };
 
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+        gsap.ticker.add(tick);
+        gsap.ticker.lagSmoothing(0);
 
-    const handleLoad = () => scheduleScrollTriggerRefresh(100);
-    window.addEventListener("load", handleLoad);
+        const handleLoad = () => scheduleScrollTriggerRefresh(100);
+        window.addEventListener("load", handleLoad);
 
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(() => scheduleScrollTriggerRefresh(80));
-    }
+        if (document.fonts?.ready) {
+          document.fonts.ready.then(() => scheduleScrollTriggerRefresh(80));
+        }
 
-    // Listen to drawer open/close events to stop/start Lenis smoothly
-    const onDrawerToggle = (e: Event) => {
-      const open = (e as CustomEvent<boolean>).detail;
-      if (open) lenis.stop();
-      else lenis.start();
-    };
-    window.addEventListener("darbaar:drawer", onDrawerToggle);
+        const onDrawerToggle = (e: Event) => {
+          const open = (e as CustomEvent<boolean>).detail;
+          if (open) lenis.stop();
+          else lenis.start();
+        };
+        window.addEventListener("darbaar:drawer", onDrawerToggle);
 
-    return () => {
-      window.removeEventListener("load", handleLoad);
-      window.removeEventListener("darbaar:drawer", onDrawerToggle);
-      gsap.ticker.remove(tick);
-      lenis.off("scroll", ScrollTrigger.update);
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, [reducedMotion]);
+        return () => {
+          window.removeEventListener("load", handleLoad);
+          window.removeEventListener("darbaar:drawer", onDrawerToggle);
+          gsap.ticker.remove(tick);
+          lenis.off("scroll", ScrollTrigger.update);
+          lenis.destroy();
+          lenisRef.current = null;
+          document.documentElement.classList.remove("lenis", "lenis-smooth");
+        };
+      });
+
+      return () => mm.revert();
+    },
+    { dependencies: [reducedMotion] }
+  );
 
   // Pause background smooth scroll when a full-screen modal is open
   useEffect(() => {

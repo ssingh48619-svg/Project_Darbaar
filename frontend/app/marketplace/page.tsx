@@ -18,6 +18,7 @@ import { useDarbaar } from "@/features/context/DarbaarContext";
 import { CURATED_ASSETS } from "@/lib/data";
 import { LuxuryImage } from "@/components/LuxuryImage";
 import { AssetCategory } from "@/lib/types";
+import { ApertureReveal, MagneticButton, Parallax, SplitLines } from "@/components/motion";
 
 export default function MarketplacePage() {
   const { assets, formatRange, formatAmount, openSpecimenModal, openInquiryModal } = useDarbaar();
@@ -124,9 +125,12 @@ export default function MarketplacePage() {
             <Sparkles className="w-3.5 h-3.5 flex-shrink-0" />
             <span>Curated Global Catalogue</span>
           </div>
-          <h1 className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif font-normal leading-tight darbaar-balance">
-            The Complete DARBAAR Collection
-          </h1>
+          <SplitLines
+            as="h1"
+            triggerOnScroll={false}
+            lines={[{ text: "The Complete DARBAAR Collection" }]}
+            className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif font-normal leading-tight darbaar-balance"
+          />
           {activeCatalog.length > 0 && (
             <p className="text-xs sm:text-sm text-[#EAE5DC]/80 font-light max-w-2xl leading-relaxed">
               Every object below has been documented with archival provenance, independent physical condition scorecards, and expert dossier corroboration.
@@ -148,18 +152,26 @@ export default function MarketplacePage() {
               </p>
             </div>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
-              <Link
-                href="/contact"
-                className="min-h-[44px] inline-flex items-center justify-center px-6 py-3 text-xs uppercase tracking-[0.18em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
-              >
-                Tell us what you&apos;re looking for
-              </Link>
-              <Link
-                href="/sell"
-                className="min-h-[44px] inline-flex items-center justify-center px-6 py-3 text-xs uppercase tracking-[0.18em] font-medium text-[#263A31] bg-white border border-[#263A31] hover:bg-[#EAE5DC] transition-colors"
-              >
-                Consign a piece
-              </Link>
+              <MagneticButton>
+                <Link
+                  href="/contact"
+                  className="min-h-[44px] inline-flex items-center justify-center px-6 py-3 text-xs uppercase tracking-[0.18em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
+                >
+                  <span className="darbaar-text-roll" data-roll="Tell us what you're looking for">
+                    <span>Tell us what you&apos;re looking for</span>
+                  </span>
+                </Link>
+              </MagneticButton>
+              <MagneticButton>
+                <Link
+                  href="/sell"
+                  className="min-h-[44px] inline-flex items-center justify-center px-6 py-3 text-xs uppercase tracking-[0.18em] font-medium text-[#263A31] bg-white border border-[#263A31] hover:bg-[#EAE5DC] transition-colors"
+                >
+                  <span className="darbaar-text-roll" data-roll="Consign a piece">
+                    <span>Consign a piece</span>
+                  </span>
+                </Link>
+              </MagneticButton>
             </div>
           </div>
         ) : (
@@ -325,14 +337,22 @@ export default function MarketplacePage() {
             </button>
           </div>
         ) : viewMode === "grid" ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredAssets.map((asset) => (
-              <div
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:items-start">
+            {filteredAssets.map((asset, idx) => (
+              <Parallax
                 key={asset.id}
-                className="bg-white border border-[#E5E5EA] flex flex-col justify-between group hover:border-[#A68A55] transition-all duration-300 shadow-xs hover:shadow-md"
+                fromYPercent={idx % 3 === 1 ? -5 : 5}
+                toYPercent={idx % 3 === 1 ? 5 : -5}
+                scrub={1.2}
+                className={idx % 3 === 1 ? "lg:mt-8" : ""}
               >
-                {/* Image Frame */}
-                <div className="relative h-60 sm:h-72 lg:h-80 w-full bg-[#EAE5DC] overflow-hidden">
+                <div className="bg-white border border-[#E5E5EA] flex flex-col justify-between group hover:border-[#A68A55] transition-all duration-300 shadow-xs hover:shadow-md">
+                  {/* Image Frame */}
+                  <ApertureReveal delay={(idx % 3) * 0.08}>
+                    <div
+                      data-cursor="inspect"
+                      className="relative h-60 sm:h-72 lg:h-80 w-full bg-[#1B2A23] overflow-hidden"
+                    >
                   <LuxuryImage
                     src={asset.image}
                     alt={asset.title}
@@ -360,6 +380,7 @@ export default function MarketplacePage() {
                     <span>Preservation: {asset.specimenDetails.conditionScorecard.preservationScore}/100</span>
                   </div>
                 </div>
+                </ApertureReveal>
 
                   {/* Editorial Information */}
                   <div className="p-5 sm:p-6 flex-grow flex flex-col justify-between space-y-4">
@@ -413,7 +434,8 @@ export default function MarketplacePage() {
                     </div>
                   </div>
                 </div>
-              </div>
+                </div>
+              </Parallax>
             ))}
           </div>
         ) : (

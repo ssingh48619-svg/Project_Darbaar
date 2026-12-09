@@ -4,8 +4,8 @@ import React from "react";
 import { SplitText } from "./SplitText";
 
 // Tweakable SplitLines constants
-const DEFAULT_LINE_STAGGER = 0.12;
-const DEFAULT_LINE_DURATION = 1.1;
+const DEFAULT_LINE_STAGGER = 0.11;
+const DEFAULT_LINE_DURATION = 1.25;
 
 interface SplitLinesProps {
   text?: string;

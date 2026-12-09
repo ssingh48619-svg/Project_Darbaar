@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { BookOpen, KeyRound, ShieldAlert, Layers, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
-import { Reveal } from "@/components/motion";
+import { HairlineRule, Reveal, SplitLines } from "@/components/motion";
 import {
   DARBAAR_EASE,
   DARBAAR_REDUCED_DURATION,
@@ -86,118 +87,125 @@ export function AdvisoryPillars() {
     },
   ];
 
-  useEffect(() => {
-    ensureGsapPlugins();
-    const wrap = pillarsWrapRef.current;
-    const leftLine = leftLineRef.current;
-    if (!wrap) return;
+  useGSAP(
+    () => {
+      ensureGsapPlugins();
+      const wrap = pillarsWrapRef.current;
+      const leftLine = leftLineRef.current;
+      if (!wrap) return;
 
-    const mm = gsap.matchMedia();
+      const mm = gsap.matchMedia();
 
-    const setup = (desktopMotion: boolean) => {
-      const cards = wrap.querySelectorAll<HTMLElement>("[data-advisory-card]");
-      const numeralFills = wrap.querySelectorAll<HTMLElement>("[data-numeral-fill]");
+      const setup = (desktopMotion: boolean) => {
+        const cards = wrap.querySelectorAll<HTMLElement>("[data-advisory-card]");
+        const numeralFills = wrap.querySelectorAll<HTMLElement>("[data-numeral-fill]");
 
-      if (reducedMotion || !desktopMotion) {
-        if (leftLine) gsap.set(leftLine, { scaleY: 1 });
-        numeralFills.forEach((n) => gsap.set(n, { clipPath: "inset(0% 0% 0% 0%)" }));
+        if (reducedMotion || !desktopMotion) {
+          if (leftLine) gsap.set(leftLine, { scaleY: 1 });
+          numeralFills.forEach((n) => gsap.set(n, { clipPath: "inset(0% 0% 0% 0%)" }));
+          gsap.fromTo(
+            cards,
+            { opacity: 0 },
+            {
+              opacity: 1,
+              duration: DARBAAR_REDUCED_DURATION,
+              stagger: 0.08,
+              ease: DARBAAR_EASE,
+              scrollTrigger: { trigger: wrap, start: "top 84%", once: true },
+            }
+          );
+          return;
+        }
+
+        if (leftLine) {
+          gsap.fromTo(
+            leftLine,
+            { scaleY: 0 },
+            {
+              scaleY: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: wrap,
+                start: "top 78%",
+                end: "bottom 70%",
+                scrub: true,
+              },
+            }
+          );
+        }
+
         gsap.fromTo(
           cards,
-          { opacity: 0 },
+          { opacity: 0, y: 26 },
           {
             opacity: 1,
-            duration: DARBAAR_REDUCED_DURATION,
-            stagger: 0.08,
+            y: 0,
+            duration: CARD_REVEAL_DURATION,
+            stagger: CARD_STAGGER,
             ease: DARBAAR_EASE,
-            scrollTrigger: { trigger: wrap, start: "top 84%", once: true },
-          }
-        );
-        return;
-      }
-
-      // Desktop-only scrubbed vertical gold line drawing down the left side
-      if (leftLine) {
-        gsap.fromTo(
-          leftLine,
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: "none",
+            clearProps: "transform",
             scrollTrigger: {
               trigger: wrap,
-              start: "top 78%",
-              end: "bottom 70%",
-              scrub: true,
-            },
-          }
-        );
-      }
-
-      // Service cards fade up with a 0.1s stagger
-      gsap.fromTo(
-        cards,
-        { opacity: 0, y: 26 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: CARD_REVEAL_DURATION,
-          stagger: CARD_STAGGER,
-          ease: DARBAAR_EASE,
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: wrap,
-            start: "top 84%",
-            once: true,
-          },
-        }
-      );
-
-      // Outlined numerals 01-04 fill with gold as each enters the viewport
-      numeralFills.forEach((fillEl, idx) => {
-        const card = cards[idx];
-        if (!card) return;
-        gsap.fromTo(
-          fillEl,
-          { clipPath: "inset(100% 0% 0% 0%)" },
-          {
-            clipPath: "inset(0% 0% 0% 0%)",
-            duration: NUMERAL_FILL_DURATION,
-            delay: 0.12 + idx * 0.06,
-            ease: DARBAAR_EASE,
-            scrollTrigger: {
-              trigger: card,
-              start: "top 85%",
+              start: "top 84%",
               once: true,
             },
           }
         );
-      });
-    };
 
-    mm.add("(min-width: 1024px) and (pointer: fine)", () => setup(true));
-    mm.add("(max-width: 1023px), (pointer: coarse)", () => setup(false));
+        numeralFills.forEach((fillEl, idx) => {
+          const card = cards[idx];
+          if (!card) return;
+          gsap.fromTo(
+            fillEl,
+            { clipPath: "inset(100% 0% 0% 0%)" },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              duration: NUMERAL_FILL_DURATION,
+              delay: 0.12 + idx * 0.06,
+              ease: DARBAAR_EASE,
+              scrollTrigger: {
+                trigger: card,
+                start: "top 85%",
+                once: true,
+              },
+            }
+          );
+        });
+      };
 
-    return () => mm.revert();
-  }, [reducedMotion]);
+      mm.add("(min-width: 1024px) and (pointer: fine)", () => setup(true));
+      mm.add("(max-width: 1023px), (pointer: coarse)", () => setup(false));
+
+      return () => mm.revert();
+    },
+    { scope: pillarsWrapRef, dependencies: [reducedMotion] }
+  );
 
   return (
     <section className="py-20 sm:py-32 lg:py-36 bg-white border-b border-[#E5E5EA] overflow-x-hidden">
       <div className="darbaar-container">
         {/* Section Header */}
-        <Reveal direction="up" duration={1.0}>
-          <div className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-20">
+        <div className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-20">
+          <Reveal direction="up" duration={0.9}>
             <span className="text-xs uppercase tracking-[0.25em] text-[#8C7243] font-semibold block">
               Advisory & Stewardship
             </span>
-            <h2 className="text-[clamp(1.85rem,3.6vw,3.35rem)] font-serif text-[#111111] font-normal leading-tight">
-              Beyond Acquisition. <br />
-              <span className="italic text-[#263A31]">A Commitment to Preservation.</span>
-            </h2>
+          </Reveal>
+          <SplitLines
+            as="h2"
+            lines={[
+              { text: "Beyond Acquisition." },
+              { text: "A Commitment to Preservation.", className: "italic text-[#263A31]" },
+            ]}
+            className="text-[clamp(1.85rem,3.6vw,3.35rem)] font-serif text-[#111111] font-normal leading-tight"
+          />
+          <Reveal direction="up" delay={0.12} duration={0.95}>
             <p className="text-xs sm:text-sm text-[#5A5A5A] font-light leading-relaxed pt-2 max-w-[65ch] mx-auto">
               Independent guidance for collectors, families, and trusts—separating direct advisory counsel from third-party scientific verification.
             </p>
-          </div>
-        </Reveal>
+          </Reveal>
+          <HairlineRule className="w-24 h-[1px] bg-[#A68A55]/70 mx-auto mt-4" />
+        </div>
 
         {/* 4 Pillars Grid with Left Scrubbed Gold Line */}
         <div ref={pillarsWrapRef} className="relative pl-5 sm:pl-8">

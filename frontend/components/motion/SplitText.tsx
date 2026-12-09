@@ -1,22 +1,23 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useMemo, useRef } from "react";
 import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import {
   DARBAAR_EASE,
+  DARBAAR_MASK_EASE,
   DARBAAR_REDUCED_DURATION,
   ensureGsapPlugins,
   useReducedMotion,
 } from "@/lib/motion";
 
 // Tweakable SplitText constants
-const LINE_STAGGER = 0.12;
+const LINE_STAGGER = 0.11;
 const WORD_STAGGER = 0.04;
-const SPLIT_DURATION = 1.1;
-const SPLIT_Y_PERCENT = 110;
+const SPLIT_DURATION = 1.25;
+const SPLIT_Y_PERCENT = 105;
 
 interface SplitTextProps {
-  /** Pass plain text (split by words or lines) or explicit lines array */
   text?: string;
   lines?: Array<{ text: string; className?: string }>;
   mode?: "lines" | "words";
@@ -38,7 +39,7 @@ export function SplitText({
   duration = SPLIT_DURATION,
   delay = 0,
   triggerOnScroll = false,
-  start = "top 85%",
+  start = "top 86%",
   as: Tag = "div",
   className = "",
   itemClassName = "",
@@ -62,12 +63,12 @@ export function SplitText({
       .map((line) => ({ text: line, className: "" }));
   }, [text, lines, mode]);
 
-  useEffect(() => {
-    ensureGsapPlugins();
-    const el = containerRef.current;
-    if (!el) return;
+  useGSAP(
+    () => {
+      ensureGsapPlugins();
+      const el = containerRef.current;
+      if (!el) return;
 
-    const ctx = gsap.context(() => {
       const targets = el.querySelectorAll<HTMLElement>("[data-split-item]");
       if (!targets.length) return;
 
@@ -98,17 +99,19 @@ export function SplitText({
           duration,
           delay,
           stagger: stagger ?? (mode === "lines" ? LINE_STAGGER : WORD_STAGGER),
-          ease: DARBAAR_EASE,
+          ease: DARBAAR_MASK_EASE,
           clearProps: "transform",
           scrollTrigger: triggerOnScroll
             ? { trigger: el, start, once: true }
             : undefined,
         }
       );
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, [tokens, mode, stagger, duration, delay, triggerOnScroll, start, reducedMotion]);
+    },
+    {
+      scope: containerRef,
+      dependencies: [tokens, mode, stagger, duration, delay, triggerOnScroll, start, reducedMotion],
+    }
+  );
 
   return (
     <div ref={containerRef}>

@@ -1,78 +1,103 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import gsap from "gsap";
-import { DARBAAR_EASE, useReducedMotion } from "@/lib/motion";
+import { useGSAP } from "@gsap/react";
+import { DARBAAR_EASE, ensureGsapPlugins, useReducedMotion } from "@/lib/motion";
 
-// Tweakable CustomCursor constants
-const CURSOR_FOLLOW_DURATION = 0.35;
+// Tweakable Collector's Loupe cursor constants
+const LOUPE_SIZE_PX = 72;
+const CURSOR_FOLLOW_DURATION = 0.32;
 
 export function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
-  const [enabled, setEnabled] = useState(false);
-  const [mode, setMode] = useState<"default" | "pointer" | "view">("default");
+  const [inspecting, setInspecting] = useState(false);
 
-  useEffect(() => {
-    if (typeof window === "undefined" || reducedMotion) return;
-    const isDesktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (!isDesktop) return;
+  useGSAP(
+    () => {
+      ensureGsapPlugins();
+      if (reducedMotion) return;
 
-    setEnabled(true);
-    const el = cursorRef.current;
-    if (!el) return;
+      const el = cursorRef.current;
+      if (!el) return;
 
-    const xTo = gsap.quickTo(el, "x", { duration: CURSOR_FOLLOW_DURATION, ease: DARBAAR_EASE });
-    const yTo = gsap.quickTo(el, "y", { duration: CURSOR_FOLLOW_DURATION, ease: DARBAAR_EASE });
+      const mm = gsap.matchMedia();
 
-    const onMove = (e: MouseEvent) => {
-      xTo(e.clientX);
-      yTo(e.clientY);
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
+      mm.add("(min-width: 768px) and (hover: hover) and (pointer: fine)", () => {
+        gsap.set(el, { opacity: 0, scale: 0.65 });
 
-      if (target.closest("[data-cursor='view']")) {
-        setMode("view");
-      } else if (target.closest("a, button, [role='button'], select")) {
-        setMode("pointer");
-      } else {
-        setMode("default");
-      }
-    };
+        const xTo = gsap.quickTo(el, "x", {
+          duration: CURSOR_FOLLOW_DURATION,
+          ease: DARBAAR_EASE,
+        });
+        const yTo = gsap.quickTo(el, "y", {
+          duration: CURSOR_FOLLOW_DURATION,
+          ease: DARBAAR_EASE,
+        });
 
-    const onLeave = () => gsap.to(el, { opacity: 0, duration: 0.25 });
-    const onEnter = () => gsap.to(el, { opacity: 1, duration: 0.25 });
+        let active = false;
 
-    window.addEventListener("mousemove", onMove, { passive: true });
-    document.addEventListener("mouseleave", onLeave);
-    document.addEventListener("mouseenter", onEnter);
+        const onMove = (e: MouseEvent) => {
+          xTo(e.clientX);
+          yTo(e.clientY);
+          const target = e.target as HTMLElement | null;
+          if (!target) return;
 
-    return () => {
-      window.removeEventListener("mousemove", onMove);
-      document.removeEventListener("mouseleave", onLeave);
-      document.removeEventListener("mouseenter", onEnter);
-    };
-  }, [reducedMotion]);
+          const overArtifact = Boolean(
+            target.closest("[data-cursor='inspect'], [data-cursor='view']")
+          );
 
-  if (!enabled) return null;
+          if (overArtifact !== active) {
+            active = overArtifact;
+            setInspecting(overArtifact);
+            gsap.to(el, {
+              opacity: overArtifact ? 1 : 0,
+              scale: overArtifact ? 1 : 0.65,
+              duration: 0.32,
+              ease: DARBAAR_EASE,
+              overwrite: "auto",
+            });
+          }
+        };
+
+        const onLeave = () => {
+          active = false;
+          setInspecting(false);
+          gsap.to(el, { opacity: 0, scale: 0.65, duration: 0.2, overwrite: "auto" });
+        };
+
+        window.addEventListener("mousemove", onMove, { passive: true });
+        document.addEventListener("mouseleave", onLeave);
+
+        return () => {
+          window.removeEventListener("mousemove", onMove);
+          document.removeEventListener("mouseleave", onLeave);
+        };
+      });
+
+      return () => mm.revert();
+    },
+    { dependencies: [reducedMotion] }
+  );
+
+  if (reducedMotion) return null;
 
   return (
     <div
       ref={cursorRef}
       aria-hidden="true"
-      className={`fixed top-0 left-0 z-[70] pointer-events-none -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center transition-[width,height,background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        mode === "view"
-          ? "w-14 h-14 bg-[#263A31]/90 border border-[#C4AC79] text-[#F7F5F0] shadow-lg"
-          : mode === "pointer"
-          ? "w-9 h-9 bg-[#C4AC79]/15 border border-[#A68A55]"
-          : "w-4 h-4 border border-[#A68A55]/85 bg-transparent"
-      }`}
+      data-inspecting={inspecting ? "true" : "false"}
+      style={{
+        width: `${LOUPE_SIZE_PX}px`,
+        height: `${LOUPE_SIZE_PX}px`,
+        opacity: 0,
+      }}
+      className="fixed top-0 left-0 z-[70] pointer-events-none -translate-x-1/2 -translate-y-1/2 rounded-full hidden md:flex items-center justify-center backdrop-blur-md bg-[#1B2A23]/45 border border-[#C4AC79]/85 ring-1 ring-[#F7F5F0]/20 shadow-xl will-change-transform"
     >
-      {mode === "view" && (
-        <span className="text-[9px] uppercase tracking-[0.22em] font-medium text-[#F7F5F0]">
-          View
-        </span>
-      )}
+      <span className="text-[9px] uppercase tracking-[0.26em] font-medium text-[#F7F5F0] select-none">
+        INSPECT
+      </span>
     </div>
   );
 }

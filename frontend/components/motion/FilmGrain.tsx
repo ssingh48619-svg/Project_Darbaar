@@ -2,8 +2,8 @@
 
 import React from "react";
 
-// Tweakable FilmGrain constants (static 64x64 PNG tile — zero SVG filter paint cost)
-const GRAIN_OPACITY = 0.04;
+// Tweakable FilmGrain constants (static 64x64 archival paper grain tile)
+const GRAIN_OPACITY = 0.025;
 
 export function FilmGrain() {
   return (

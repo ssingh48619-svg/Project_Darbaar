@@ -10,3 +10,6 @@ export { MagneticButton } from "./MagneticButton";
 export { CustomCursor } from "./CustomCursor";
 export { Preloader } from "./Preloader";
 export { PageTransition } from "./PageTransition";
+export { ArchivalScrollIndex } from "./ArchivalScrollIndex";
+export { HairlineRule } from "./HairlineRule";
+export { ApertureReveal } from "./ApertureReveal";

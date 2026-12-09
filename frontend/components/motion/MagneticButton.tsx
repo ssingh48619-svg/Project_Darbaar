@@ -1,13 +1,14 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import gsap from "gsap";
-import { DARBAAR_EASE, useReducedMotion } from "@/lib/motion";
+import { useGSAP } from "@gsap/react";
+import { DARBAAR_EASE, ensureGsapPlugins, useReducedMotion } from "@/lib/motion";
 
-// Tweakable MagneticButton constants
-const MAX_PULL_PX = 8;
-const PULL_STRENGTH = 0.25;
-const RETURN_DURATION = 0.9;
+// Tweakable MagneticButton constants (Desktop hover-capable pointer >= 768px only)
+const MAX_PULL_PX = 6;
+const PULL_STRENGTH = 0.22;
+const RETURN_DURATION = 0.85;
 
 interface MagneticButtonProps {
   children: React.ReactNode;
@@ -25,52 +26,56 @@ export function MagneticButton({
   const wrapRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    const el = wrapRef.current;
-    if (!el || reducedMotion || typeof window === "undefined") return;
+  useGSAP(
+    () => {
+      ensureGsapPlugins();
+      const el = wrapRef.current;
+      if (!el || reducedMotion) return;
 
-    // Desktop hover-capable fine pointers only
-    const isDesktopPointer = window.matchMedia(
-      "(hover: hover) and (pointer: fine)"
-    ).matches;
-    if (!isDesktopPointer) return;
+      const mm = gsap.matchMedia();
 
-    const handleMove = (e: MouseEvent) => {
-      const rect = el.getBoundingClientRect();
-      const relX = (e.clientX - (rect.left + rect.width / 2)) * strength;
-      const relY = (e.clientY - (rect.top + rect.height / 2)) * strength;
+      mm.add("(min-width: 768px) and (hover: hover) and (pointer: fine)", () => {
+        const handleMove = (e: MouseEvent) => {
+          const rect = el.getBoundingClientRect();
+          const relX = (e.clientX - (rect.left + rect.width / 2)) * strength;
+          const relY = (e.clientY - (rect.top + rect.height / 2)) * strength;
 
-      const clampedX = Math.max(-maxPull, Math.min(maxPull, relX));
-      const clampedY = Math.max(-maxPull, Math.min(maxPull, relY));
+          const clampedX = Math.max(-maxPull, Math.min(maxPull, relX));
+          const clampedY = Math.max(-maxPull, Math.min(maxPull, relY));
 
-      gsap.to(el, {
-        x: clampedX,
-        y: clampedY,
-        duration: 0.45,
-        ease: DARBAAR_EASE,
-        overwrite: "auto",
+          gsap.to(el, {
+            x: clampedX,
+            y: clampedY,
+            duration: 0.42,
+            ease: DARBAAR_EASE,
+            overwrite: "auto",
+          });
+        };
+
+        const handleLeave = () => {
+          gsap.to(el, {
+            x: 0,
+            y: 0,
+            duration: RETURN_DURATION,
+            ease: DARBAAR_EASE,
+            overwrite: "auto",
+          });
+        };
+
+        el.addEventListener("mousemove", handleMove);
+        el.addEventListener("mouseleave", handleLeave);
+
+        return () => {
+          el.removeEventListener("mousemove", handleMove);
+          el.removeEventListener("mouseleave", handleLeave);
+          gsap.killTweensOf(el);
+        };
       });
-    };
 
-    const handleLeave = () => {
-      gsap.to(el, {
-        x: 0,
-        y: 0,
-        duration: RETURN_DURATION,
-        ease: DARBAAR_EASE,
-        overwrite: "auto",
-      });
-    };
-
-    el.addEventListener("mousemove", handleMove);
-    el.addEventListener("mouseleave", handleLeave);
-
-    return () => {
-      el.removeEventListener("mousemove", handleMove);
-      el.removeEventListener("mouseleave", handleLeave);
-      gsap.killTweensOf(el);
-    };
-  }, [maxPull, strength, reducedMotion]);
+      return () => mm.revert();
+    },
+    { scope: wrapRef, dependencies: [maxPull, strength, reducedMotion] }
+  );
 
   return (
     <div ref={wrapRef} className={className}>
