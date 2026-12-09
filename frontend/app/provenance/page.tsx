@@ -112,12 +112,12 @@ export default function ProvenancePage() {
     <div className="w-full bg-white min-h-screen">
       {/* Header */}
       <section className="bg-[#F7F5F0] border-b border-[#E5E5EA] py-16 sm:py-24 lg:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+        <div className="darbaar-container space-y-4">
           <div className="max-w-3xl space-y-4">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#8C7243] font-semibold block">
               Academic &amp; Archival Standards
             </span>
-            <h1 className="text-[clamp(2.15rem,4.6vw,4rem)] font-serif text-[#111111] font-normal leading-tight">
+            <h1 className="text-[clamp(2.15rem,4.6vw,4rem)] font-serif text-[#111111] font-normal leading-tight darbaar-balance">
               Provenance &amp; Authentication Standards
             </h1>
             <p className="text-sm sm:text-base text-[#5A5A5A] font-light leading-relaxed max-w-[65ch]">
@@ -127,7 +127,7 @@ export default function ProvenancePage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+      <section className="py-16 sm:py-24 darbaar-container space-y-20">
         {/* Framework Checklist */}
         <div className="space-y-6 max-w-3xl">
           <h2 className="text-2xl sm:text-3xl font-serif text-[#111111]">Our Due Diligence Framework</h2>
@@ -280,10 +280,15 @@ export default function ProvenancePage() {
           <div className="divide-y divide-[#E5E5EA] border border-[#E5E5EA] bg-[#F7F5F0]">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openFaq === idx;
+              const questionId = `faq-question-${idx}`;
+              const answerId = `faq-answer-${idx}`;
               return (
                 <div key={idx}>
                   <button
+                    id={questionId}
                     type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={answerId}
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className="w-full min-h-[52px] px-5 sm:px-6 py-4 flex items-center justify-between text-left gap-4 hover:bg-white/60 transition-colors"
                   >
@@ -291,16 +296,21 @@ export default function ProvenancePage() {
                       {item.q}
                     </span>
                     <ChevronDown
+                      aria-hidden="true"
                       className={`w-4 h-4 text-[#8C7243] flex-shrink-0 transition-transform duration-300 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
                   </button>
-                  {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 text-xs sm:text-sm text-[#5A5A5A] font-light leading-relaxed max-w-[68ch]">
-                      {item.a}
-                    </div>
-                  )}
+                  <div
+                    id={answerId}
+                    role="region"
+                    aria-labelledby={questionId}
+                    hidden={!isOpen}
+                    className="px-5 sm:px-6 pb-5 text-xs sm:text-sm text-[#5A5A5A] font-light leading-relaxed max-w-[68ch]"
+                  >
+                    {item.a}
+                  </div>
                 </div>
               );
             })}
@@ -317,7 +327,7 @@ export default function ProvenancePage() {
             <button
               type="button"
               onClick={() => openInquiryModal()}
-              className="darbaar-gold-sweep text-xs uppercase tracking-[0.18em] font-medium text-[#263A31] py-1"
+              className="darbaar-gold-sweep min-h-[44px] inline-flex items-center text-xs uppercase tracking-[0.18em] font-medium text-[#263A31] py-2"
             >
               Request Documentation for a Live Mandate →
             </button>

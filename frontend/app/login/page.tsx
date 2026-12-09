@@ -217,7 +217,7 @@ export default function LoginPage() {
 
         {/* Error Notification with helpful action */}
         {error && (
-          <div className="p-4 bg-red-50 border border-red-200 text-red-800 text-xs rounded-xs space-y-2">
+          <div role="alert" aria-live="assertive" className="p-4 bg-red-50 border border-red-200 text-red-800 text-xs rounded-xs space-y-2">
             <div className="flex items-start space-x-2">
               <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
               <p className="font-medium">{error}</p>
@@ -262,26 +262,29 @@ export default function LoginPage() {
 
             <form onSubmit={handleVerifyOtp} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#111111] flex items-center justify-between">
+                <label htmlFor="login-otp" className="text-xs font-semibold text-[#111111] flex items-center justify-between">
                   <span>Enter 6-Digit Passkey</span>
                   <span className="text-[10px] text-[#A68A55] font-mono">10 MIN EXPIRY</span>
                 </label>
                 <input
+                  id="login-otp"
                   type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
                   required
                   autoFocus
                   maxLength={6}
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                   placeholder="• • • • • •"
-                  className="w-full text-center tracking-[0.5em] font-mono text-2xl py-3 border-2 border-[#A68A55] text-[#263A31] bg-white rounded-xs focus:outline-none focus:ring-2 focus:ring-[#A68A55]/30 font-bold placeholder:text-gray-300"
+                  className="w-full min-h-[48px] text-center tracking-[0.5em] font-mono text-2xl py-3 border-2 border-[#A68A55] text-[#263A31] bg-white rounded-xs focus:outline-none focus:ring-2 focus:ring-[#A68A55]/30 font-bold placeholder:text-gray-300"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading || otp.trim().length !== 6}
-                className="w-full py-3.5 bg-[#263A31] text-white hover:bg-[#1B2A23] font-medium text-xs uppercase tracking-[0.2em] transition-all shadow-md flex items-center justify-center space-x-2 disabled:opacity-50"
+                className="w-full min-h-[46px] py-3.5 bg-[#263A31] text-white hover:bg-[#1B2A23] font-medium text-xs uppercase tracking-[0.2em] transition-all shadow-md flex items-center justify-center space-x-2 disabled:opacity-50"
               >
                 <span>{loading ? "Verifying..." : "Verify Passkey & Enter Vault"}</span>
                 <ArrowRight className="w-4 h-4 text-[#C4AC79]" />
@@ -296,7 +299,7 @@ export default function LoginPage() {
                   setError("");
                   setResendMessage("");
                 }}
-                className="inline-flex items-center text-[#263A31] hover:underline space-x-1"
+                className="min-h-[44px] inline-flex items-center text-[#263A31] hover:underline space-x-1"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Back to Sign In</span>
@@ -306,7 +309,7 @@ export default function LoginPage() {
                 type="button"
                 disabled={resendCountdown > 0 || resending}
                 onClick={handleResendOtp}
-                className="inline-flex items-center text-[#A68A55] hover:text-[#8E7343] font-semibold disabled:opacity-50 space-x-1"
+                className="min-h-[44px] inline-flex items-center text-[#A68A55] hover:text-[#8E7343] font-semibold disabled:opacity-50 space-x-1"
               >
                 <RotateCw className={`w-3.5 h-3.5 ${resending ? "animate-spin" : ""}`} />
                 <span>
@@ -324,41 +327,47 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Email Field */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#111111] block">
+              <label htmlFor="login-email" className="text-xs font-semibold text-[#111111] block">
                 Registered Email Address *
               </label>
-              <div className="flex items-center border border-[#E5E5EA] bg-white rounded-xs focus-within:border-[#A68A55] px-3 py-2.5 gap-3 transition-colors shadow-2xs">
+              <div className="flex items-center border border-[#E5E5EA] bg-white rounded-xs focus-within:border-[#A68A55] px-3 min-h-[44px] gap-3 transition-colors shadow-2xs">
                 <Mail className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
                 <input
+                  id="login-email"
                   type="email"
+                  inputMode="email"
+                  autoComplete="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="e.g. collector@darbaar.luxury"
-                  className="w-full bg-transparent text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
+                  className="w-full min-h-[42px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
                 />
               </div>
             </div>
 
             {/* Password Field */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#111111] block">
+              <label htmlFor="login-password" className="text-xs font-semibold text-[#111111] block">
                 Password *
               </label>
-              <div className="flex items-center border border-[#E5E5EA] bg-white rounded-xs focus-within:border-[#A68A55] px-3 py-2.5 gap-3 transition-colors shadow-2xs">
+              <div className="flex items-center border border-[#E5E5EA] bg-white rounded-xs focus-within:border-[#A68A55] px-3 min-h-[44px] gap-3 transition-colors shadow-2xs">
                 <Lock className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
                 <input
+                  id="login-password"
                   type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your confidential password"
-                  className="w-full bg-transparent text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
+                  className="w-full min-h-[42px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-[#686868] hover:text-[#111111] flex-shrink-0 p-1"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-[#686868] hover:text-[#111111] flex-shrink-0"
                   title={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -371,7 +380,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading || success}
-                className="w-full py-3.5 bg-[#263A31] text-white hover:bg-[#1B2A23] font-medium text-xs uppercase tracking-[0.2em] transition-all shadow-md flex items-center justify-center space-x-2 disabled:opacity-50"
+                className="w-full min-h-[46px] py-3.5 bg-[#263A31] text-white hover:bg-[#1B2A23] font-medium text-xs uppercase tracking-[0.2em] transition-all shadow-md flex items-center justify-center space-x-2 disabled:opacity-50"
               >
                 <span>{loading ? "Verifying Credentials..." : "Sign In to DARBAAR"}</span>
                 <ArrowRight className="w-4 h-4 text-[#C4AC79]" />
@@ -392,7 +401,7 @@ export default function LoginPage() {
             <div className="pt-1">
               <Link
                 href="/register"
-                className="inline-flex items-center space-x-1.5 px-4 py-2 bg-white border border-[#263A31] text-[#263A31] hover:bg-[#263A31] hover:text-white transition-all text-xs font-semibold uppercase tracking-wider rounded-xs"
+                className="min-h-[44px] inline-flex items-center space-x-1.5 px-4 py-2 bg-white border border-[#263A31] text-[#263A31] hover:bg-[#263A31] hover:text-white transition-all text-xs font-semibold uppercase tracking-wider rounded-xs"
               >
                 <UserPlus className="w-3.5 h-3.5 text-[#A68A55]" />
                 <span>Create an Account →</span>

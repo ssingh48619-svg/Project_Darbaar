@@ -70,8 +70,8 @@ export default function ClientDashboardPage() {
   return (
     <div className="w-full bg-[#F7F5F0] min-h-screen pb-24">
       {/* Top Client Profile Header Bar */}
-      <div className="bg-[#263A31] text-white border-b border-[#1B2A23] py-8 sm:py-10 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
+      <div className="bg-[#263A31] text-white border-b border-[#1B2A23] py-8 sm:py-10">
+        <div className="darbaar-container flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
           <div className="space-y-1">
             <div className="flex items-center space-x-2 text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#C4AC79]">
               <Shield className="w-3.5 h-3.5 flex-shrink-0" />
@@ -88,8 +88,9 @@ export default function ClientDashboardPage() {
 
           <div className="flex items-center space-x-3 w-full md:w-auto">
             <button
+              type="button"
               onClick={() => openInquiryModal()}
-              className="w-full md:w-auto inline-flex items-center justify-center space-x-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] font-medium text-[#111111] bg-[#C4AC79] hover:bg-white transition-colors"
+              className="w-full md:w-auto min-h-[44px] inline-flex items-center justify-center space-x-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] font-medium text-[#111111] bg-[#C4AC79] hover:bg-white transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Commission New Advisory</span>
@@ -100,7 +101,7 @@ export default function ClientDashboardPage() {
 
       {/* Main Navigation Sub-Bar */}
       <div className="bg-white border-b border-[#E5E5EA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center space-x-5 sm:space-x-8 overflow-x-auto text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.16em]">
+        <div className="darbaar-container flex items-center space-x-5 sm:space-x-8 overflow-x-auto text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.16em]">
           {[
             { id: "overview", label: "Overview & Analytics" },
             { id: "collection", label: `My Collection (${clientCollection.length})` },
@@ -110,8 +111,9 @@ export default function ClientDashboardPage() {
           ].map((tab) => (
             <button
               key={tab.id}
+              type="button"
               onClick={() => setActiveTab(tab.id as any)}
-              className={`py-4 border-b-2 font-medium whitespace-nowrap transition-colors ${
+              className={`min-h-[44px] py-3.5 border-b-2 font-medium whitespace-nowrap transition-colors ${
                 activeTab === tab.id
                   ? "border-[#263A31] text-[#263A31]"
                   : "border-transparent text-[#686868] hover:text-[#111111]"
@@ -124,7 +126,7 @@ export default function ClientDashboardPage() {
       </div>
 
       {/* Main Dashboard Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="darbaar-container pt-8">
         {activeTab === "overview" && (
           <div className="space-y-8">
             {/* 4 Summary Metric Cards */}
@@ -179,23 +181,24 @@ export default function ClientDashboardPage() {
                 <Shield className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-lg font-serif text-[#111111]">
+                <h2 className="text-lg font-serif text-[#111111]">
                   Vault Collection Ledger
-                </h3>
+                </h2>
                 <p className="text-xs text-[#686868] max-w-md mx-auto leading-relaxed">
                   Your private collection ledger is currently empty. Authenticated acquisitions and museum accession records will appear here upon transfer of custody.
                 </p>
               </div>
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
                 <button
+                  type="button"
                   onClick={() => openInquiryModal()}
-                  className="px-6 py-2.5 text-xs uppercase tracking-wider text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
+                  className="min-h-[44px] px-6 py-2.5 text-xs uppercase tracking-wider text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
                 >
                   Consult Advisory Desk
                 </button>
                 <Link
                   href="/marketplace"
-                  className="px-6 py-2.5 text-xs uppercase tracking-wider text-[#263A31] bg-white border border-[#263A31] hover:bg-[#F7F5F0] transition-colors"
+                  className="min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 text-xs uppercase tracking-wider text-[#263A31] bg-white border border-[#263A31] hover:bg-[#F7F5F0] transition-colors"
                 >
                   Explore Curated Holdings
                 </Link>
@@ -206,14 +209,15 @@ export default function ClientDashboardPage() {
 
         {activeTab === "collection" && (
           <div className="bg-white p-8 border border-[#E5E5EA] text-center space-y-4">
-            <h3 className="text-xl font-serif text-[#111111]">Registered Collection Assets</h3>
+            <h2 className="text-xl font-serif text-[#111111]">Registered Collection Assets</h2>
             <p className="text-xs text-[#686868] max-w-md mx-auto">
               No authenticated specimens currently held in your private vault. Once an acquisition mandate clears laboratory spectrometry and archival settlement, its ledger record will appear here.
             </p>
             <div className="pt-2">
               <button
+                type="button"
                 onClick={() => openInquiryModal()}
-                className="px-6 py-2.5 text-xs uppercase tracking-wider bg-[#263A31] text-white"
+                className="min-h-[44px] px-6 py-2.5 text-xs uppercase tracking-wider bg-[#263A31] text-white"
               >
                 Initiate Private Acquisition
               </button>
@@ -223,14 +227,14 @@ export default function ClientDashboardPage() {
 
         {activeTab === "saved" && (
           <div className="bg-white p-8 border border-[#E5E5EA] text-center space-y-4">
-            <h3 className="text-xl font-serif text-[#111111]">Saved Private Catalogue Records</h3>
+            <h2 className="text-xl font-serif text-[#111111]">Saved Private Catalogue Records</h2>
             <p className="text-xs text-[#686868] max-w-md mx-auto">
               No specimens saved to your private acquisition watchlist. Explore the curatorial catalogue or commission a bespoke acquisition through our private advisory desk.
             </p>
             <div className="pt-2">
               <Link
                 href="/marketplace"
-                className="inline-block px-6 py-2.5 text-xs uppercase tracking-wider bg-[#263A31] text-white"
+                className="min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 text-xs uppercase tracking-wider bg-[#263A31] text-white"
               >
                 Browse Curated Gallery
               </Link>
@@ -242,14 +246,15 @@ export default function ClientDashboardPage() {
           <div className="bg-white p-5 sm:p-8 border border-[#E5E5EA] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#E5E5EA] pb-4 gap-3">
               <div>
-                <h3 className="text-lg sm:text-xl font-serif text-[#111111]">Active Advisory & Sourcing Mandates</h3>
+                <h2 className="text-lg sm:text-xl font-serif text-[#111111]">Active Advisory & Sourcing Mandates</h2>
                 <p className="text-xs text-[#686868] mt-0.5">
                   Direct communication channels with the DARBAAR Curatorial Directorate.
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => openInquiryModal()}
-                className="w-full sm:w-auto px-4 py-2 text-xs uppercase tracking-wider text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors flex-shrink-0"
+                className="w-full sm:w-auto min-h-[44px] px-4 py-2 text-xs uppercase tracking-wider text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors flex-shrink-0"
               >
                 + New Mandate
               </button>
@@ -258,7 +263,7 @@ export default function ClientDashboardPage() {
             {userEnquiries.length === 0 ? (
               <div className="py-12 text-center space-y-3 bg-[#F7F5F0] border border-[#E5E5EA] p-6">
                 <Inbox className="w-8 h-8 text-[#A68A55] mx-auto" />
-                <h4 className="text-base font-serif text-[#111111]">No Active Mandates on File</h4>
+                <h3 className="text-base font-serif text-[#111111]">No Active Mandates on File</h3>
                 <p className="text-xs text-[#686868] max-w-md mx-auto">
                   When you submit an acquisition inquiry or advisory mandate, status updates and curatorial correspondence will appear here.
                 </p>
@@ -271,9 +276,9 @@ export default function ClientDashboardPage() {
                       <span className="text-[10px] font-mono text-[#A68A55]">
                         {m._id ? `REF-${m._id.slice(-6).toUpperCase()}` : "DARBAAR-MND"}
                       </span>
-                      <h4 className="text-sm font-serif text-[#111111] font-medium">
+                      <h3 className="text-sm font-serif text-[#111111] font-medium">
                         {m.assetTitle || m.inquiryType || "Confidential Advisory Mandate"}
-                      </h4>
+                      </h3>
                       <p className="text-xs text-[#686868]">
                         Salon: {m.preferredSalon || "Geneva / Mumbai"} • Date: {new Date(m.createdAt || Date.now()).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                       </p>
@@ -290,14 +295,15 @@ export default function ClientDashboardPage() {
 
         {activeTab === "documents" && (
           <div className="bg-white p-8 border border-[#E5E5EA] text-center space-y-4">
-            <h3 className="text-xl font-serif text-[#111111]">Certified Archival Documents & Reports</h3>
+            <h2 className="text-xl font-serif text-[#111111]">Certified Archival Documents & Reports</h2>
             <p className="text-xs text-[#686868] max-w-md mx-auto">
               Certified provenance certificates, laboratory spectrometry reports, and Swiss freeport storage receipts will be issued directly to your account upon verified specimen acquisition.
             </p>
             <div className="pt-2">
               <button
+                type="button"
                 onClick={() => openInquiryModal()}
-                className="px-6 py-2.5 text-xs uppercase tracking-wider bg-[#263A31] text-white"
+                className="min-h-[44px] px-6 py-2.5 text-xs uppercase tracking-wider bg-[#263A31] text-white"
               >
                 Request Archival Verification
               </button>

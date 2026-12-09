@@ -119,34 +119,64 @@ export default function MarketplacePage() {
     <div className="w-full bg-[#FFFFFF] min-h-screen">
       {/* Editorial Header */}
       <section className="bg-[#263A31] text-white py-12 sm:py-20 border-b border-[#1B2A23]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+        <div className="darbaar-container space-y-3">
           <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[#C4AC79] font-semibold">
             <Sparkles className="w-3.5 h-3.5 flex-shrink-0" />
             <span>Curated Global Catalogue</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal">
+          <h1 className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif font-normal leading-tight darbaar-balance">
             The Complete DARBAAR Collection
           </h1>
-          <p className="text-xs sm:text-sm text-[#EAE5DC]/80 font-light max-w-2xl leading-relaxed">
-            Every object below has been documented with archival provenance, independent physical condition scorecards, and expert dossier corroboration.
-          </p>
+          {activeCatalog.length > 0 && (
+            <p className="text-xs sm:text-sm text-[#EAE5DC]/80 font-light max-w-2xl leading-relaxed">
+              Every object below has been documented with archival provenance, independent physical condition scorecards, and expert dossier corroboration.
+            </p>
+          )}
         </div>
       </section>
 
       {/* Main Filter & Catalogue Container */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6 sm:space-y-8">
+      <section className="darbaar-container py-8 sm:py-12 space-y-6 sm:space-y-8">
+        {activeCatalog.length === 0 ? (
+          <div className="py-14 sm:py-20 text-center space-y-6 bg-[#F7F5F0] border border-[#E5E5EA] p-6 sm:p-12 max-w-3xl mx-auto">
+            <div className="space-y-2">
+              <h2 className="text-2xl sm:text-3xl font-serif text-[#111111] darbaar-balance">
+                The catalogue is being prepared
+              </h2>
+              <p className="text-xs sm:text-sm text-[#5A5A5A] max-w-xl mx-auto font-light leading-relaxed">
+                Objects enter the public registry only after independent condition reporting and provenance documentation are finalized.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
+              <Link
+                href="/contact"
+                className="min-h-[44px] inline-flex items-center justify-center px-6 py-3 text-xs uppercase tracking-[0.18em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
+              >
+                Tell us what you&apos;re looking for
+              </Link>
+              <Link
+                href="/sell"
+                className="min-h-[44px] inline-flex items-center justify-center px-6 py-3 text-xs uppercase tracking-[0.18em] font-medium text-[#263A31] bg-white border border-[#263A31] hover:bg-[#EAE5DC] transition-colors"
+              >
+                Consign a piece
+              </Link>
+            </div>
+          </div>
+        ) : (
+        <>
         {/* Filter Bar Controls */}
         <div className="bg-[#F7F5F0] border border-[#E5E5EA] p-4 sm:p-5 space-y-4 rounded-xs shadow-xs">
           {/* Top Search Input & View Toggles */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
-            <div className="flex items-center border border-[#E5E5EA] bg-white px-3 py-2 gap-2.5 w-full sm:max-w-md focus-within:border-[#A68A55] rounded-xs shadow-2xs">
+            <div className="flex items-center border border-[#E5E5EA] bg-white px-3 min-h-[44px] gap-2.5 w-full sm:max-w-md focus-within:border-[#A68A55] rounded-xs shadow-2xs">
               <Search className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
               <input
-                type="text"
+                type="search"
+                aria-label="Search collection"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by maison, artist, reference number, or provenance..."
-                className="w-full bg-transparent text-xs text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
+                className="w-full min-h-[42px] bg-transparent text-base sm:text-xs text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
               />
             </div>
 
@@ -154,11 +184,12 @@ export default function MarketplacePage() {
               {/* Sort By Dropdown */}
               <div className="flex items-center space-x-1.5 text-xs text-[#111111] min-w-0 flex-1 sm:flex-initial">
                 <ArrowUpDown className="w-3.5 h-3.5 text-[#A68A55] flex-shrink-0" />
-                <span className="text-[10px] uppercase tracking-wider text-[#686868] hidden md:inline">Sort:</span>
+                <label htmlFor="marketplace-sort" className="text-[10px] uppercase tracking-wider text-[#686868] hidden md:inline">Sort:</label>
                 <select
+                  id="marketplace-sort"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
-                  className="w-full sm:w-auto px-2.5 py-1.5 text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55] min-w-0"
+                  className="w-full sm:w-auto min-h-[44px] px-2.5 py-2 text-base sm:text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55] min-w-0"
                 >
                   <option value="valuation-desc">Valuation: Highest First</option>
                   <option value="valuation-asc">Valuation: Lowest First</option>
@@ -171,8 +202,11 @@ export default function MarketplacePage() {
               {/* View Mode Toggle */}
               <div className="flex items-center border border-[#E5E5EA] bg-white p-0.5 rounded-xs flex-shrink-0">
                 <button
+                  type="button"
                   onClick={() => setViewMode("grid")}
-                  className={`p-1.5 transition-colors ${
+                  aria-label="Grid View"
+                  aria-pressed={viewMode === "grid"}
+                  className={`min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors ${
                     viewMode === "grid" ? "bg-[#263A31] text-white" : "text-[#686868] hover:text-[#111111]"
                   }`}
                   title="Grid View"
@@ -180,8 +214,11 @@ export default function MarketplacePage() {
                   <Grid className="w-4 h-4" />
                 </button>
                 <button
+                  type="button"
                   onClick={() => setViewMode("ledger")}
-                  className={`p-1.5 transition-colors ${
+                  aria-label="Archival Ledger View"
+                  aria-pressed={viewMode === "ledger"}
+                  className={`min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors ${
                     viewMode === "ledger" ? "bg-[#263A31] text-white" : "text-[#686868] hover:text-[#111111]"
                   }`}
                   title="Archival Ledger View"
@@ -195,12 +232,13 @@ export default function MarketplacePage() {
           {/* Sub Filter Dropdowns */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-[#E5E5EA]">
             {/* Category Select */}
-            <div className="space-y-1">
-              <label className="text-[10px] uppercase tracking-wider text-[#686868] block">Field</label>
+            <div className="space-y-1 min-w-0">
+              <label htmlFor="filter-category" className="text-[10px] uppercase tracking-wider text-[#686868] block">Field</label>
               <select
+                id="filter-category"
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="w-full px-2.5 py-1.5 text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55]"
+                className="w-full min-h-[44px] px-2.5 py-2 text-base sm:text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55]"
               >
                 <option value="all">All Departments ({assets.length})</option>
                 <option value="fine-art">Fine Art & Miniatures</option>
@@ -210,12 +248,13 @@ export default function MarketplacePage() {
             </div>
 
             {/* Maker / Maison Select */}
-            <div className="space-y-1">
-              <label className="text-[10px] uppercase tracking-wider text-[#686868] block">Maison / Atelier</label>
+            <div className="space-y-1 min-w-0">
+              <label htmlFor="filter-maker" className="text-[10px] uppercase tracking-wider text-[#686868] block">Maison / Atelier</label>
               <select
+                id="filter-maker"
                 value={makerFilter}
                 onChange={(e) => setMakerFilter(e.target.value)}
-                className="w-full px-2.5 py-1.5 text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55]"
+                className="w-full min-h-[44px] px-2.5 py-2 text-base sm:text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55]"
               >
                 <option value="all">All Maisons & Ateliers</option>
                 {uniqueMakers.map((m) => (
@@ -227,12 +266,13 @@ export default function MarketplacePage() {
             </div>
 
             {/* Provenance Tier Select */}
-            <div className="space-y-1">
-              <label className="text-[10px] uppercase tracking-wider text-[#686868] block">Provenance Tier</label>
+            <div className="space-y-1 min-w-0">
+              <label htmlFor="filter-provenance" className="text-[10px] uppercase tracking-wider text-[#686868] block">Provenance Tier</label>
               <select
+                id="filter-provenance"
                 value={provenanceFilter}
                 onChange={(e) => setProvenanceFilter(e.target.value)}
-                className="w-full px-2.5 py-1.5 text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55]"
+                className="w-full min-h-[44px] px-2.5 py-2 text-base sm:text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55]"
               >
                 <option value="all">All Provenance Statuses</option>
                 <option value="Palace Heritage">Palace Heritage (Royal)</option>
@@ -245,9 +285,10 @@ export default function MarketplacePage() {
             {/* Reset Filters Action */}
             <div className="flex items-end">
               <button
+                type="button"
                 onClick={handleResetFilters}
                 disabled={!hasActiveFilters}
-                className="w-full py-2 px-3 text-xs uppercase tracking-wider font-medium text-[#263A31] border border-[#E5E5EA] bg-white hover:bg-[#EAE5DC] transition-colors disabled:opacity-40 flex items-center justify-center space-x-1.5"
+                className="w-full min-h-[44px] py-2 px-3 text-xs uppercase tracking-wider font-medium text-[#263A31] border border-[#E5E5EA] bg-white hover:bg-[#EAE5DC] transition-colors disabled:opacity-40 flex items-center justify-center space-x-1.5"
               >
                 <RotateCcw className="w-3.5 h-3.5 text-[#A68A55]" />
                 <span>Reset Filters</span>
@@ -269,15 +310,16 @@ export default function MarketplacePage() {
         {/* Assets Display: Grid View vs. Archival Ledger Table */}
         {filteredAssets.length === 0 ? (
           <div className="py-20 text-center space-y-4 bg-[#F7F5F0] border border-[#E5E5EA] p-8">
-            <h3 className="text-xl font-serif text-[#111111]">
+            <h2 className="text-xl font-serif text-[#111111]">
               No Matching Curated Specimens Located
-            </h3>
+            </h2>
             <p className="text-xs text-[#686868] max-w-md mx-auto">
               Our private advisory desk maintains off-market mandates with royal estates and private trusts. Submit a sourcing request to acquire specific references.
             </p>
             <button
+              type="button"
               onClick={() => openInquiryModal()}
-              className="px-6 py-2.5 text-xs uppercase tracking-wider text-white bg-[#263A31]"
+              className="min-h-[44px] px-6 py-2.5 text-xs uppercase tracking-wider text-white bg-[#263A31]"
             >
               Submit Private Acquisition Mandate
             </button>
@@ -357,14 +399,14 @@ export default function MarketplacePage() {
                       <button
                         type="button"
                         onClick={() => openSpecimenModal(asset)}
-                        className="w-full text-center py-2.5 px-2 text-[10px] uppercase tracking-[0.16em] font-medium text-[#111111] bg-[#F7F5F0] hover:bg-[#EAE5DC] border border-[#E5E5EA] transition-colors"
+                        className="w-full min-h-[44px] text-center py-2.5 px-2 text-[10px] uppercase tracking-[0.16em] font-medium text-[#111111] bg-[#F7F5F0] hover:bg-[#EAE5DC] border border-[#E5E5EA] transition-colors"
                       >
                         Inspect Specimen
                       </button>
                       <button
                         type="button"
                         onClick={() => openInquiryModal(asset)}
-                        className="w-full text-center py-2.5 px-2 text-[10px] uppercase tracking-[0.16em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
+                        className="w-full min-h-[44px] text-center py-2.5 px-2 text-[10px] uppercase tracking-[0.16em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
                       >
                         Enquire Privately
                       </button>
@@ -437,6 +479,8 @@ export default function MarketplacePage() {
               </table>
             </div>
           </div>
+        )}
+        </>
         )}
       </section>
     </div>

@@ -243,7 +243,7 @@ export default function RegisterPage() {
           <div className="space-y-5">
             {/* Error Notification */}
             {error && (
-              <div className="p-3.5 bg-red-50 border border-red-200 text-red-800 text-xs rounded-xs flex items-start space-x-2.5">
+              <div role="alert" aria-live="assertive" className="p-3.5 bg-red-50 border border-red-200 text-red-800 text-xs rounded-xs flex items-start space-x-2.5">
                 <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
                 <p className="font-medium">{error}</p>
               </div>
@@ -272,26 +272,29 @@ export default function RegisterPage() {
 
             <form onSubmit={handleVerifyOtp} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#111111] flex items-center justify-between">
+                <label htmlFor="register-otp" className="text-xs font-semibold text-[#111111] flex items-center justify-between">
                   <span>Enter 6-Digit Code</span>
                   <span className="text-[10px] text-[#A68A55] font-mono">NUMERIC PASSKEY</span>
                 </label>
                 <input
+                  id="register-otp"
                   type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
                   required
                   autoFocus
                   maxLength={6}
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                   placeholder="• • • • • •"
-                  className="w-full text-center tracking-[0.5em] font-mono text-2xl py-3 border-2 border-[#A68A55] text-[#263A31] bg-white rounded-xs focus:outline-none focus:ring-2 focus:ring-[#A68A55]/30 font-bold placeholder:text-gray-300"
+                  className="w-full min-h-[48px] text-center tracking-[0.5em] font-mono text-2xl py-3 border-2 border-[#A68A55] text-[#263A31] bg-white rounded-xs focus:outline-none focus:ring-2 focus:ring-[#A68A55]/30 font-bold placeholder:text-gray-300"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading || otp.trim().length !== 6}
-                className="w-full py-3.5 bg-[#263A31] text-white hover:bg-[#1B2A23] font-medium text-xs uppercase tracking-[0.2em] transition-all shadow-md flex items-center justify-center space-x-2 disabled:opacity-50"
+                className="w-full min-h-[46px] py-3.5 bg-[#263A31] text-white hover:bg-[#1B2A23] font-medium text-xs uppercase tracking-[0.2em] transition-all shadow-md flex items-center justify-center space-x-2 disabled:opacity-50"
               >
                 <span>{loading ? "Verifying Passkey..." : "Verify Passkey & Activate"}</span>
                 <ArrowRight className="w-4 h-4 text-[#C4AC79]" />
@@ -307,7 +310,7 @@ export default function RegisterPage() {
                   setError("");
                   setResendMessage("");
                 }}
-                className="inline-flex items-center text-[#263A31] hover:underline space-x-1"
+                className="min-h-[44px] inline-flex items-center text-[#263A31] hover:underline space-x-1"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Edit Details / Change Email</span>
@@ -317,7 +320,7 @@ export default function RegisterPage() {
                 type="button"
                 disabled={resendCountdown > 0 || resending}
                 onClick={handleResendOtp}
-                className="inline-flex items-center text-[#A68A55] hover:text-[#8E7343] font-semibold disabled:opacity-50 space-x-1"
+                className="min-h-[44px] inline-flex items-center text-[#A68A55] hover:text-[#8E7343] font-semibold disabled:opacity-50 space-x-1"
               >
                 <RotateCw className={`w-3.5 h-3.5 ${resending ? "animate-spin" : ""}`} />
                 <span>
@@ -335,7 +338,7 @@ export default function RegisterPage() {
           <form onSubmit={handleSubmitForm} className="space-y-4">
             {/* Error Notification */}
             {error && (
-              <div className="p-3.5 bg-red-50 border border-red-200 text-red-800 text-xs rounded-xs flex items-start space-x-2.5">
+              <div role="alert" aria-live="assertive" className="p-3.5 bg-red-50 border border-red-200 text-red-800 text-xs rounded-xs flex items-start space-x-2.5">
                 <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <p className="font-medium">{error}</p>
@@ -353,81 +356,92 @@ export default function RegisterPage() {
 
             {/* Full Name Field */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#111111] flex items-center justify-between">
+              <label htmlFor="register-fullname" className="text-xs font-semibold text-[#111111] flex items-center justify-between">
                 <span>1. Full Name *</span>
                 <span className="text-[10px] text-[#686868] font-normal">Required</span>
               </label>
-              <div className="flex items-center border border-[#E5E5EA] bg-white rounded-xs focus-within:border-[#A68A55] px-3 py-2.5 gap-3 transition-colors shadow-2xs">
+              <div className="flex items-center border border-[#E5E5EA] bg-white rounded-xs focus-within:border-[#A68A55] px-3 min-h-[44px] gap-3 transition-colors shadow-2xs">
                 <User className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
                 <input
+                  id="register-fullname"
                   type="text"
+                  autoComplete="name"
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g. Satyam Kumar or Lord Alistair Vance"
-                  className="w-full bg-transparent text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
+                  className="w-full min-h-[42px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
                 />
               </div>
             </div>
 
             {/* Email Field */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#111111] flex items-center justify-between">
+              <label htmlFor="register-email" className="text-xs font-semibold text-[#111111] flex items-center justify-between">
                 <span>2. Confidential Email Address *</span>
                 <span className="text-[10px] text-[#A68A55] font-semibold">OTP Verification Required</span>
               </label>
-              <div className="flex items-center border border-[#E5E5EA] bg-white rounded-xs focus-within:border-[#A68A55] px-3 py-2.5 gap-3 transition-colors shadow-2xs">
+              <div className="flex items-center border border-[#E5E5EA] bg-white rounded-xs focus-within:border-[#A68A55] px-3 min-h-[44px] gap-3 transition-colors shadow-2xs">
                 <Mail className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
                 <input
+                  id="register-email"
                   type="email"
+                  inputMode="email"
+                  autoComplete="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="e.g. collector@darbaar.luxury"
-                  className="w-full bg-transparent text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
+                  className="w-full min-h-[42px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
                 />
               </div>
             </div>
 
             {/* Mobile Number Field (Optional) */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#111111] flex items-center justify-between">
+              <label htmlFor="register-phone" className="text-xs font-semibold text-[#111111] flex items-center justify-between">
                 <span>3. Direct Telephone / Mobile</span>
                 <span className="text-[10px] text-[#686868] font-normal">(Optional)</span>
               </label>
-              <div className="flex items-center border border-[#E5E5EA] bg-white rounded-xs focus-within:border-[#A68A55] px-3 py-2.5 gap-3 transition-colors shadow-2xs">
+              <div className="flex items-center border border-[#E5E5EA] bg-white rounded-xs focus-within:border-[#A68A55] px-3 min-h-[44px] gap-3 transition-colors shadow-2xs">
                 <Phone className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
                 <input
+                  id="register-phone"
                   type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="e.g. +91 98765 43210 or +44 20 7946 0912"
-                  className="w-full bg-transparent text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
+                  className="w-full min-h-[42px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
                 />
               </div>
             </div>
 
             {/* Password Field */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#111111] flex items-center justify-between">
+              <label htmlFor="register-password" className="text-xs font-semibold text-[#111111] flex items-center justify-between">
                 <span>4. Create Confidential Password *</span>
                 <span className="text-[10px] text-[#686868] font-normal">Minimum 6 characters</span>
               </label>
-              <div className="flex items-center border border-[#E5E5EA] bg-white rounded-xs focus-within:border-[#A68A55] px-3 py-2.5 gap-3 transition-colors shadow-2xs">
+              <div className="flex items-center border border-[#E5E5EA] bg-white rounded-xs focus-within:border-[#A68A55] px-3 min-h-[44px] gap-3 transition-colors shadow-2xs">
                 <Lock className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
                 <input
+                  id="register-password"
                   type={showPassword ? "text" : "password"}
+                  autoComplete="new-password"
                   required
                   minLength={6}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Create your confidential password"
-                  className="w-full bg-transparent text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
+                  className="w-full min-h-[42px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-[#686868] hover:text-[#111111] flex-shrink-0 p-1"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-[#686868] hover:text-[#111111] flex-shrink-0"
                   title={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -437,25 +451,28 @@ export default function RegisterPage() {
 
             {/* Confirm Password Field */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#111111] flex items-center justify-between">
+              <label htmlFor="register-confirm-password" className="text-xs font-semibold text-[#111111] flex items-center justify-between">
                 <span>5. Confirm Confidential Password *</span>
                 <span className="text-[10px] text-[#686868] font-normal">Must match above</span>
               </label>
-              <div className="flex items-center border border-[#E5E5EA] bg-white rounded-xs focus-within:border-[#A68A55] px-3 py-2.5 gap-3 transition-colors shadow-2xs">
+              <div className="flex items-center border border-[#E5E5EA] bg-white rounded-xs focus-within:border-[#A68A55] px-3 min-h-[44px] gap-3 transition-colors shadow-2xs">
                 <Lock className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
                 <input
+                  id="register-confirm-password"
                   type={showConfirmPassword ? "text" : "password"}
+                  autoComplete="new-password"
                   required
                   minLength={6}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter your password to confirm"
-                  className="w-full bg-transparent text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
+                  className="w-full min-h-[42px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="text-[#686868] hover:text-[#111111] flex-shrink-0 p-1"
+                  aria-label={showConfirmPassword ? "Hide confirmation password" : "Show confirmation password"}
+                  className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-[#686868] hover:text-[#111111] flex-shrink-0"
                   title={showConfirmPassword ? "Hide password" : "Show password"}
                 >
                   {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -463,7 +480,7 @@ export default function RegisterPage() {
               </div>
               {confirmPassword && password !== confirmPassword && (
                 <p className="text-[11px] text-red-600 font-medium pt-0.5">
-                  ⚠️ Passwords do not match. Please verify both entries.
+                  Passwords do not match. Please verify both entries.
                 </p>
               )}
             </div>
@@ -473,7 +490,7 @@ export default function RegisterPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-[#263A31] text-white hover:bg-[#1B2A23] font-medium text-xs uppercase tracking-[0.2em] transition-all shadow-md flex items-center justify-center space-x-2 disabled:opacity-50"
+                className="w-full min-h-[46px] py-3.5 bg-[#263A31] text-white hover:bg-[#1B2A23] font-medium text-xs uppercase tracking-[0.2em] transition-all shadow-md flex items-center justify-center space-x-2 disabled:opacity-50"
               >
                 <span>{loading ? "Dispatching Verification..." : "Continue to Verification"}</span>
                 <ArrowRight className="w-4 h-4 text-[#C4AC79]" />

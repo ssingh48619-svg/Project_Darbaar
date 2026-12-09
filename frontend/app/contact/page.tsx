@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, Globe, MapPin, Send, CheckCircle2, Shield } from "lucide-react";
+import { Mail, CheckCircle2, Shield } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
 import { darbaarApi } from "@/lib/api";
 
@@ -47,157 +47,171 @@ export default function ContactPage() {
   return (
     <div className="w-full bg-white min-h-screen">
       <section className="bg-[#F7F5F0] border-b border-[#E5E5EA] py-12 sm:py-20 lg:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-4">
-          <span className="text-[10px] uppercase tracking-[0.25em] text-[#A68A55] font-semibold block">
-            Private Communication
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-serif text-[#111111] font-normal leading-tight">
-            Private Appointments & Inquiries
-          </h1>
-          <p className="text-sm sm:text-base text-[#686868] font-light leading-relaxed">
-            All inquiries are managed directly by our senior advisory desk. Private viewing appointments are scheduled within secure vault corridors in Geneva, London, New York, and Singapore.
-          </p>
+        <div className="darbaar-container">
+          <div className="max-w-3xl space-y-4">
+            <span className="text-[10px] uppercase tracking-[0.25em] text-[#A68A55] font-semibold block">
+              Private Communication
+            </span>
+            <h1 className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif text-[#111111] font-normal leading-tight darbaar-balance">
+              Private Appointments & Inquiries
+            </h1>
+            <p className="text-sm sm:text-base text-[#686868] font-light leading-relaxed max-w-[65ch]">
+              All inquiries are managed directly by our senior advisory desk. Private viewing appointments are scheduled within secure vault corridors in Geneva, London, New York, and Singapore.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-20 darbaar-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12">
           {/* Left Column: Direct Inquiries Form */}
-          <div className="lg:col-span-7 bg-[#F7F5F0] p-5 sm:p-8 border border-[#E5E5EA]">
+          <div className="lg:col-span-7 min-w-0 bg-[#F7F5F0] p-5 sm:p-8 border border-[#E5E5EA]">
             {submitted ? (
-              <div className="py-16 text-center space-y-4">
+              <div className="py-16 text-center space-y-4" role="status" aria-live="polite">
                 <CheckCircle2 className="w-12 h-12 text-[#263A31] mx-auto" />
-                <h3 className="text-2xl font-serif text-[#111111]">
+                <h2 className="text-2xl font-serif text-[#111111]">
                   Appointment Request Transmitted
-                </h3>
+                </h2>
                 <p className="text-xs text-[#686868] max-w-md mx-auto">
                   Our Senior Advisory Partner will contact you within 24 hours to confirm your private salon appointment details.
                 </p>
                 <button
+                  type="button"
                   onClick={() => setSubmitted(false)}
-                  className="px-6 py-2.5 text-xs uppercase tracking-wider text-white bg-[#263A31]"
+                  className="min-h-[44px] px-6 py-2.5 text-xs uppercase tracking-wider text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
                 >
                   Submit Another Request
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <h3 className="text-xl font-serif text-[#111111]">
+                <h2 className="text-xl font-serif text-[#111111]">
                   Schedule a Private Consultation
-                </h3>
+                </h2>
                 <p className="text-xs text-[#686868] font-light">
                   Please provide your contact information to coordinate viewing in our planned appointment corridors.
                 </p>
 
-                <div className="space-y-1">
-                  <label className="text-[11px] uppercase tracking-wider text-[#111111] font-medium">
+                {errorMessage && (
+                  <div role="alert" className="p-3 bg-red-50 border border-red-200 text-red-800 text-xs">
+                    {errorMessage}
+                  </div>
+                )}
+
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-name" className="text-[11px] uppercase tracking-wider text-[#111111] font-medium block">
                     Full Name *
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
                     required
+                    autoComplete="name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55]"
+                    className="w-full min-h-[44px] px-3 py-2 text-base sm:text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55]"
                     placeholder="Principal Name"
                   />
                 </div>
 
-                <div className="space-y-1">
-                  <label className="text-[11px] uppercase tracking-wider text-[#111111] font-medium">
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-email" className="text-[11px] uppercase tracking-wider text-[#111111] font-medium block">
                     Confidential Email *
                   </label>
                   <input
+                    id="contact-email"
                     type="email"
+                    inputMode="email"
                     required
+                    autoComplete="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55]"
+                    className="w-full min-h-[44px] px-3 py-2 text-base sm:text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55]"
                     placeholder="name@domain.com"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <label className="text-[11px] uppercase tracking-wider text-[#111111] font-medium">
-                      Preferred Salon Corridor
+                  <div className="space-y-1.5 min-w-0">
+                    <label htmlFor="contact-city" className="text-[11px] uppercase tracking-wider text-[#111111] font-medium block">
+                      Preferred city (appointments are planned)
                     </label>
                     <select
+                      id="contact-city"
                       value={formData.corridor}
                       onChange={(e) => setFormData({ ...formData, corridor: e.target.value })}
-                      className="w-full px-3 py-2 text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55]"
+                      className="w-full min-h-[44px] px-3 py-2 text-base sm:text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55]"
                     >
-                      <option value="Geneva">Geneva Freeport Suite</option>
-                      <option value="London">London Mayfair Corridor</option>
-                      <option value="New York">New York Upper East Side</option>
-                      <option value="Singapore">Singapore FreePort</option>
-                      <option value="Mumbai">Mumbai Heritage Desk</option>
-                      <option value="Dubai">Dubai DIFC Liaison</option>
+                      <option value="Geneva">Geneva</option>
+                      <option value="London">London</option>
+                      <option value="New York">New York</option>
+                      <option value="Singapore">Singapore</option>
+                      <option value="Mumbai">Mumbai</option>
+                      <option value="Dubai">Dubai</option>
                     </select>
                   </div>
 
-                  <div className="space-y-1">
-                    <label className="text-[11px] uppercase tracking-wider text-[#111111] font-medium">
+                  <div className="space-y-1.5 min-w-0">
+                    <label htmlFor="contact-interest" className="text-[11px] uppercase tracking-wider text-[#111111] font-medium block">
                       Nature of Engagement
                     </label>
                     <select
+                      id="contact-interest"
                       value={formData.interest}
                       onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
-                      className="w-full px-3 py-2 text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55]"
+                      className="w-full min-h-[44px] px-3 py-2 text-base sm:text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55]"
                     >
                       <option value="Acquisition">Acquisition Inquiry</option>
-                      <option value="Consignment">Consignment & Consignee Valuation</option>
+                      <option value="Consignment">Consignment &amp; Consignee Valuation</option>
                       <option value="Provenance">Provenance Due Diligence</option>
                       <option value="Viewing">Private Viewing Appointment</option>
                     </select>
                   </div>
                 </div>
 
-                <div className="space-y-1">
-                  <label className="text-[11px] uppercase tracking-wider text-[#111111] font-medium">
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-message" className="text-[11px] uppercase tracking-wider text-[#111111] font-medium block">
                     Confidential Requirements
                   </label>
                   <textarea
+                    id="contact-message"
                     rows={4}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55]"
+                    className="w-full px-3 py-2.5 text-base sm:text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55]"
                     placeholder="Specify subject reference numbers or areas of interest..."
                   ></textarea>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
+                  disabled={loading}
+                  className="w-full min-h-[46px] py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors disabled:opacity-50"
                 >
-                  Submit Confidential Request
+                  {loading ? "Submitting Request..." : "Submit Confidential Request"}
                 </button>
               </form>
             )}
           </div>
 
           {/* Right Column: Communications Information */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 min-w-0 space-y-6">
             <div className="p-6 bg-white border border-[#E5E5EA] space-y-4">
-              <h4 className="text-xs uppercase tracking-[0.2em] text-[#A68A55] font-semibold">
+              <h2 className="text-xs uppercase tracking-[0.2em] text-[#A68A55] font-semibold">
                 Central Advisory Communications
-              </h4>
+              </h2>
               <div className="space-y-2 text-xs text-[#111111]">
-                <a href="mailto:darbaar3001@gmail.com" className="flex items-center space-x-2 text-[#263A31] hover:underline font-medium">
-                  <Mail className="w-4 h-4 text-[#A68A55]" />
+                <a href="mailto:darbaar3001@gmail.com" className="min-h-[44px] inline-flex items-center space-x-2 text-[#263A31] hover:underline font-medium break-all">
+                  <Mail className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
                   <span>darbaar3001@gmail.com</span>
                 </a>
-                <p className="flex items-center space-x-2">
-                  <Globe className="w-4 h-4 text-[#263A31]" />
-                  <span>Encrypted Client Communication Portal</span>
-                </p>
               </div>
             </div>
 
             <div className="p-6 bg-[#F7F5F0] border border-[#E5E5EA] space-y-3">
-              <h4 className="text-xs uppercase tracking-[0.2em] text-[#111111] font-semibold">
+              <h2 className="text-xs uppercase tracking-[0.2em] text-[#111111] font-semibold">
                 Planned Salon Corridors
-              </h4>
+              </h2>
               <p className="text-xs text-[#686868] font-light leading-relaxed">
                 DARBAAR conducts private appointments in partner vault and gallery corridors across Geneva, London, New York, Singapore, Mumbai, and Dubai. Exact viewing suites are disclosed following KYC and appointment confirmation.
               </p>
