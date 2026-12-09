@@ -43,22 +43,24 @@ export default function TimepiecesPage() {
     <div className="w-full bg-[#FFFFFF] min-h-screen">
       {/* Department Hero */}
       <section className="bg-[#263A31] text-white py-12 sm:py-20 lg:py-24 border-b border-[#1B2A23]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl space-y-4">
-          <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[#C4AC79] font-semibold">
-            <Watch className="w-3.5 h-3.5 flex-shrink-0" />
-            <span>Haute Horlogerie • DARBAAR</span>
+        <div className="darbaar-container">
+          <div className="max-w-4xl space-y-4">
+            <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[#C4AC79] font-semibold">
+              <Watch className="w-3.5 h-3.5 flex-shrink-0" />
+              <span>Haute Horlogerie • DARBAAR</span>
+            </div>
+            <h1 className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif font-normal leading-tight darbaar-balance">
+              Rare Timepieces & Haute Horlogerie
+            </h1>
+            <p className="text-sm sm:text-base text-[#EAE5DC]/80 font-light leading-relaxed max-w-[65ch]">
+              Curated advisory for the world&apos;s most discerning collectors. Every horological specimen evaluated by DARBAAR is examined in person by independent specialists before it is offered, prioritizing untouched original condition and unquestioned provenance.
+            </p>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-serif font-normal leading-tight">
-            Rare Timepieces & Haute Horlogerie
-          </h1>
-          <p className="text-sm sm:text-base text-[#EAE5DC]/80 font-light leading-relaxed">
-            Curated advisory for the world&apos;s most discerning collectors. Every horological specimen evaluated by DARBAAR undergoes rigorous physical examination in our Geneva and London vault suites, prioritizing untouched original condition and unquestioned provenance.
-          </p>
         </div>
       </section>
 
       {/* Main Department Treatise */}
-      <section className="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-20">
+      <section className="py-12 sm:py-20 lg:py-24 darbaar-container space-y-14 sm:space-y-20">
         <div className="space-y-8 sm:space-y-12">
           <div className="border-b border-[#E5E5EA] pb-5 sm:pb-6">
             <span className="text-xs uppercase tracking-[0.25em] text-[#A68A55] font-semibold block">
@@ -75,18 +77,19 @@ export default function TimepiecesPage() {
                 key={idx}
                 className="bg-[#F7F5F0] border border-[#E5E5EA] p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center"
               >
-                <div className="lg:col-span-5 relative h-56 sm:h-72 lg:h-84 w-full bg-[#EAE5DC] overflow-hidden border border-[#E5E5EA]">
+                <div className="lg:col-span-5 min-w-0 relative h-56 sm:h-72 lg:h-84 w-full bg-[#EAE5DC] overflow-hidden border border-[#E5E5EA]">
                   <LuxuryImage
                     src={c.image}
                     alt={`${c.title} - Rare Timepieces | DARBAAR`}
                     fallbackTitle={c.title}
                     categoryLabel={c.maisons}
                     fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover"
                   />
                 </div>
 
-                <div className="lg:col-span-7 space-y-4">
+                <div className="lg:col-span-7 min-w-0 space-y-4">
                   <div>
                     <span className="text-[10px] uppercase tracking-wider text-[#A68A55] font-semibold">
                       {c.maisons}
@@ -185,14 +188,14 @@ export default function TimepiecesPage() {
                         <button
                           type="button"
                           onClick={() => openSpecimenModal(asset)}
-                          className="w-full text-center py-2 text-[10px] uppercase tracking-[0.16em] font-medium text-[#111111] bg-white hover:bg-[#EAE5DC] border border-[#E5E5EA] transition-colors"
+                          className="w-full min-h-[44px] text-center py-2 text-[10px] uppercase tracking-[0.16em] font-medium text-[#111111] bg-white hover:bg-[#EAE5DC] border border-[#E5E5EA] transition-colors"
                         >
                           Scorecard
                         </button>
                         <button
                           type="button"
                           onClick={() => openInquiryModal(asset)}
-                          className="w-full text-center py-2 text-[10px] uppercase tracking-[0.16em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
+                          className="w-full min-h-[44px] text-center py-2 text-[10px] uppercase tracking-[0.16em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
                         >
                           Inquire
                         </button>
@@ -207,15 +210,16 @@ export default function TimepiecesPage() {
 
         {/* Advisory Action Section */}
         <div className="p-6 sm:p-12 bg-[#263A31] text-[#F7F5F0] text-center space-y-5 sm:space-y-6 max-w-3xl mx-auto rounded-xs">
-          <h3 className="text-xl sm:text-3xl font-serif text-white">
+          <h2 className="text-xl sm:text-3xl font-serif text-white darbaar-balance">
             Commission a Private Horological Sourcing Mandate
-          </h3>
+          </h2>
           <p className="text-xs sm:text-sm text-[#EAE5DC]/80 font-light max-w-xl mx-auto leading-relaxed">
-            Whether seeking an unpolished perpetual calendar or negotiating an off-market private treaty acquisition, our Senior Horological Partners provide fiduciary-level guidance.
+            Whether seeking an unpolished perpetual calendar or negotiating an off-market private treaty acquisition, our Senior Horological Partners provide careful, independent guidance.
           </p>
           <button
+            type="button"
             onClick={() => openInquiryModal()}
-            className="w-full sm:w-auto px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-medium text-[#111111] bg-[#C4AC79] hover:bg-white transition-colors"
+            className="w-full sm:w-auto min-h-[44px] px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-medium text-[#111111] bg-[#C4AC79] hover:bg-white transition-colors"
           >
             Initiate Horological Consultation
           </button>

@@ -14,7 +14,7 @@ export default function AboutPage() {
     <div className="w-full bg-white min-h-screen">
       {/* Editorial Header */}
       <section className="bg-[#F7F5F0] border-b border-[#E5E5EA] py-16 sm:py-24 lg:py-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+        <div className="darbaar-container space-y-4">
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.25em] text-[#8C7243] font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
@@ -31,9 +31,9 @@ export default function AboutPage() {
       </section>
 
       {/* Main Philosophy Section */}
-      <section className="py-16 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+      <section className="py-16 sm:py-28 darbaar-container space-y-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <Reveal direction="up" className="lg:col-span-6 space-y-6">
+          <Reveal direction="up" className="lg:col-span-6 min-w-0 space-y-6">
             <h2 className="text-3xl sm:text-4xl font-serif text-[#111111]">
               A Vision Rooted in Timeless Value
             </h2>
@@ -128,7 +128,7 @@ export default function AboutPage() {
 
         {/* Core Principles Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8 border-t border-[#E5E5EA]">
-          <div className="space-y-3">
+          <div className="min-w-0 space-y-3">
             <Landmark className="w-6 h-6 text-[#8C7243]" />
             <h3 className="text-lg font-serif text-[#111111]">Historical Merit</h3>
             <p className="text-xs text-[#5A5A5A] font-light leading-relaxed">
