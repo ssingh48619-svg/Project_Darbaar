@@ -3,11 +3,16 @@
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
-import { ShieldCheck, Compass, Mail, Globe, ArrowUpRight } from "lucide-react";
+import { ShieldCheck, Mail, Globe, ArrowUpRight } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
 import { DarbaarCrest } from "@/components/DarbaarCrest";
 import { MagneticButton } from "@/components/motion";
-import { DARBAAR_EASE, DARBAAR_REDUCED_DURATION, ensureGsapPlugins, useReducedMotion } from "@/lib/motion";
+import {
+  DARBAAR_EASE,
+  DARBAAR_REDUCED_DURATION,
+  ensureGsapPlugins,
+  useReducedMotion,
+} from "@/lib/motion";
 
 // Tweakable Footer Animation Constants
 const FOOTER_CREST_SCALE_START = 0.9;
@@ -94,22 +99,26 @@ export function Footer() {
   }, [reducedMotion]);
 
   return (
-    <footer ref={footerRef} className="bg-[#111111] text-[#F7F5F0] border-t border-[#263A31]/40">
+    <footer
+      ref={footerRef}
+      className="bg-[#111111] text-[#F7F5F0] border-t border-[#263A31]/40 pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+    >
       {/* Upper Subtle Distinction Bar */}
-      <div className="border-b border-[#263A31]/30 py-10 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div className="border-b border-[#263A31]/30 py-10">
+        <div className="darbaar-container flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div className="space-y-1">
-            <p className="text-xs uppercase tracking-[0.25em] text-[#A68A55] font-medium">
+            <p className="text-xs uppercase tracking-[0.25em] text-[#C4AC79] font-medium">
               Private Client Advisory Desk
             </p>
-            <p className="text-sm text-[#EAE5DC]/80 font-light max-w-xl">
-              Discreet acquisitions, museum-standard condition assessments, and international provenance stewardship for discerning private collectors.
+            <p className="text-sm text-[#EAE5DC]/85 font-light max-w-xl">
+              Discreet acquisitions, museum-standard condition assessments, and international provenance documentation for private collectors.
             </p>
           </div>
           <MagneticButton className="w-full md:w-auto">
             <button
+              type="button"
               onClick={() => openInquiryModal()}
-              className="darbaar-gold-sweep w-full md:w-auto inline-flex items-center justify-center space-x-2 text-xs uppercase tracking-[0.22em] text-[#111111] bg-[#C4AC79] hover:bg-[#A68A55] px-6 py-3 font-medium transition-colors duration-500"
+              className="darbaar-gold-sweep w-full md:w-auto min-h-[46px] inline-flex items-center justify-center space-x-2 text-xs uppercase tracking-[0.2em] text-[#111111] bg-[#C4AC79] hover:bg-[#d2bc89] px-6 py-3 font-medium transition-colors duration-500"
             >
               <span>Initiate Confidential Inquiry</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -118,124 +127,128 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Main Footer Directory */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-8">
-          {/* Brand Column */}
-          <div className="sm:col-span-2 lg:col-span-2 space-y-5">
-            <Link href="/" data-footer-crest="" className="inline-flex items-center space-x-3 sm:space-x-3.5 group">
+      {/* Main Footer Directory: 4 cols desktop, 2 tablet, 1 phone */}
+      <div className="darbaar-container py-12 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+          {/* Column 1: Brand */}
+          <div className="space-y-5 min-w-0">
+            <Link
+              href="/"
+              data-footer-crest=""
+              className="min-h-[44px] inline-flex items-center space-x-3 group"
+            >
               <div className="relative p-0.5 rounded-sm bg-gradient-to-br from-[#C4AC79]/40 to-transparent flex-shrink-0">
-                <DarbaarCrest className="w-10 h-10 sm:w-12 sm:h-12 shadow-md group-hover:scale-105 transition-transform" />
+                <DarbaarCrest className="w-10 h-10 sm:w-11 sm:h-11 shadow-md" />
               </div>
               <div>
-                <span className="text-2xl sm:text-3xl font-serif tracking-[0.2em] sm:tracking-[0.25em] text-white font-normal uppercase leading-tight block">
+                <span className="text-2xl font-serif tracking-[0.2em] text-white font-normal uppercase leading-tight block">
                   DARBAAR
                 </span>
-                <p className="text-[9px] sm:text-[10px] tracking-[0.24em] sm:tracking-[0.35em] text-[#A68A55] uppercase mt-0.5">
+                <p className="text-[9px] tracking-[0.22em] text-[#C4AC79] uppercase mt-0.5">
                   Where Heritage Meets Rarity
                 </p>
               </div>
             </Link>
-            <p className="text-xs text-[#EAE5DC]/70 leading-relaxed font-light max-w-sm">
-              Inspired by the grandeur of India&apos;s historic royal courts and the refined discretion of international auction houses. Curating exceptional fine art, rare horology, and heirloom assets across generations.
+            <p className="text-xs text-[#EAE5DC]/75 leading-relaxed font-light max-w-sm">
+              Inspired by India&apos;s historic royal courts and the discretion of private auction houses. Documenting exceptional fine art, rare horology, and collectibles.
             </p>
-            <div className="pt-2 flex items-center space-x-2 text-[11px] text-[#A68A55]">
-              <ShieldCheck className="w-4 h-4 text-[#C4AC79]" />
-              <span>Independent Expert Condition & Provenance Coordination</span>
+            <div className="pt-1 flex items-start space-x-2 text-[11px] text-[#C4AC79]">
+              <ShieldCheck className="w-4 h-4 text-[#C4AC79] flex-shrink-0 mt-0.5" />
+              <span>Independent Expert Condition &amp; Provenance Coordination</span>
             </div>
           </div>
 
-          {/* Curated Categories */}
-          <div className="space-y-4">
-            <p className="text-xs uppercase tracking-[0.2em] text-[#A68A55] font-medium">
+          {/* Column 2: Curated Fields */}
+          <div className="space-y-3 min-w-0">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#C4AC79] font-medium">
               Curated Fields
             </p>
-            <ul className="space-y-2.5 text-xs text-[#EAE5DC]/80 font-light">
+            <ul className="space-y-1 text-xs text-[#EAE5DC]/85 font-light">
               <li data-footer-link="">
-                <Link href="/fine-art" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
-                  Fine Art & Miniatures
+                <Link href="/fine-art" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                  Fine Art &amp; Miniatures
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/timepieces" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
+                <Link href="/timepieces" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Rare Timepieces
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/collectibles" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
+                <Link href="/collectibles" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Antique Collectibles
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/private-sales" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
+                <Link href="/private-sales" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Private Treaty Sales
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/sell" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
+                <Link href="/sell" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Consign With DARBAAR
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Advisory & Services */}
-          <div className="space-y-4">
-            <p className="text-xs uppercase tracking-[0.2em] text-[#A68A55] font-medium">
-              Advisory & Research
+          {/* Column 3: Advisory & Research */}
+          <div className="space-y-3 min-w-0">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#C4AC79] font-medium">
+              Advisory &amp; Research
             </p>
-            <ul className="space-y-2.5 text-xs text-[#EAE5DC]/80 font-light">
+            <ul className="space-y-1 text-xs text-[#EAE5DC]/85 font-light">
               <li data-footer-link="">
-                <Link href="/advisory" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
+                <Link href="/advisory" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Acquisition Advisory
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/provenance" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
-                  Provenance & Authentication
+                <Link href="/provenance" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                  Provenance &amp; Authentication
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/advisory#collection" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
+                <Link href="/advisory#collection" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Collection Management
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/advisory#valuations" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
+                <Link href="/advisory#valuations" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Valuation Coordination
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/dashboard" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
+                <Link href="/dashboard" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Client Vault Portal
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* House & Governance */}
-          <div className="space-y-4">
-            <p className="text-xs uppercase tracking-[0.2em] text-[#A68A55] font-medium">
-              House & Governance
+          {/* Column 4: House & Governance */}
+          <div className="space-y-3 min-w-0">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#C4AC79] font-medium">
+              House &amp; Governance
             </p>
-            <ul className="space-y-2.5 text-xs text-[#EAE5DC]/80 font-light">
+            <ul className="space-y-1 text-xs text-[#EAE5DC]/85 font-light">
               <li data-footer-link="">
-                <Link href="/about" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
+                <Link href="/about" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   About DARBAAR
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/contact" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
+                <Link href="/contact" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Private Appointments
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/privacy" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
-                  Privacy & Discretion Policy
+                <Link href="/privacy" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                  Privacy &amp; Discretion Policy
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/terms" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
+                <Link href="/terms" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Terms of Private Treaty
                 </Link>
               </li>
@@ -244,29 +257,35 @@ export function Footer() {
         </div>
 
         {/* Global Appointment Salons & Compliance Disclosure */}
-        <div className="mt-12 sm:mt-16 pt-8 border-t border-white/10 text-[11px] text-[#EAE5DC]/60 space-y-4 leading-relaxed font-light">
+        <div className="mt-12 sm:mt-16 pt-8 border-t border-white/10 text-[11px] text-[#EAE5DC]/75 space-y-4 leading-relaxed font-light">
           <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[#C4AC79]">
               <Globe className="w-3.5 h-3.5 flex-shrink-0" />
-              <span className="uppercase tracking-widest text-[10px]">International Operations:</span>
-              <span className="text-white/80">London • Geneva • New York • Singapore • Mumbai • Dubai</span>
+              <span className="uppercase tracking-widest text-[10px]">Planned Corridors:</span>
+              <span className="text-white/85 break-words">
+                London • Geneva • New York • Singapore • Mumbai • Dubai
+              </span>
             </div>
-            <div className="flex items-center space-x-4 text-[11px]">
-              <a href="mailto:darbaar3001@gmail.com" className="hover:text-white flex items-center gap-1.5 font-medium">
-                <Mail className="w-3.5 h-3.5 text-[#C4AC79] flex-shrink-0" /> darbaar3001@gmail.com
+            <div className="flex items-center text-[11px]">
+              <a
+                href="mailto:darbaar3001@gmail.com"
+                className="min-h-[44px] inline-flex items-center gap-1.5 font-medium text-[#EAE5DC] hover:text-white break-all"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#C4AC79] flex-shrink-0" />
+                <span>darbaar3001@gmail.com</span>
               </a>
             </div>
           </div>
 
-          {/* Essential Legal Transparency Notice (as mandated) */}
-          <div className="bg-[#1B2A23]/50 p-4 rounded border border-[#263A31] text-[10px] text-[#EAE5DC]/70">
+          {/* Essential Legal Transparency Notice */}
+          <div className="bg-[#1B2A23]/50 p-4 rounded border border-[#263A31] text-[10px] text-[#EAE5DC]/80">
             <p>
-              <strong className="text-[#C4AC79]">Regulatory & Demonstration Notice:</strong> DARBAAR operates as a specialized luxury advisory and private treaty intermediary. DARBAAR does not provide banking, escrow, deposit-taking, or custodial financial services. All asset records marked with demonstration markers are curated illustrative catalogue entries for technical and presentation demonstration. Regional salon mentions represent planned client appointment corridors and advisory liaisons. Independent inspection reports and authentication dossiers are coordinated through accredited external specialists and laboratories.
+              <strong className="text-[#C4AC79]">Regulatory &amp; Demonstration Notice:</strong> DARBAAR operates as a specialized luxury advisory and private treaty intermediary. DARBAAR does not provide banking, escrow, deposit-taking, or custodial financial services. All asset records marked with demonstration markers are curated illustrative catalogue entries for technical and presentation demonstration. Regional salon mentions represent planned client appointment corridors and advisory liaisons. Independent inspection reports and authentication dossiers are coordinated through accredited external specialists and laboratories.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 text-[10px] text-[#EAE5DC]/50 text-center sm:text-left">
-            <p>© {new Date().getFullYear()} DARBAAR. All rights reserved.</p>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 text-[10px] text-[#EAE5DC]/65 text-center sm:text-left">
+            <p>© 2026 DARBAAR. All rights reserved.</p>
             <p className="tracking-widest uppercase">London • Geneva • New York • Singapore</p>
           </div>
         </div>
@@ -274,4 +293,3 @@ export function Footer() {
     </footer>
   );
 }
-
