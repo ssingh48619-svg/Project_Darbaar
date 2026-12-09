@@ -179,7 +179,7 @@ export function FeaturedCategories() {
               />
 
               {/* Image Frame */}
-              <div className="relative h-60 sm:h-72 md:h-80 w-full overflow-hidden bg-[#EAE5DC]">
+              <div className="relative h-60 sm:h-72 md:h-80 w-full overflow-hidden bg-[#1B2A23]">
                 <div
                   data-pillar-img-scale=""
                   className="relative w-full h-full will-change-transform"

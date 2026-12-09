@@ -101,7 +101,7 @@ export default function ClientDashboardPage() {
 
       {/* Main Navigation Sub-Bar */}
       <div className="bg-white border-b border-[#E5E5EA]">
-        <div className="darbaar-container flex items-center space-x-5 sm:space-x-8 overflow-x-auto text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.16em]">
+        <div className="darbaar-container flex flex-wrap items-center gap-x-4 sm:gap-x-8 gap-y-1 text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.16em]">
           {[
             { id: "overview", label: "Overview & Analytics" },
             { id: "collection", label: `My Collection (${clientCollection.length})` },

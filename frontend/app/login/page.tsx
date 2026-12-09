@@ -341,7 +341,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="e.g. collector@darbaar.luxury"
-                  className="w-full min-h-[42px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
+                  className="w-full min-h-[44px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
                 />
               </div>
             </div>
@@ -361,7 +361,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your confidential password"
-                  className="w-full min-h-[42px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
+                  className="w-full min-h-[44px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
                 />
                 <button
                   type="button"

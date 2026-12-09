@@ -347,7 +347,7 @@ export function Header() {
             {/* Left: Brand Crest & Typography */}
             <Link
               href="/"
-              className="group min-h-[44px] flex items-center space-x-2.5 sm:space-x-3 min-w-0 flex-shrink"
+              className="group min-h-[46px] py-1 flex items-center space-x-2.5 sm:space-x-3 min-w-0 flex-shrink"
             >
               <div className="relative p-0.5 rounded-sm bg-gradient-to-br from-[#C4AC79]/40 via-transparent to-[#A68A55]/20 flex-shrink-0">
                 <DarbaarCrest className="w-9 h-9 sm:w-10 sm:h-10 shadow-sm transition-transform" />

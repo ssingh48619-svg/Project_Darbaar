@@ -251,8 +251,7 @@ html.dark .bg-\[\#C4AC79\] * {
   color: #111111 !important;
 }
 
-html.dark button.bg-\[\#F7F5F0\],
-html.dark a.bg-\[\#F7F5F0\] {
+html.dark button.bg-\[\#F7F5F0\] {
   background-color: #EDE8DF !important;
   color: #111111 !important;
 }

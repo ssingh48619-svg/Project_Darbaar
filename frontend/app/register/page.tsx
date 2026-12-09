@@ -370,7 +370,7 @@ export default function RegisterPage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g. Satyam Kumar or Lord Alistair Vance"
-                  className="w-full min-h-[42px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
+                  className="w-full min-h-[44px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
                 />
               </div>
             </div>
@@ -392,7 +392,7 @@ export default function RegisterPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="e.g. collector@darbaar.luxury"
-                  className="w-full min-h-[42px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
+                  className="w-full min-h-[44px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
                 />
               </div>
             </div>
@@ -413,7 +413,7 @@ export default function RegisterPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="e.g. +91 98765 43210 or +44 20 7946 0912"
-                  className="w-full min-h-[42px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
+                  className="w-full min-h-[44px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
                 />
               </div>
             </div>
@@ -435,7 +435,7 @@ export default function RegisterPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Create your confidential password"
-                  className="w-full min-h-[42px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
+                  className="w-full min-h-[44px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
                 />
                 <button
                   type="button"
@@ -466,7 +466,7 @@ export default function RegisterPage() {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter your password to confirm"
-                  className="w-full min-h-[42px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
+                  className="w-full min-h-[44px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
                 />
                 <button
                   type="button"
@@ -503,7 +503,7 @@ export default function RegisterPage() {
                 Already have a registered account?{" "}
                 <Link
                   href="/login"
-                  className="text-[#263A31] font-bold hover:underline ml-1 uppercase tracking-wider text-[11px]"
+                  className="min-h-[44px] inline-flex items-center px-2 text-[#263A31] font-bold hover:underline uppercase tracking-wider text-[11px]"
                 >
                   Sign In Here →
                 </Link>
