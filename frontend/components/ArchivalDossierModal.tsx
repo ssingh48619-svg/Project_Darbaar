@@ -50,7 +50,7 @@ export function ArchivalDossierModal({ asset, isOpen, onClose }: ArchivalDossier
         </div>
 
         {/* Printable Archival Certificate Body */}
-        <div className="overflow-y-auto p-4 sm:p-10 md:p-14 space-y-6 sm:space-y-10 print-dossier bg-[#FFFFFF] relative overflow-x-hidden">
+        <div data-lenis-prevent="" className="overflow-y-auto p-4 sm:p-10 md:p-14 space-y-6 sm:space-y-10 print-dossier bg-[#FFFFFF] relative overflow-x-hidden">
           {/* Subtle Watermark */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03] overflow-hidden">
             <span className="text-5xl sm:text-8xl md:text-9xl font-serif tracking-[0.25em] sm:tracking-[0.3em] uppercase text-black rotate-[-25deg] whitespace-nowrap">

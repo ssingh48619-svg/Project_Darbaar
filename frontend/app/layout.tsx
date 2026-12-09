@@ -1,11 +1,35 @@
 import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
+});
 import { DarbaarProvider } from "@/features/context/DarbaarContext";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SpecimenModal } from "@/components/SpecimenModal";
 import { InquiryModal } from "@/components/InquiryModal";
 import { SearchModal } from "@/components/SearchModal";
+import {
+  SmoothScroll,
+  ScrollProgress,
+  FilmGrain,
+  CustomCursor,
+  Preloader,
+  PageTransition,
+} from "@/components/motion";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://project-darbaar.vercel.app";
 
@@ -84,10 +108,10 @@ export const metadata: Metadata = {
     siteName: "DARBAAR Sovereign Luxury House",
     images: [
       {
-        url: "/darbaar-crest.svg",
+        url: "/og-darbaar.png",
         width: 1200,
         height: 630,
-        alt: "DARBAAR Royal Crest & Insignia — Where Heritage Meets Rarity",
+        alt: "DARBAAR — Where Heritage Meets Rarity",
       },
     ],
     locale: "en_US",
@@ -98,7 +122,7 @@ export const metadata: Metadata = {
     title: "DARBAAR | Where Heritage Meets Rarity — Global Luxury House",
     description:
       "Discreet private acquisitions, museum-standard condition assessments, and archival provenance stewardship for exceptional fine art, rare horology, and heirloom assets.",
-    images: ["/darbaar-crest.svg"],
+    images: ["/og-darbaar.png"],
     creator: "@DarbaarLuxury",
   },
   robots: {
@@ -172,7 +196,11 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="h-full scroll-smooth antialiased" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`h-full antialiased ${cormorant.variable} ${inter.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* Structured Data (JSON-LD) for SEO */}
         <script
@@ -194,21 +222,18 @@ export default function RootLayout({
             `,
           }}
         />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@200;300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
       </head>
       <body className="min-h-full flex flex-col bg-white text-[#111111] font-sans selection:bg-[#263A31] selection:text-[#F7F5F0]">
         <DarbaarProvider>
+          <Preloader />
+          <SmoothScroll />
+          <ScrollProgress />
+          <FilmGrain />
+          <CustomCursor />
           <Header />
-          <main className="flex-grow">{children}</main>
+          <main className="flex-grow">
+            <PageTransition>{children}</PageTransition>
+          </main>
           <Footer />
           <SpecimenModal />
           <InquiryModal />

@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     siteName: "DARBAAR Sovereign Luxury House",
     images: [
       {
-        url: `${BASE_URL}/darbaar-crest.svg`,
+        url: `${BASE_URL}/og-darbaar.png`,
         width: 1200,
         height: 630,
         alt: "Rare Timepieces - DARBAAR Haute Horlogerie",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "Rare Timepieces & Haute Horlogerie | DARBAAR",
     description:
       "Explore rare timepieces, high complications, calendar chronographs, and independent contemporary haute horlogerie verified by DARBAAR.",
-    images: [`${BASE_URL}/darbaar-crest.svg`],
+    images: [`${BASE_URL}/og-darbaar.png`],
   },
 };
 

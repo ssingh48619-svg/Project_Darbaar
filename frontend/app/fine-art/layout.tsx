@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     siteName: "DARBAAR Sovereign Luxury House",
     images: [
       {
-        url: `${BASE_URL}/darbaar-crest.svg`,
+        url: `${BASE_URL}/og-darbaar.png`,
         width: 1200,
         height: 630,
         alt: "Fine Art & Miniatures - Traditional Indian Art | DARBAAR",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "Fine Art & Miniatures | Traditional Indian Art | DARBAAR",
     description:
       "Discover curated fine art & miniatures, Mughal miniature paintings, Rajasthani miniature paintings, and traditional Indian art at DARBAAR.",
-    images: [`${BASE_URL}/darbaar-crest.svg`],
+    images: [`${BASE_URL}/og-darbaar.png`],
   },
 };
 

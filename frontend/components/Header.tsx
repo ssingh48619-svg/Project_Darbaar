@@ -1,19 +1,58 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Search, User, Globe, ChevronDown, Menu, X, Shield, Lock, Sun, Moon, LogOut, UserCheck } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
 import { CURRENCIES, SupportedCurrency } from "@/lib/currency";
 import { DarbaarCrest } from "@/components/DarbaarCrest";
+import { MagneticButton } from "@/components/motion";
+import { useReducedMotion } from "@/lib/motion";
+
+// Tweakable Header Scroll Motion Constants
+const HEADER_SCROLL_THRESHOLD_PX = 80;
+const HEADER_HIDE_DELTA_PX = 6;
 
 export function Header() {
   const pathname = usePathname();
   const { currency, setCurrency, openSearch, openInquiryModal, theme, toggleTheme, currentUser, logoutUser } = useDarbaar();
+  const reducedMotion = useReducedMotion();
   const [currencyDropdownOpen, setCurrencyDropdownOpen] = useState(false);
   const [accountDropdownOpen, setAccountDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolledPastThreshold, setIsScrolledPastThreshold] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const lastScrollYRef = useRef(0);
+
+  useEffect(() => {
+    lastScrollYRef.current = window.scrollY || 0;
+
+    const handleScroll = () => {
+      const currentY = window.scrollY || 0;
+      const pastThreshold = currentY > HEADER_SCROLL_THRESHOLD_PX;
+      setIsScrolledPastThreshold(pastThreshold);
+
+      if (reducedMotion || mobileMenuOpen || currencyDropdownOpen || accountDropdownOpen) {
+        setIsHidden(false);
+        lastScrollYRef.current = currentY;
+        return;
+      }
+
+      if (!pastThreshold) {
+        setIsHidden(false);
+      } else if (currentY - lastScrollYRef.current > HEADER_HIDE_DELTA_PX) {
+        setIsHidden(true);
+      } else if (lastScrollYRef.current - currentY > HEADER_HIDE_DELTA_PX) {
+        setIsHidden(false);
+      }
+
+      lastScrollYRef.current = currentY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [reducedMotion, mobileMenuOpen, currencyDropdownOpen, accountDropdownOpen]);
 
   const navLinks = [
     { label: "The House", href: "/about" },
@@ -26,7 +65,16 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/98 backdrop-blur-md border-b border-[#E5E5EA]">
+    <header
+      style={{
+        transition: "transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.9s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1)",
+      }}
+      className={`sticky top-0 z-40 w-full border-b will-change-transform ${
+        isScrolledPastThreshold
+          ? "bg-white/90 backdrop-blur-md border-[#A68A55]/45 shadow-sm"
+          : "bg-white/98 backdrop-blur-xs border-[#E5E5EA]"
+      } ${isHidden ? "-translate-y-full" : "translate-y-0"}`}
+    >
       {/* 1. Top Utility Row: Discretion, Currency & Client Access */}
       <div className="bg-[#263A31] text-[#F7F5F0] text-xs py-2 px-3 sm:px-6 lg:px-8 border-b border-[#1B2A23]">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
@@ -235,10 +283,10 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-[11px] 2xl:text-xs uppercase tracking-[0.16em] whitespace-nowrap transition-all duration-200 py-1 border-b-2 ${
+                  className={`darbaar-gold-sweep text-[11px] 2xl:text-xs uppercase tracking-[0.16em] whitespace-nowrap transition-all duration-300 py-1 border-b-2 ${
                     isActive
                       ? "text-[#111111] border-[#A68A55] font-semibold"
-                      : "text-[#686868] border-transparent hover:text-[#111111] hover:border-[#E5E5EA]"
+                      : "text-[#686868] border-transparent hover:text-[#111111]"
                   }`}
                 >
                   {link.label}
@@ -264,19 +312,21 @@ export function Header() {
               )}
             </button>
 
-            <button
-              type="button"
-              onClick={() => openInquiryModal()}
-              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] border border-[#263A31] transition-all shadow-xs whitespace-nowrap"
-            >
-              Private Advisory
-            </button>
+            <MagneticButton className="hidden sm:inline-block">
+              <button
+                type="button"
+                onClick={() => openInquiryModal()}
+                className="darbaar-gold-sweep inline-flex items-center justify-center px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] border border-[#263A31] transition-colors duration-500 shadow-xs whitespace-nowrap"
+              >
+                Private Advisory
+              </button>
+            </MagneticButton>
 
             {/* Mobile / Tablet Menu Trigger */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="xl:hidden p-2 text-[#111111] hover:text-[#A68A55] transition-colors focus:outline-none"
+              className="xl:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-[#111111] hover:text-[#A68A55] transition-colors focus:outline-none"
               aria-label="Toggle Navigation"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -294,13 +344,13 @@ export function Header() {
               setMobileMenuOpen(false);
               openSearch();
             }}
-            className="w-full flex items-center space-x-2.5 px-3.5 py-2.5 bg-white border border-[#E5E5EA] text-xs text-[#686868] hover:border-[#A68A55] transition-colors"
+            className="w-full min-h-[44px] flex items-center space-x-2.5 px-3.5 py-2.5 bg-white border border-[#E5E5EA] text-xs text-[#686868] hover:border-[#A68A55] transition-colors"
           >
             <Search className="w-4 h-4 text-[#A68A55]" />
             <span>Search curatorial catalogue, maisons, or references...</span>
           </button>
 
-          <nav className="flex flex-col space-y-1">
+          <nav className="flex flex-col">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
@@ -308,7 +358,7 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`text-xs uppercase tracking-[0.16em] py-2.5 border-b border-[#E5E5EA]/60 font-medium transition-colors ${
+                  className={`min-h-[44px] flex items-center text-xs uppercase tracking-[0.16em] py-2.5 border-b border-[#E5E5EA]/60 font-medium transition-colors ${
                     isActive ? "text-[#263A31] font-semibold" : "text-[#111111] hover:text-[#A68A55]"
                   }`}
                 >

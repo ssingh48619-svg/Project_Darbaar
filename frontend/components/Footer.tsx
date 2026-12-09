@@ -1,16 +1,100 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
+import gsap from "gsap";
 import { ShieldCheck, Compass, Mail, Globe, ArrowUpRight } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
 import { DarbaarCrest } from "@/components/DarbaarCrest";
+import { MagneticButton } from "@/components/motion";
+import { DARBAAR_EASE, DARBAAR_REDUCED_DURATION, ensureGsapPlugins, useReducedMotion } from "@/lib/motion";
+
+// Tweakable Footer Animation Constants
+const FOOTER_CREST_SCALE_START = 0.9;
+const FOOTER_CREST_DURATION = 1.15;
+const FOOTER_LINKS_STAGGER = 0.06;
+const FOOTER_LINKS_Y_OFFSET = 20;
 
 export function Footer() {
   const { openInquiryModal } = useDarbaar();
+  const footerRef = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    ensureGsapPlugins();
+    const el = footerRef.current;
+    if (!el) return;
+
+    const ctx = gsap.context(() => {
+      const crest = el.querySelector("[data-footer-crest]");
+      const linkItems = el.querySelectorAll("[data-footer-link]");
+
+      if (reducedMotion) {
+        if (crest) {
+          gsap.fromTo(
+            crest,
+            { opacity: 0 },
+            {
+              opacity: 1,
+              duration: DARBAAR_REDUCED_DURATION,
+              ease: DARBAAR_EASE,
+              scrollTrigger: { trigger: crest, start: "top 92%", once: true },
+            }
+          );
+        }
+        if (linkItems.length) {
+          gsap.fromTo(
+            linkItems,
+            { opacity: 0 },
+            {
+              opacity: 1,
+              duration: DARBAAR_REDUCED_DURATION,
+              stagger: 0.03,
+              ease: DARBAAR_EASE,
+              scrollTrigger: { trigger: el, start: "top 85%", once: true },
+            }
+          );
+        }
+        return;
+      }
+
+      if (crest) {
+        gsap.fromTo(
+          crest,
+          { opacity: 0, scale: FOOTER_CREST_SCALE_START },
+          {
+            opacity: 1,
+            scale: 1,
+            duration: FOOTER_CREST_DURATION,
+            ease: DARBAAR_EASE,
+            clearProps: "transform",
+            scrollTrigger: { trigger: crest, start: "top 92%", once: true },
+          }
+        );
+      }
+
+      if (linkItems.length) {
+        gsap.fromTo(
+          linkItems,
+          { opacity: 0, y: FOOTER_LINKS_Y_OFFSET },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.95,
+            stagger: FOOTER_LINKS_STAGGER,
+            ease: DARBAAR_EASE,
+            clearProps: "transform",
+            scrollTrigger: { trigger: el, start: "top 82%", once: true },
+          }
+        );
+      }
+    }, footerRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
 
   return (
-    <footer className="bg-[#111111] text-[#F7F5F0] border-t border-[#263A31]/40">
+    <footer ref={footerRef} className="bg-[#111111] text-[#F7F5F0] border-t border-[#263A31]/40">
       {/* Upper Subtle Distinction Bar */}
       <div className="border-b border-[#263A31]/30 py-10 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
@@ -22,13 +106,15 @@ export function Footer() {
               Discreet acquisitions, museum-standard condition assessments, and international provenance stewardship for discerning private collectors.
             </p>
           </div>
-          <button
-            onClick={() => openInquiryModal()}
-            className="w-full md:w-auto inline-flex items-center justify-center space-x-2 text-xs uppercase tracking-[0.22em] text-[#111111] bg-[#C4AC79] hover:bg-[#A68A55] px-6 py-3 font-medium transition-colors duration-200"
-          >
-            <span>Initiate Confidential Inquiry</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </button>
+          <MagneticButton className="w-full md:w-auto">
+            <button
+              onClick={() => openInquiryModal()}
+              className="darbaar-gold-sweep w-full md:w-auto inline-flex items-center justify-center space-x-2 text-xs uppercase tracking-[0.22em] text-[#111111] bg-[#C4AC79] hover:bg-[#A68A55] px-6 py-3 font-medium transition-colors duration-500"
+            >
+              <span>Initiate Confidential Inquiry</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </MagneticButton>
         </div>
       </div>
 
@@ -37,7 +123,7 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-8">
           {/* Brand Column */}
           <div className="sm:col-span-2 lg:col-span-2 space-y-5">
-            <Link href="/" className="inline-flex items-center space-x-3 sm:space-x-3.5 group">
+            <Link href="/" data-footer-crest="" className="inline-flex items-center space-x-3 sm:space-x-3.5 group">
               <div className="relative p-0.5 rounded-sm bg-gradient-to-br from-[#C4AC79]/40 to-transparent flex-shrink-0">
                 <DarbaarCrest className="w-10 h-10 sm:w-12 sm:h-12 shadow-md group-hover:scale-105 transition-transform" />
               </div>
@@ -65,28 +151,28 @@ export function Footer() {
               Curated Fields
             </p>
             <ul className="space-y-2.5 text-xs text-[#EAE5DC]/80 font-light">
-              <li>
-                <Link href="/fine-art" className="hover:text-white hover:underline transition-colors">
+              <li data-footer-link="">
+                <Link href="/fine-art" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
                   Fine Art & Miniatures
                 </Link>
               </li>
-              <li>
-                <Link href="/timepieces" className="hover:text-white hover:underline transition-colors">
+              <li data-footer-link="">
+                <Link href="/timepieces" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
                   Rare Timepieces
                 </Link>
               </li>
-              <li>
-                <Link href="/collectibles" className="hover:text-white hover:underline transition-colors">
+              <li data-footer-link="">
+                <Link href="/collectibles" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
                   Antique Collectibles
                 </Link>
               </li>
-              <li>
-                <Link href="/private-sales" className="hover:text-white hover:underline transition-colors">
+              <li data-footer-link="">
+                <Link href="/private-sales" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
                   Private Treaty Sales
                 </Link>
               </li>
-              <li>
-                <Link href="/sell" className="hover:text-white hover:underline transition-colors">
+              <li data-footer-link="">
+                <Link href="/sell" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
                   Consign With DARBAAR
                 </Link>
               </li>
@@ -99,28 +185,28 @@ export function Footer() {
               Advisory & Research
             </p>
             <ul className="space-y-2.5 text-xs text-[#EAE5DC]/80 font-light">
-              <li>
-                <Link href="/advisory" className="hover:text-white hover:underline transition-colors">
+              <li data-footer-link="">
+                <Link href="/advisory" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
                   Acquisition Advisory
                 </Link>
               </li>
-              <li>
-                <Link href="/provenance" className="hover:text-white hover:underline transition-colors">
+              <li data-footer-link="">
+                <Link href="/provenance" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
                   Provenance & Authentication
                 </Link>
               </li>
-              <li>
-                <Link href="/advisory#collection" className="hover:text-white hover:underline transition-colors">
+              <li data-footer-link="">
+                <Link href="/advisory#collection" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
                   Collection Management
                 </Link>
               </li>
-              <li>
-                <Link href="/advisory#valuations" className="hover:text-white hover:underline transition-colors">
+              <li data-footer-link="">
+                <Link href="/advisory#valuations" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
                   Valuation Coordination
                 </Link>
               </li>
-              <li>
-                <Link href="/dashboard" className="hover:text-white hover:underline transition-colors">
+              <li data-footer-link="">
+                <Link href="/dashboard" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
                   Client Vault Portal
                 </Link>
               </li>
@@ -133,23 +219,23 @@ export function Footer() {
               House & Governance
             </p>
             <ul className="space-y-2.5 text-xs text-[#EAE5DC]/80 font-light">
-              <li>
-                <Link href="/about" className="hover:text-white hover:underline transition-colors">
+              <li data-footer-link="">
+                <Link href="/about" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
                   About DARBAAR
                 </Link>
               </li>
-              <li>
-                <Link href="/contact" className="hover:text-white hover:underline transition-colors">
+              <li data-footer-link="">
+                <Link href="/contact" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
                   Private Appointments
                 </Link>
               </li>
-              <li>
-                <Link href="/privacy" className="hover:text-white hover:underline transition-colors">
+              <li data-footer-link="">
+                <Link href="/privacy" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
                   Privacy & Discretion Policy
                 </Link>
               </li>
-              <li>
-                <Link href="/terms" className="hover:text-white hover:underline transition-colors">
+              <li data-footer-link="">
+                <Link href="/terms" className="darbaar-gold-sweep inline-block py-0.5 hover:text-white transition-colors">
                   Terms of Private Treaty
                 </Link>
               </li>

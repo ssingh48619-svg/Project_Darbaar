@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     siteName: "DARBAAR Sovereign Luxury House",
     images: [
       {
-        url: `${BASE_URL}/darbaar-crest.svg`,
+        url: `${BASE_URL}/og-darbaar.png`,
         width: 1200,
         height: 630,
         alt: "Antique & Heritage Collectibles - DARBAAR Royal Regalia",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "Antique & Heritage Collectibles | Royal Regalia | DARBAAR",
     description:
       "Explore antique & heritage collectibles: imperial court blades, royal enamelled jewels & kundan regalia, and palace toshakhana objects at DARBAAR.",
-    images: [`${BASE_URL}/darbaar-crest.svg`],
+    images: [`${BASE_URL}/og-darbaar.png`],
   },
 };
 

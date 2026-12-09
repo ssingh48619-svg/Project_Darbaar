@@ -6,6 +6,7 @@ import { ShieldCheck, Eye, Sparkles, ArrowRight, ArrowUpRight, Scale } from "luc
 import { useDarbaar } from "@/features/context/DarbaarContext";
 import { CURRENCIES } from "@/lib/currency";
 import { LuxuryImage } from "@/components/LuxuryImage";
+import { MagneticButton, Reveal } from "@/components/motion";
 
 export function CuratedHoldingsShowcase() {
   const { assets, formatRange, currency, openSpecimenModal, openInquiryModal } = useDarbaar();
@@ -14,34 +15,36 @@ export function CuratedHoldingsShowcase() {
   const specimens = assets.slice(0, 6);
 
   return (
-    <section id="curated-specimens" className="py-14 sm:py-24 lg:py-28 bg-white border-b border-[#E5E5EA]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+    <section id="curated-specimens" className="py-20 sm:py-32 lg:py-36 bg-white border-b border-[#E5E5EA]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-[#E5E5EA] pb-6 gap-5 sm:gap-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[#A68A55] font-semibold">
-              <Sparkles className="w-3.5 h-3.5 flex-shrink-0" />
-              <span>Permanent Holdings • Live Archival Catalogue</span>
+        <Reveal direction="up" duration={1.0}>
+          <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-[#E5E5EA] pb-6 gap-5 sm:gap-6">
+            <div className="space-y-2">
+              <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[#8C7243] font-semibold">
+                <Sparkles className="w-3.5 h-3.5 flex-shrink-0" />
+                <span>Permanent Holdings • Live Archival Catalogue</span>
+              </div>
+              <h2 className="text-[clamp(1.85rem,3.6vw,3.15rem)] font-serif text-[#111111] font-normal leading-tight">
+                Curated Masterpieces & Rare Holdings
+              </h2>
+              <p className="text-xs sm:text-sm text-[#5A5A5A] font-light max-w-[65ch] leading-relaxed">
+                Every specimen is preserved under strict museum conservation guidelines, authenticated via laboratory spectrometry, and inscribed into the DARBAAR archival registry.
+              </p>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-serif text-[#111111] font-normal">
-              Curated Masterpieces & Rare Holdings
-            </h2>
-            <p className="text-xs sm:text-sm text-[#686868] font-light max-w-2xl leading-relaxed">
-              Every specimen is preserved under strict museum conservation guidelines, authenticated via laboratory spectrometry, and inscribed into the DARBAAR archival registry.
-            </p>
-          </div>
 
-          {/* Active Valuation Currency Pill */}
-          <div className="flex items-center space-x-2 bg-[#F7F5F0] border border-[#E5E5EA] px-3.5 py-2 rounded-xs flex-shrink-0 self-start md:self-auto">
-            <span className="text-sm">{CURRENCIES[currency]?.flag}</span>
-            <div className="text-left">
-              <span className="text-[10px] uppercase tracking-wider text-[#686868] block">Live Currency</span>
-              <span className="text-xs font-semibold text-[#111111]">
-                {currency} ({CURRENCIES[currency]?.symbol})
-              </span>
+            {/* Active Valuation Currency Pill */}
+            <div className="flex items-center space-x-2 bg-[#F7F5F0] border border-[#E5E5EA] px-3.5 py-2 rounded-xs flex-shrink-0 self-start md:self-auto">
+              <span className="text-sm">{CURRENCIES[currency]?.flag}</span>
+              <div className="text-left">
+                <span className="text-[10px] uppercase tracking-wider text-[#686868] block">Live Currency</span>
+                <span className="text-xs font-semibold text-[#111111]">
+                  {currency} ({CURRENCIES[currency]?.symbol})
+                </span>
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Specimen Cards Grid or Authentic Empty State */}
         {specimens.length === 0 ? (
@@ -158,13 +161,15 @@ export function CuratedHoldingsShowcase() {
 
         {/* Bottom CTA to View Full Marketplace / Collection */}
         <div className="text-center pt-4">
-          <Link
-            href="/marketplace"
-            className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors shadow-sm"
-          >
-            <span>Explore Full Curatorial Inventory ({assets.length} Holdings)</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#C4AC79] flex-shrink-0" />
-          </Link>
+          <MagneticButton className="w-full sm:w-auto inline-block">
+            <Link
+              href="/marketplace"
+              className="darbaar-gold-sweep w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors duration-500 shadow-sm"
+            >
+              <span>Explore Full Curatorial Inventory ({assets.length} Holdings)</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#C4AC79] flex-shrink-0" />
+            </Link>
+          </MagneticButton>
         </div>
       </div>
     </section>

@@ -53,7 +53,7 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
   const [preservationScore, setPreservationScore] = useState<number>(96);
   const [summary, setSummary] = useState("");
   const [historicalContext, setHistoricalContext] = useState("");
-  const [imageUrl, setImageUrl] = useState("https://upload.wikimedia.org/wikipedia/commons/1/1c/Gallet_multichron_astronomic_450x600.jpg");
+  const [imageUrl, setImageUrl] = useState("/images/editorial/watch-mechanical-2.jpg");
   const [uploadingImage, setUploadingImage] = useState(false);
 
   // Verify authorization whenever modal opens
@@ -233,7 +233,7 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
         </div>
 
         {/* Content Body */}
-        <div className="p-4 sm:p-8 overflow-y-auto space-y-6">
+        <div data-lenis-prevent="" className="p-4 sm:p-8 overflow-y-auto space-y-6">
           {/* Checking spinner */}
           {authChecking && (
             <div className="py-12 flex flex-col items-center justify-center space-y-3">

@@ -1,12 +1,27 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
 import { BookOpen, KeyRound, ShieldAlert, Layers, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
+import { Reveal } from "@/components/motion";
+import {
+  DARBAAR_EASE,
+  DARBAAR_REDUCED_DURATION,
+  ensureGsapPlugins,
+  useReducedMotion,
+} from "@/lib/motion";
+
+// Tweakable Advisory Motion Constants
+const NUMERAL_FILL_DURATION = 1.1;
+const CARD_REVEAL_DURATION = 1.0;
+const CARD_STAGGER = 0.1;
 
 export function AdvisoryPillars() {
   const { openInquiryModal } = useDarbaar();
+  const pillarsWrapRef = useRef<HTMLDivElement>(null);
+  const leftLineRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
 
   const pillars = [
     {
@@ -71,87 +86,209 @@ export function AdvisoryPillars() {
     },
   ];
 
+  useEffect(() => {
+    ensureGsapPlugins();
+    const wrap = pillarsWrapRef.current;
+    const leftLine = leftLineRef.current;
+    if (!wrap) return;
+
+    const ctx = gsap.context(() => {
+      const cards = wrap.querySelectorAll<HTMLElement>("[data-advisory-card]");
+      const numeralFills = wrap.querySelectorAll<HTMLElement>("[data-numeral-fill]");
+
+      if (reducedMotion) {
+        if (leftLine) gsap.set(leftLine, { scaleY: 1 });
+        numeralFills.forEach((n) => gsap.set(n, { clipPath: "inset(0% 0% 0% 0%)" }));
+        gsap.fromTo(
+          cards,
+          { opacity: 0 },
+          {
+            opacity: 1,
+            duration: DARBAAR_REDUCED_DURATION,
+            stagger: 0.08,
+            ease: DARBAAR_EASE,
+            scrollTrigger: { trigger: wrap, start: "top 84%", once: true },
+          }
+        );
+        return;
+      }
+
+      // Scrubbed vertical gold line drawing down the left side
+      if (leftLine) {
+        gsap.fromTo(
+          leftLine,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: wrap,
+              start: "top 78%",
+              end: "bottom 70%",
+              scrub: true,
+            },
+          }
+        );
+      }
+
+      // Service cards fade up with a 0.1s stagger
+      gsap.fromTo(
+        cards,
+        { opacity: 0, y: 26 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: CARD_REVEAL_DURATION,
+          stagger: CARD_STAGGER,
+          ease: DARBAAR_EASE,
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: wrap,
+            start: "top 84%",
+            once: true,
+          },
+        }
+      );
+
+      // Outlined numerals 01-04 fill with gold as each enters the viewport
+      numeralFills.forEach((fillEl, idx) => {
+        const card = cards[idx];
+        if (!card) return;
+        gsap.fromTo(
+          fillEl,
+          { clipPath: "inset(100% 0% 0% 0%)" },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: NUMERAL_FILL_DURATION,
+            delay: 0.12 + idx * 0.06,
+            ease: DARBAAR_EASE,
+            scrollTrigger: {
+              trigger: card,
+              start: "top 85%",
+              once: true,
+            },
+          }
+        );
+      });
+    }, pillarsWrapRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
+
   return (
-    <section className="py-14 sm:py-24 lg:py-28 bg-white border-b border-[#E5E5EA]">
+    <section className="py-20 sm:py-32 lg:py-36 bg-white border-b border-[#E5E5EA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-16">
-          <span className="text-xs uppercase tracking-[0.25em] text-[#A68A55] font-semibold block">
-            Advisory & Stewardship
-          </span>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#111111] font-normal leading-tight">
-            Beyond Acquisition. <br />
-            <span className="italic text-[#263A31]">A Commitment to Preservation.</span>
-          </h2>
-          <p className="text-xs sm:text-sm text-[#686868] font-light leading-relaxed pt-2">
-            Discreet counsel for international families, collectors, and trusts. We separate direct advisory services from independent third-party laboratory verification to maintain uncompromising integrity.
-          </p>
-        </div>
+        <Reveal direction="up" duration={1.0}>
+          <div className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-20">
+            <span className="text-xs uppercase tracking-[0.25em] text-[#8C7243] font-semibold block">
+              Advisory & Stewardship
+            </span>
+            <h2 className="text-[clamp(1.85rem,3.6vw,3.35rem)] font-serif text-[#111111] font-normal leading-tight">
+              Beyond Acquisition. <br />
+              <span className="italic text-[#263A31]">A Commitment to Preservation.</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-[#5A5A5A] font-light leading-relaxed pt-2 max-w-[65ch] mx-auto">
+              Independent guidance for collectors, families, and trusts—separating direct advisory counsel from third-party scientific verification.
+            </p>
+          </div>
+        </Reveal>
 
-        {/* 4 Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {pillars.map((pillar) => {
-            const Icon = pillar.icon;
-            return (
-              <div
-                key={pillar.id}
-                className="bg-[#F7F5F0] border border-[#E5E5EA] p-5 sm:p-8 flex flex-col justify-between group hover:border-[#A68A55] transition-all duration-300"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-4">
-                    <div className="w-10 h-10 rounded-full bg-white border border-[#E5E5EA] flex items-center justify-center text-[#263A31]">
-                      <Icon className="w-5 h-5 text-[#A68A55]" />
-                    </div>
-                    <span className="text-xs font-serif text-[#A68A55] tracking-widest font-semibold">
-                      PILLAR {pillar.number}
-                    </span>
-                  </div>
+        {/* 4 Pillars Grid with Left Scrubbed Gold Line */}
+        <div ref={pillarsWrapRef} className="relative pl-5 sm:pl-8">
+          {/* Static background track */}
+          <div
+            aria-hidden="true"
+            className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#E5E5EA]"
+          />
+          {/* Scrubbed active gold line */}
+          <div
+            ref={leftLineRef}
+            aria-hidden="true"
+            className="absolute left-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#A68A55] via-[#C4AC79] to-[#A68A55] origin-top will-change-transform"
+            style={{ transform: "scaleY(0)" }}
+          />
 
-                  <div>
-                    <h3 className="text-xl font-serif text-[#111111] font-normal">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-xs text-[#A68A55] tracking-wide mt-0.5">
-                      {pillar.subtitle}
-                    </p>
-                  </div>
-
-                  {/* Clear Scope Distinction */}
-                  <div className="p-2.5 bg-white border border-[#E5E5EA] rounded-xs text-[11px] text-[#263A31] font-medium flex items-center space-x-2">
-                    <span className="w-2 h-2 rounded-full bg-[#A68A55] flex-shrink-0"></span>
-                    <span>{pillar.scope}</span>
-                  </div>
-
-                  <p className="text-xs text-[#686868] font-light leading-relaxed">
-                    {pillar.description}
-                  </p>
-
-                  <div className="space-y-2 pt-2 border-t border-[#E5E5EA]/70">
-                    {pillar.details.map((detail, dIdx) => (
-                      <div key={dIdx} className="flex items-start space-x-2 text-xs text-[#111111]">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#263A31] flex-shrink-0 mt-0.5" />
-                        <span className="font-light">{detail}</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            {pillars.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.id}
+                  data-advisory-card=""
+                  className="bg-[#F7F5F0] border border-[#E5E5EA] p-5 sm:p-8 flex flex-col justify-between group hover:border-[#A68A55] transition-colors duration-500"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-4">
+                      <div className="w-10 h-10 rounded-full bg-white border border-[#E5E5EA] flex items-center justify-center text-[#263A31]">
+                        <Icon className="w-5 h-5 text-[#A68A55]" />
                       </div>
-                    ))}
+
+                      {/* Big Outlined Numeral 01-04 that fills with Gold */}
+                      <div className="relative flex items-baseline space-x-2 select-none">
+                        <span className="text-[10px] font-serif text-[#A68A55] tracking-widest uppercase">
+                          Pillar
+                        </span>
+                        <div className="relative text-4xl sm:text-5xl font-serif font-normal leading-none">
+                          <span className="darbaar-numeral-outline block">
+                            {pillar.number}
+                          </span>
+                          <span
+                            data-numeral-fill=""
+                            aria-hidden="true"
+                            className="absolute inset-0 text-[#A68A55] block"
+                          >
+                            {pillar.number}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h3 className="text-xl font-serif text-[#111111] font-normal">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-xs text-[#A68A55] tracking-wide mt-0.5">
+                        {pillar.subtitle}
+                      </p>
+                    </div>
+
+                    {/* Clear Scope Distinction */}
+                    <div className="p-2.5 bg-white border border-[#E5E5EA] rounded-xs text-[11px] text-[#263A31] font-medium flex items-center space-x-2">
+                      <span className="w-2 h-2 rounded-full bg-[#A68A55] flex-shrink-0"></span>
+                      <span>{pillar.scope}</span>
+                    </div>
+
+                    <p className="text-xs text-[#686868] font-light leading-relaxed">
+                      {pillar.description}
+                    </p>
+
+                    <div className="space-y-2 pt-2 border-t border-[#E5E5EA]/70">
+                      {pillar.details.map((detail, dIdx) => (
+                        <div key={dIdx} className="flex items-start space-x-2 text-xs text-[#111111]">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#263A31] flex-shrink-0 mt-0.5" />
+                          <span className="font-light">{detail}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-6 mt-6 border-t border-[#E5E5EA]">
+                    <button
+                      type="button"
+                      onClick={() => openInquiryModal()}
+                      className="darbaar-gold-sweep inline-flex items-center space-x-2 py-1 text-xs uppercase tracking-[0.18em] font-medium text-[#263A31] hover:text-[#A68A55] transition-colors"
+                    >
+                      <span>Consult on {pillar.title}</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </button>
                   </div>
                 </div>
-
-                <div className="pt-6 mt-6 border-t border-[#E5E5EA]">
-                  <button
-                    type="button"
-                    onClick={() => openInquiryModal()}
-                    className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.18em] font-medium text-[#263A31] hover:text-[#A68A55] transition-colors"
-                  >
-                    <span>Consult on {pillar.title}</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
   );
 }
-

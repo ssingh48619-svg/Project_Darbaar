@@ -20,7 +20,7 @@ export default function CollectiblesPage() {
         "Crucible Damascus steel (jauhar) forged in high-carbon crucibles across Southern and Western India, celebrated worldwide for its crystalline watery damascening. Fitted with nephrite jade hilts, gold koftgari calligraphy, and cabochon gemstones.",
       focus: "Imperial Mughal Khanjars, Rajput Tulwars, and Peshwa court ceremonial daggers.",
       protocols: "Metallurgical crystallite structure analysis, carbon dating of scabbard wood core, and epigraphic verification.",
-      image: "https://upload.wikimedia.org/wikipedia/commons/1/10/Khanjar.jpg",
+      image: "/images/museum/khanjar-dagger.jpg",
     },
     {
       title: "Royal Enamelled Jewels & Kundan Regalia",
@@ -29,7 +29,7 @@ export default function CollectiblesPage() {
         "The zenith of Indian royal goldsmithing. Featuring pure 24k gold refined in kundan foil techniques, set with unheated Burmese rubies, Colombian emerald drops, Basra seed pearls, and reverse Jaipur meenakari champlevé polychrome enamel.",
       focus: "Royal turban aigrettes (Sarpech), ceremonial armbands (Bazuband), and sovereign toshakhana regalia.",
       protocols: "SSEF/GIA gemmological origin certification, 24k gold purity spectrometry, and historical palace inventory cross-referencing.",
-      image: "https://upload.wikimedia.org/wikipedia/commons/8/8d/WLA_vanda_Turban_jewels.jpg",
+      image: "/images/museum/kundan-enamel.jpg",
     },
     {
       title: "Palace Toshakhana Objects & Bronzes",
@@ -38,7 +38,7 @@ export default function CollectiblesPage() {
         "Priceless lost-wax cast sacred bronzes from the Imperial Chola Dynasty alongside ceremonial toshakhana decorative heirlooms, huqqa bases in bidriware, and rock crystal cups from courtly treasuries.",
       focus: "Utsava Murti temple procession bronzes, royal treasury silver, and bidriware masterworks.",
       protocols: "Thermoluminescence core testing, XRF copper alloy metallurgy report, and international cultural property title clearance.",
-      image: "https://upload.wikimedia.org/wikipedia/commons/b/bf/Shiva_as_the_Lord_of_Dance_LACMA_edit.jpg",
+      image: "/images/museum/chola-nataraja.jpg",
     },
   ];
 
