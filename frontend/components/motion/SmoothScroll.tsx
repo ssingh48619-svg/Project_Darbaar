@@ -75,12 +75,12 @@ export function SmoothScroll() {
     }
   }, [specimenAsset, inquiryOpen, searchOpen]);
 
-  // Reset scroll position and refresh ScrollTrigger on route transitions
+  // Reset scroll position and refresh ScrollTrigger after page transition completes
   useEffect(() => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });
     }
-    scheduleScrollTriggerRefresh(160);
+    scheduleScrollTriggerRefresh(450);
   }, [pathname]);
 
   return null;
