@@ -56,17 +56,19 @@ export function PrivateSales() {
     const ctaWrap = ctaWrapRef.current;
     if (!section || !paragraph) return;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    const setup = (desktopMotion: boolean) => {
       const wordEls = paragraph.querySelectorAll<HTMLElement>("[data-scrub-word]");
 
-      if (reducedMotion) {
+      if (reducedMotion || !desktopMotion) {
         gsap.set(wordEls, { opacity: 1 });
         if (darkShift) gsap.set(darkShift, { opacity: 0.35 });
         if (ctaWrap) gsap.set(ctaWrap, { opacity: 1, y: 0 });
         return;
       }
 
-      // Section background shifts slightly darker green on scroll (opacity-only GPU layer)
+      // Section background shifts slightly darker green on scroll (desktop only)
       if (darkShift) {
         gsap.fromTo(
           darkShift,
@@ -128,9 +130,12 @@ export function PrivateSales() {
       } else {
         revealCta();
       }
-    }, sectionRef);
+    };
 
-    return () => ctx.revert();
+    mm.add("(min-width: 1024px) and (pointer: fine)", () => setup(true));
+    mm.add("(max-width: 1023px), (pointer: coarse)", () => setup(false));
+
+    return () => mm.revert();
   }, [reducedMotion]);
 
   return (
@@ -146,10 +151,10 @@ export function PrivateSales() {
         style={{ opacity: 0 }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 darbaar-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
           {/* Left Column: Editorial Headline & Overview */}
-          <div className="lg:col-span-5 space-y-5 sm:space-y-6">
+          <div className="lg:col-span-5 min-w-0 space-y-5 sm:space-y-6">
             <Reveal direction="up" duration={0.95}>
               <div className="inline-flex items-center space-x-2 px-3 py-1 bg-[#1B2A23] border border-[#344D42] text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[#C4AC79]">
                 <Lock className="w-3 h-3 flex-shrink-0" />
@@ -205,12 +210,12 @@ export function PrivateSales() {
           </div>
 
           {/* Right Column: 4 Key Capabilities */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="lg:col-span-7 min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-6">
             {services.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <Reveal key={idx} direction="up" delay={idx * 0.08} duration={0.95}>
-                  <div className="h-full bg-[#1B2A23] border border-[#344D42] p-6 hover:border-[#C4AC79] transition-colors duration-500 space-y-3">
+                <Reveal key={idx} direction="up" delay={idx * 0.08} duration={0.95} className="min-w-0">
+                  <div className="h-full min-w-0 bg-[#1B2A23] border border-[#344D42] p-6 hover:border-[#C4AC79] transition-colors duration-500 space-y-3">
                     <div className="w-8 h-8 rounded-full bg-[#263A31] flex items-center justify-center text-[#C4AC79] border border-[#344D42]">
                       <Icon className="w-4 h-4" />
                     </div>

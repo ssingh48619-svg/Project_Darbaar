@@ -86,7 +86,7 @@ export function CuratedAssetsGrid() {
 
     const mm = gsap.matchMedia();
 
-    mm.add("(min-width: 1024px)", () => {
+    mm.add("(min-width: 1024px) and (pointer: fine)", () => {
       setIsDesktop(true);
 
       const items = rightList.querySelectorAll<HTMLElement>("[data-discipline-step]");
@@ -166,9 +166,9 @@ export function CuratedAssetsGrid() {
   return (
     <section
       id="curated-collection"
-      className="py-20 sm:py-32 lg:py-36 bg-[#F7F5F0] border-b border-[#E5E5EA]"
+      className="py-20 sm:py-32 lg:py-36 bg-[#F7F5F0] border-b border-[#E5E5EA] overflow-x-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
+      <div className="darbaar-container space-y-12 sm:space-y-16">
         {/* Section Heading */}
         <Reveal direction="up" duration={1.0}>
           <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-[#E5E5EA] pb-6 gap-5 sm:gap-6">
@@ -203,7 +203,7 @@ export function CuratedAssetsGrid() {
           className="bg-[#263A31] text-[#F7F5F0] border border-[#1B2A23] p-5 sm:p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start shadow-sm"
         >
           {/* Left Pinned Visual Frame (Desktop Only) */}
-          <div ref={leftStageRef} data-cursor="view" className="hidden lg:block lg:col-span-5">
+          <div ref={leftStageRef} data-cursor="view" className="hidden lg:block lg:col-span-5 min-w-0">
             <div className="relative h-[460px] xl:h-[520px] w-full bg-[#1B2A23] overflow-hidden border border-[#344D42] shadow-xl">
               {disciplines.map((item, idx) => (
                 <div
@@ -241,7 +241,7 @@ export function CuratedAssetsGrid() {
           </div>
 
           {/* Right Scrolling Disciplines Column */}
-          <div ref={rightListRef} className="lg:col-span-7 space-y-8 lg:space-y-20 lg:py-4">
+          <div ref={rightListRef} className="lg:col-span-7 min-w-0 space-y-8 lg:space-y-20 lg:py-4">
             {disciplines.map((item, index) => {
               const isActive = !isDesktop || activeIndex === index;
               return (
@@ -288,7 +288,7 @@ export function CuratedAssetsGrid() {
                       <span className="text-[10px] uppercase tracking-[0.25em] text-[#C4AC79] font-semibold block">
                         0{index + 1} • {item.subtitle}
                       </span>
-                      <h3 className="text-2xl sm:text-3xl font-serif text-[#F7F5F0] font-normal leading-snug">
+                      <h3 className="text-2xl sm:text-3xl font-serif text-[#F7F5F0] font-normal leading-snug darbaar-balance">
                         {item.title}
                       </h3>
                     </div>
@@ -316,7 +316,7 @@ export function CuratedAssetsGrid() {
                     <div className="pt-3 flex flex-wrap items-center gap-4">
                       <Link
                         href={item.link}
-                        className="darbaar-gold-sweep inline-flex items-center space-x-1.5 py-0.5 text-xs uppercase tracking-[0.18em] text-[#F7F5F0] hover:text-[#C4AC79] font-medium transition-colors"
+                        className="darbaar-gold-sweep min-h-[44px] inline-flex items-center space-x-1.5 py-2 text-xs uppercase tracking-[0.18em] text-[#F7F5F0] hover:text-[#C4AC79] font-medium transition-colors"
                       >
                         <span>Read Department Treatise</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -325,7 +325,7 @@ export function CuratedAssetsGrid() {
                       <button
                         type="button"
                         onClick={() => openInquiryModal()}
-                        className="darbaar-gold-sweep inline-flex items-center space-x-1.5 py-0.5 text-xs uppercase tracking-[0.18em] text-[#C4AC79] hover:text-white font-medium transition-colors"
+                        className="darbaar-gold-sweep min-h-[44px] inline-flex items-center space-x-1.5 py-2 text-xs uppercase tracking-[0.18em] text-[#C4AC79] hover:text-white font-medium transition-colors"
                       >
                         <span>Commission Sourcing Mandate</span>
                       </button>
@@ -340,18 +340,19 @@ export function CuratedAssetsGrid() {
         {/* Institutional Statement Box */}
         <Reveal direction="up" duration={1.0}>
           <div className="p-6 sm:p-10 bg-white border border-[#E5E5EA] flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="space-y-2 text-center md:text-left">
-              <h4 className="text-lg sm:text-xl font-serif text-[#111111]">
+            <div className="space-y-2 text-center md:text-left min-w-0">
+              <h3 className="text-lg sm:text-xl font-serif text-[#111111]">
                 Seeking Specific Archival Heirlooms or Sourcing Mandates?
-              </h4>
+              </h3>
               <p className="text-xs text-[#686868] font-light max-w-xl">
                 DARBAAR does not publicly display private client inventory. All transactions and sourcing requests are conducted discreetly under mutual non-disclosure agreements.
               </p>
             </div>
             <MagneticButton className="w-full md:w-auto flex-shrink-0">
               <button
+                type="button"
                 onClick={() => openInquiryModal()}
-                className="darbaar-gold-sweep w-full md:w-auto px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors duration-500"
+                className="darbaar-gold-sweep w-full md:w-auto min-h-[44px] px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors duration-500"
               >
                 Initiate Confidential Consultation
               </button>

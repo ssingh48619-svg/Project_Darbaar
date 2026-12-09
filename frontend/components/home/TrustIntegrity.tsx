@@ -68,21 +68,25 @@ export function TrustIntegrity() {
       const nodes = container.querySelectorAll<HTMLElement>("[data-verify-node]");
       const rings = container.querySelectorAll<HTMLElement>("[data-verify-ring]");
 
-      if (reducedMotion) {
+      if (reducedMotion || !isDesktop) {
         if (svgPath) {
-          gsap.set(svgPath, { strokeDashoffset: 0 });
+          gsap.set(svgPath, { strokeDasharray: "none", strokeDashoffset: 0 });
         }
-        gsap.fromTo(
-          cards,
-          { opacity: 0 },
-          {
-            opacity: 1,
-            duration: DARBAAR_REDUCED_DURATION,
-            stagger: 0.08,
-            ease: DARBAAR_EASE,
-            scrollTrigger: { trigger: container, start: "top 85%", once: true },
-          }
-        );
+        cards.forEach((card, idx) => {
+          const row = rows[idx];
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: reducedMotion ? 0 : 20 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: reducedMotion ? DARBAAR_REDUCED_DURATION : 0.9,
+              ease: DARBAAR_EASE,
+              clearProps: "transform",
+              scrollTrigger: { trigger: row || container, start: "top 88%", once: true },
+            }
+          );
+        });
         return;
       }
 
@@ -171,11 +175,11 @@ export function TrustIntegrity() {
       });
     };
 
-    mm.add("(min-width: 768px)", () => {
+    mm.add("(min-width: 1024px) and (pointer: fine)", () => {
       setupTimeline(true);
     });
 
-    mm.add("(max-width: 767px)", () => {
+    mm.add("(max-width: 1023px), (pointer: coarse)", () => {
       setupTimeline(false);
     });
 
@@ -184,7 +188,7 @@ export function TrustIntegrity() {
 
   return (
     <section className="py-20 sm:py-32 lg:py-36 bg-[#FFFFFF] border-b border-[#E5E5EA] overflow-x-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="darbaar-container">
         <Reveal direction="up" duration={1.0}>
           <div className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-20">
             <span className="text-xs uppercase tracking-[0.25em] text-[#8C7243] font-semibold block">
@@ -255,11 +259,11 @@ export function TrustIntegrity() {
 
                   {/* Step Card positioned on Left or Right on Desktop */}
                   <div
-                    className={
+                    className={`min-w-0 overflow-hidden ${
                       isLeft
                         ? "md:col-start-1 md:pr-4"
                         : "md:col-start-2 md:pl-4"
-                    }
+                    }`}
                   >
                     <div
                       data-verify-card=""

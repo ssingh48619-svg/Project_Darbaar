@@ -92,11 +92,13 @@ export function AdvisoryPillars() {
     const leftLine = leftLineRef.current;
     if (!wrap) return;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    const setup = (desktopMotion: boolean) => {
       const cards = wrap.querySelectorAll<HTMLElement>("[data-advisory-card]");
       const numeralFills = wrap.querySelectorAll<HTMLElement>("[data-numeral-fill]");
 
-      if (reducedMotion) {
+      if (reducedMotion || !desktopMotion) {
         if (leftLine) gsap.set(leftLine, { scaleY: 1 });
         numeralFills.forEach((n) => gsap.set(n, { clipPath: "inset(0% 0% 0% 0%)" }));
         gsap.fromTo(
@@ -113,7 +115,7 @@ export function AdvisoryPillars() {
         return;
       }
 
-      // Scrubbed vertical gold line drawing down the left side
+      // Desktop-only scrubbed vertical gold line drawing down the left side
       if (leftLine) {
         gsap.fromTo(
           leftLine,
@@ -170,14 +172,17 @@ export function AdvisoryPillars() {
           }
         );
       });
-    }, pillarsWrapRef);
+    };
 
-    return () => ctx.revert();
+    mm.add("(min-width: 1024px) and (pointer: fine)", () => setup(true));
+    mm.add("(max-width: 1023px), (pointer: coarse)", () => setup(false));
+
+    return () => mm.revert();
   }, [reducedMotion]);
 
   return (
-    <section className="py-20 sm:py-32 lg:py-36 bg-white border-b border-[#E5E5EA]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-20 sm:py-32 lg:py-36 bg-white border-b border-[#E5E5EA] overflow-x-hidden">
+      <div className="darbaar-container">
         {/* Section Header */}
         <Reveal direction="up" duration={1.0}>
           <div className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-20">
@@ -216,7 +221,7 @@ export function AdvisoryPillars() {
                 <div
                   key={pillar.id}
                   data-advisory-card=""
-                  className="bg-[#F7F5F0] border border-[#E5E5EA] p-5 sm:p-8 flex flex-col justify-between group hover:border-[#A68A55] transition-colors duration-500"
+                  className="min-w-0 bg-[#F7F5F0] border border-[#E5E5EA] p-5 sm:p-8 flex flex-col justify-between group hover:border-[#A68A55] transition-colors duration-500"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-4">
@@ -245,7 +250,7 @@ export function AdvisoryPillars() {
                     </div>
 
                     <div>
-                      <h3 className="text-xl font-serif text-[#111111] font-normal">
+                      <h3 className="text-xl font-serif text-[#111111] font-normal darbaar-balance">
                         {pillar.title}
                       </h3>
                       <p className="text-xs text-[#A68A55] tracking-wide mt-0.5">
@@ -277,7 +282,7 @@ export function AdvisoryPillars() {
                     <button
                       type="button"
                       onClick={() => openInquiryModal()}
-                      className="darbaar-gold-sweep inline-flex items-center space-x-2 py-1 text-xs uppercase tracking-[0.18em] font-medium text-[#263A31] hover:text-[#A68A55] transition-colors"
+                      className="darbaar-gold-sweep min-h-[44px] inline-flex items-center space-x-2 py-2 text-xs uppercase tracking-[0.18em] font-medium text-[#263A31] hover:text-[#A68A55] transition-colors text-left"
                     >
                       <span>Consult on {pillar.title}</span>
                       <ArrowUpRight className="w-4 h-4" />

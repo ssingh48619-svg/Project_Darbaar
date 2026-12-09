@@ -79,8 +79,8 @@ export function FeaturedCategories() {
       return () => ctx.revert();
     }
 
-    // Desktop & Tablet: clip-path reveal + inner image scale 1.2 -> 1
-    mm.add("(min-width: 768px)", () => {
+    // Desktop (hover-capable pointer): clip-path reveal + inner image scale 1.2 -> 1
+    mm.add("(min-width: 1024px) and (pointer: fine)", () => {
       gsap.fromTo(
         cards,
         { clipPath: "inset(100% 0% 0% 0%)", opacity: 0 },
@@ -109,8 +109,8 @@ export function FeaturedCategories() {
       );
     });
 
-    // Mobile: simple fade-up instead of clip-path
-    mm.add("(max-width: 767px)", () => {
+    // Mobile & Tablet / Touch: simple fade-up instead of clip-path
+    mm.add("(max-width: 1023px), (pointer: coarse)", () => {
       cards.forEach((card) => {
         gsap.fromTo(
           card,
@@ -131,8 +131,8 @@ export function FeaturedCategories() {
   }, [reducedMotion]);
 
   return (
-    <section className="py-20 sm:py-32 lg:py-36 bg-white border-b border-[#E5E5EA]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-20 sm:py-32 lg:py-36 bg-white border-b border-[#E5E5EA] overflow-x-hidden">
+      <div className="darbaar-container">
         {/* Section Header */}
         <Reveal direction="up" duration={1.0}>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 border-b border-[#E5E5EA] pb-6">
@@ -151,14 +151,14 @@ export function FeaturedCategories() {
         </Reveal>
 
         {/* 3 Categories Grid */}
-        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {categories.map((cat, idx) => (
             <Link
               key={idx}
               href={cat.link}
               data-pillar-card=""
               data-cursor="view"
-              className="group relative block bg-[#F7F5F0] border border-[#E5E5EA] overflow-hidden transition-colors duration-500"
+              className="group relative block min-w-0 bg-[#F7F5F0] border border-[#E5E5EA] overflow-hidden transition-colors duration-500"
             >
               {/* Animated Gold Hairline Border Edges on Hover */}
               <span
@@ -194,7 +194,7 @@ export function FeaturedCategories() {
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/15 pointer-events-none"></div>
 
                 <div className="absolute top-4 left-4">
                   <span className="px-2.5 py-1 text-[10px] uppercase tracking-wider bg-white/90 text-[#111111] font-medium backdrop-blur-xs">
@@ -218,7 +218,7 @@ export function FeaturedCategories() {
                   {cat.description}
                 </p>
 
-                <div className="darbaar-gold-sweep pt-2 pb-1 flex items-center justify-between text-xs uppercase tracking-[0.18em] text-[#263A31] font-medium group-hover:text-[#A68A55] transition-colors duration-500">
+                <div className="darbaar-gold-sweep min-h-[44px] pt-2 pb-1 flex items-center justify-between text-xs uppercase tracking-[0.18em] text-[#263A31] font-medium group-hover:text-[#A68A55] transition-colors duration-500">
                   <span>Consult Department</span>
                   <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-500" />
                 </div>

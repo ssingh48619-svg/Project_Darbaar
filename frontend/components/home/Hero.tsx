@@ -59,14 +59,14 @@ export function Hero() {
   };
 
   return (
-    <section className="relative w-full bg-[#F7F5F0] border-b border-[#E5E5EA] overflow-hidden">
+    <section className="relative w-full min-h-[100svh] flex items-center bg-[#F7F5F0] border-b border-[#E5E5EA] overflow-hidden">
       {/* Decorative Subtle Royal Watermark Texture / Framing */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#263A31_1px,transparent_1px)] [background-size:24px_24px]"></div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-28 lg:py-36">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 lg:gap-20 items-center">
+      <div className="darbaar-container w-full py-12 sm:py-20 lg:py-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 lg:gap-16 items-center">
           {/* Left Text / Editorial Content */}
-          <div className="lg:col-span-6 space-y-6 sm:space-y-9">
+          <div className="lg:col-span-6 min-w-0 space-y-6 sm:space-y-8">
             {/* Royal House Badge */}
             <Reveal direction="up" distance={16} duration={0.9} triggerOnScroll={false}>
               <div className="inline-flex items-center space-x-2.5 px-3.5 py-1.5 bg-[#FFFFFF] border border-[#E5E5EA] rounded-full shadow-xs">
@@ -139,7 +139,7 @@ export function Hero() {
             </Reveal>
 
             {/* Distinctive Credentials Highlight */}
-            <div className="pt-5 sm:pt-6 border-t border-[#E5E5EA] grid grid-cols-3 gap-2 sm:gap-4 text-left">
+            <div className="pt-5 sm:pt-6 border-t border-[#E5E5EA] grid grid-cols-1 min-[480px]:grid-cols-3 gap-4 text-left">
               <div>
                 <p className="text-lg sm:text-2xl font-serif text-[#111111] font-normal">
                   <CountUp end={100} suffix="%" />
@@ -166,7 +166,7 @@ export function Hero() {
           </div>
 
           {/* Right Editorial Visual Composition */}
-          <div className="lg:col-span-6 relative">
+          <div className="lg:col-span-6 min-w-0 relative">
             <div className="relative mx-auto max-w-md lg:max-w-none">
               {/* Primary Architectural / Fine Object Image — Parallax + Load Scale */}
               <div
@@ -222,7 +222,7 @@ export function Hero() {
                 toYPercent={WATCH_PARALLAX_TO_Y}
                 start="top bottom"
                 end="bottom top"
-                className="hidden sm:block absolute -bottom-6 -left-8 w-48 h-56 z-10"
+                className="hidden sm:block absolute -bottom-6 left-2 lg:-left-8 w-44 lg:w-48 h-52 lg:h-56 z-10"
               >
                 <div className="w-full h-full bg-white border border-[#E5E5EA] shadow-2xl p-2">
                   <div className="relative w-full h-full overflow-hidden bg-[#F7F5F0]">
@@ -245,7 +245,7 @@ export function Hero() {
               </Parallax>
 
               {/* Gold Accent Corner Seal (restrained hairline ring) */}
-              <div className="absolute -top-3 right-2 sm:-right-3 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#263A31] border border-[#A68A55] text-[#C4AC79] flex items-center justify-center shadow-md">
+              <div className="absolute -top-3 right-2 lg:-right-3 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#263A31] border border-[#A68A55] text-[#C4AC79] flex items-center justify-center shadow-md">
                 <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
             </div>
