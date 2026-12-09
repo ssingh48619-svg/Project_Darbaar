@@ -24,7 +24,7 @@ export default function AboutPage() {
               Where Heritage Meets Rarity
             </h1>
             <p className="text-sm sm:text-base text-[#5A5A5A] font-light leading-relaxed max-w-[65ch]">
-              DARBAAR bridges India&apos;s royal patronage traditions—rare gems, court miniatures, and mechanical curiosities—with the quiet rigor of private international auction houses.
+              DARBAAR bridges India&apos;s royal patronage traditions, rare gems, court miniatures, and mechanical curiosities, with the quiet rigor of private international auction houses.
             </p>
           </div>
         </div>
@@ -41,7 +41,7 @@ export default function AboutPage() {
               In centuries past, a royal <em>Darbaar</em> was where master painters, jewelers, and scholars presented works built to endure across generations. Objects were not treated as seasonal merchandise; they were documented and preserved.
             </p>
             <p className="text-xs sm:text-sm text-[#5A5A5A] font-light leading-relaxed max-w-[65ch]">
-              Today, DARBAAR operates as a private advisory house for Fine Art, Haute Horlogerie, and Heritage Collectibles—putting archival evidence and honest condition grading ahead of volume.
+              Today, DARBAAR operates as a private advisory house for Fine Art, Haute Horlogerie, and Heritage Collectibles, putting archival evidence and honest condition grading ahead of volume.
             </p>
           </Reveal>
 
@@ -73,7 +73,7 @@ export default function AboutPage() {
               <LuxuryImage
                 src="/images/editorial/founder-portrait.jpg"
                 alt="Founder & Managing Partner Portrait"
-                fallbackTitle="Satyam Singh — Founder & Managing Advisor"
+                fallbackTitle="Satyam Singh, Founder & Managing Advisor"
                 categoryLabel="Leadership"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -102,7 +102,7 @@ export default function AboutPage() {
               Indian miniature art, historic palace arms, and rare vintage watches often trade through opaque networks where buyers struggle to verify provenance or true physical condition before committing serious capital.
             </p>
             <p className="text-xs sm:text-sm text-[#5A5A5A] font-light leading-relaxed max-w-[65ch]">
-              We started DARBAAR to bring transparent, documented due diligence to private sales—pairing direct advisory counsel with independent laboratory testing, factory archive extracts, and clear digital condition records.
+              We started DARBAAR to bring transparent, documented due diligence to private sales, pairing direct advisory counsel with independent laboratory testing, factory archive extracts, and clear digital condition records.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <MagneticButton>

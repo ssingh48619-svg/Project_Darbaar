@@ -1,15 +1,24 @@
 import type { Metadata } from "next";
 
+const ABOUT_TITLE = "About DARBAAR | Our Story";
+const ABOUT_DESCRIPTION =
+  "Learn why DARBAAR was built, bridging India's royal heritage with independent laboratory verification and confidential private treaty advisory.";
+
 export const metadata: Metadata = {
-  title: "About DARBAAR | Founder Story & Advisory Ethos",
-  description:
-    "Learn why DARBAAR was built—bridging India's royal heritage with independent laboratory verification and confidential private treaty advisory.",
+  title: { absolute: ABOUT_TITLE },
+  description: ABOUT_DESCRIPTION,
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About DARBAAR | Founder Story & Advisory Ethos",
-    description:
-      "Learn why DARBAAR was built—bridging India's royal heritage with independent laboratory verification and confidential private treaty advisory.",
+    title: ABOUT_TITLE,
+    description: ABOUT_DESCRIPTION,
+    url: "/about",
     images: [{ url: "/og-darbaar.png", width: 1200, height: 630, alt: "About DARBAAR" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: ABOUT_TITLE,
+    description: ABOUT_DESCRIPTION,
+    images: ["/og-darbaar.png"],
   },
 };
 

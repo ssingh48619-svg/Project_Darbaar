@@ -266,7 +266,7 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 text-[10px] text-[#EAE5DC]/50 text-center sm:text-left">
-            <p>© {new Date().getFullYear()} DARBAAR Global Luxury Holdings Ltd. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} DARBAAR. All rights reserved.</p>
             <p className="tracking-widest uppercase">London • Geneva • New York • Singapore</p>
           </div>
         </div>
