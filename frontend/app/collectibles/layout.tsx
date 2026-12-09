@@ -2,37 +2,27 @@ import type { Metadata } from "next";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://project-darbaar.vercel.app";
 
+const PAGE_TITLE = "Antique & Heritage Collectibles | DARBAAR";
+const PAGE_DESCRIPTION =
+  "Explore antique & heritage collectibles: imperial court blades, royal enamelled jewels, kundan regalia, and palace toshakhana works curated by DARBAAR.";
+
 export const metadata: Metadata = {
-  title: "Antique & Heritage Collectibles | Royal Regalia | DARBAAR",
-  description:
-    "Explore antique & heritage collectibles: imperial court blades, royal enamelled jewels & kundan regalia, and palace toshakhana objects at DARBAAR.",
-  keywords: [
-    "Antique & Heritage Collectibles",
-    "Imperial Court Blades",
-    "Royal Enamelled Jewels & Kundan Regalia",
-    "Palace Toshakhana Objects & Bronzes",
-    "Crucible wootz Damascus steel",
-    "Mughal Khanjar jade daggers",
-    "Royal turban Sarpech regalia",
-    "Indian princely antiques",
-    "Toshakhana treasury bronzes",
-    "Museum quality antiquities",
-  ],
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: `${BASE_URL}/collectibles`,
+    canonical: "/collectibles",
   },
   openGraph: {
-    title: "Antique & Heritage Collectibles | Royal Regalia | DARBAAR",
-    description:
-      "Explore antique & heritage collectibles: imperial court blades, royal enamelled jewels & kundan regalia, and palace toshakhana objects at DARBAAR.",
-    url: `${BASE_URL}/collectibles`,
-    siteName: "DARBAAR Sovereign Luxury House",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: "/collectibles",
+    siteName: "DARBAAR",
     images: [
       {
-        url: `${BASE_URL}/og-darbaar.png`,
+        url: "/og-darbaar.png",
         width: 1200,
         height: 630,
-        alt: "Antique & Heritage Collectibles - DARBAAR Royal Regalia",
+        alt: PAGE_TITLE,
       },
     ],
     locale: "en_US",
@@ -40,10 +30,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Antique & Heritage Collectibles | Royal Regalia | DARBAAR",
-    description:
-      "Explore antique & heritage collectibles: imperial court blades, royal enamelled jewels & kundan regalia, and palace toshakhana objects at DARBAAR.",
-    images: [`${BASE_URL}/og-darbaar.png`],
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: ["/og-darbaar.png"],
   },
 };
 
@@ -56,8 +45,7 @@ export default function CollectiblesLayout({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Antique & Heritage Collectibles",
-    description:
-      "Explore antique & heritage collectibles: imperial court blades, royal enamelled jewels & kundan regalia, and palace toshakhana objects at DARBAAR.",
+    description: PAGE_DESCRIPTION,
     url: `${BASE_URL}/collectibles`,
     isPartOf: {
       "@type": "WebSite",

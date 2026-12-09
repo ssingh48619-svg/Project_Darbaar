@@ -2,37 +2,27 @@ import type { Metadata } from "next";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://project-darbaar.vercel.app";
 
+const PAGE_TITLE = "Rare Timepieces & Haute Horlogerie | DARBAAR";
+const PAGE_DESCRIPTION =
+  "Explore rare timepieces, high complications, calendar chronographs, and independent contemporary haute horlogerie independently reviewed by DARBAAR.";
+
 export const metadata: Metadata = {
-  title: "Rare Timepieces & Haute Horlogerie | DARBAAR",
-  description:
-    "Explore rare timepieces, high complications, calendar chronographs, and independent contemporary haute horlogerie verified by DARBAAR.",
-  keywords: [
-    "Rare Timepieces",
-    "High Complications & Calendar Chronographs",
-    "Independent Contemporary Haute Horlogerie",
-    "Iconic Historical Design & Monobloc Architecture",
-    "Patek Philippe perpetual calendar",
-    "Rolex Daytona provenance",
-    "Audemars Piguet Royal Oak",
-    "F.P. Journe chronometer",
-    "Vintage luxury watches",
-    "Horological condition scorecards",
-  ],
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: `${BASE_URL}/timepieces`,
+    canonical: "/timepieces",
   },
   openGraph: {
-    title: "Rare Timepieces & Haute Horlogerie | DARBAAR",
-    description:
-      "Explore rare timepieces, high complications, calendar chronographs, and independent contemporary haute horlogerie verified by DARBAAR.",
-    url: `${BASE_URL}/timepieces`,
-    siteName: "DARBAAR Sovereign Luxury House",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: "/timepieces",
+    siteName: "DARBAAR",
     images: [
       {
-        url: `${BASE_URL}/og-darbaar.png`,
+        url: "/og-darbaar.png",
         width: 1200,
         height: 630,
-        alt: "Rare Timepieces - DARBAAR Haute Horlogerie",
+        alt: PAGE_TITLE,
       },
     ],
     locale: "en_US",
@@ -40,10 +30,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rare Timepieces & Haute Horlogerie | DARBAAR",
-    description:
-      "Explore rare timepieces, high complications, calendar chronographs, and independent contemporary haute horlogerie verified by DARBAAR.",
-    images: [`${BASE_URL}/og-darbaar.png`],
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: ["/og-darbaar.png"],
   },
 };
 
@@ -56,8 +45,7 @@ export default function TimepiecesLayout({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Rare Timepieces & Haute Horlogerie",
-    description:
-      "Explore rare timepieces, high complications, calendar chronographs, and independent contemporary haute horlogerie verified by DARBAAR.",
+    description: PAGE_DESCRIPTION,
     url: `${BASE_URL}/timepieces`,
     isPartOf: {
       "@type": "WebSite",

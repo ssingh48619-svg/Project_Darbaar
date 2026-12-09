@@ -2,37 +2,27 @@ import type { Metadata } from "next";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://project-darbaar.vercel.app";
 
+const PAGE_TITLE = "Fine Art & Miniatures | DARBAAR";
+const PAGE_DESCRIPTION =
+  "Discover curated fine art & miniatures, Mughal miniature paintings, Rajasthani miniature paintings, and traditional Indian art curated by DARBAAR.";
+
 export const metadata: Metadata = {
-  title: "Fine Art & Miniatures | Traditional Indian Art | DARBAAR",
-  description:
-    "Discover curated fine art & miniatures, Mughal miniature paintings, Rajasthani miniature paintings, and traditional Indian art at DARBAAR.",
-  keywords: [
-    "Fine Art & Miniatures",
-    "Mughal Miniature Paintings",
-    "Indian Miniature Paintings",
-    "Rajasthani Miniature Paintings",
-    "Traditional Indian Paintings",
-    "Traditional Indian Art",
-    "Mewar court paintings",
-    "Kangra Pahari school",
-    "M.F. Husain original paintings",
-    "Catalogue raisonné verified art",
-  ],
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: `${BASE_URL}/fine-art`,
+    canonical: "/fine-art",
   },
   openGraph: {
-    title: "Fine Art & Miniatures | Traditional Indian Art | DARBAAR",
-    description:
-      "Discover curated fine art & miniatures, Mughal miniature paintings, Rajasthani miniature paintings, and traditional Indian art at DARBAAR.",
-    url: `${BASE_URL}/fine-art`,
-    siteName: "DARBAAR Sovereign Luxury House",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: "/fine-art",
+    siteName: "DARBAAR",
     images: [
       {
-        url: `${BASE_URL}/og-darbaar.png`,
+        url: "/og-darbaar.png",
         width: 1200,
         height: 630,
-        alt: "Fine Art & Miniatures - Traditional Indian Art | DARBAAR",
+        alt: PAGE_TITLE,
       },
     ],
     locale: "en_US",
@@ -40,10 +30,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fine Art & Miniatures | Traditional Indian Art | DARBAAR",
-    description:
-      "Discover curated fine art & miniatures, Mughal miniature paintings, Rajasthani miniature paintings, and traditional Indian art at DARBAAR.",
-    images: [`${BASE_URL}/og-darbaar.png`],
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: ["/og-darbaar.png"],
   },
 };
 
@@ -56,8 +45,7 @@ export default function FineArtLayout({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Fine Art & Miniatures",
-    description:
-      "Discover curated fine art & miniatures, Mughal miniature paintings, Rajasthani miniature paintings, and traditional Indian art at DARBAAR.",
+    description: PAGE_DESCRIPTION,
     url: `${BASE_URL}/fine-art`,
     isPartOf: {
       "@type": "WebSite",
