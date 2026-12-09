@@ -46,12 +46,12 @@ export default function ContactPage() {
 
   return (
     <div className="w-full bg-white min-h-screen">
-      <section className="bg-[#F7F5F0] border-b border-[#E5E5EA] py-16 sm:py-24">
+      <section className="bg-[#F7F5F0] border-b border-[#E5E5EA] py-12 sm:py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-4">
           <span className="text-[10px] uppercase tracking-[0.25em] text-[#A68A55] font-semibold block">
             Private Communication
           </span>
-          <h1 className="text-4xl sm:text-5xl font-serif text-[#111111] font-normal leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-serif text-[#111111] font-normal leading-tight">
             Private Appointments & Inquiries
           </h1>
           <p className="text-sm sm:text-base text-[#686868] font-light leading-relaxed">
@@ -60,10 +60,10 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <section className="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12">
           {/* Left Column: Direct Inquiries Form */}
-          <div className="lg:col-span-7 bg-[#F7F5F0] p-8 border border-[#E5E5EA]">
+          <div className="lg:col-span-7 bg-[#F7F5F0] p-5 sm:p-8 border border-[#E5E5EA]">
             {submitted ? (
               <div className="py-16 text-center space-y-4">
                 <CheckCircle2 className="w-12 h-12 text-[#263A31] mx-auto" />

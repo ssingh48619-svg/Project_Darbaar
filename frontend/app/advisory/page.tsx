@@ -9,13 +9,13 @@ export default function AdvisoryPage() {
 
   return (
     <div className="w-full bg-white min-h-screen">
-      <section className="bg-[#F7F5F0] border-b border-[#E5E5EA] py-16 sm:py-24">
+      <section className="bg-[#F7F5F0] border-b border-[#E5E5EA] py-12 sm:py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#A68A55] font-semibold block">
               Private Client Advisory
             </span>
-            <h1 className="text-4xl sm:text-5xl font-serif text-[#111111] font-normal leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-serif text-[#111111] font-normal leading-tight">
               Advisory & Collection Stewardship
             </h1>
             <p className="text-sm sm:text-base text-[#686868] font-light leading-relaxed">
@@ -25,9 +25,9 @@ export default function AdvisoryPage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="p-8 bg-[#F7F5F0] border border-[#E5E5EA] space-y-4">
+      <section className="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <div className="p-6 sm:p-8 bg-[#F7F5F0] border border-[#E5E5EA] space-y-4">
             <div className="w-10 h-10 rounded-full bg-white border border-[#E5E5EA] flex items-center justify-center text-[#263A31]">
               <BookOpen className="w-5 h-5 text-[#A68A55]" />
             </div>
@@ -71,7 +71,7 @@ export default function AdvisoryPage() {
         <div className="text-center">
           <button
             onClick={() => openInquiryModal()}
-            className="px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
+            className="w-full sm:w-auto px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
           >
             Retain DARBAAR Advisory Desk
           </button>

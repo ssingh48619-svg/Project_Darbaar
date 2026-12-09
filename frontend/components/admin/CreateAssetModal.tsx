@@ -214,26 +214,26 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-3xl bg-white border border-[#E5E5EA] shadow-2xl my-8 overflow-hidden rounded-sm flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto">
+      <div className="relative w-full max-w-3xl bg-white border border-[#E5E5EA] shadow-2xl my-2 sm:my-8 overflow-hidden rounded-sm flex flex-col max-h-[94vh] sm:max-h-[92vh]">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E5EA] bg-[#F7F5F0]">
-          <div className="flex items-center space-x-2.5">
-            <ShieldCheck className="w-4 h-4 text-[#A68A55]" />
-            <h2 className="text-xs uppercase tracking-[0.22em] font-semibold text-[#111111]">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-[#E5E5EA] bg-[#F7F5F0] gap-2">
+          <div className="flex items-center space-x-2 min-w-0">
+            <ShieldCheck className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
+            <h2 className="text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.22em] font-semibold text-[#111111] truncate">
               Inscribe New Specimen to DARBAAR Catalogue
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-[#686868] hover:text-[#111111] transition-colors rounded-full hover:bg-[#EAE5DC]"
+            className="p-1.5 text-[#686868] hover:text-[#111111] transition-colors rounded-full hover:bg-[#EAE5DC] flex-shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content Body */}
-        <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
+        <div className="p-4 sm:p-8 overflow-y-auto space-y-6">
           {/* Checking spinner */}
           {authChecking && (
             <div className="py-12 flex flex-col items-center justify-center space-y-3">
@@ -540,18 +540,18 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#E5E5EA] flex items-center justify-end space-x-3">
+                <div className="pt-4 border-t border-[#E5E5EA] flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3">
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-5 py-2.5 text-xs uppercase tracking-wider text-[#686868] hover:text-[#111111] border border-[#E5E5EA]"
+                    className="w-full sm:w-auto px-5 py-2.5 text-xs uppercase tracking-wider text-[#686868] hover:text-[#111111] border border-[#E5E5EA] text-center"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={loading}
-                    className="px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors disabled:opacity-50"
+                    className="w-full sm:w-auto px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors disabled:opacity-50 text-center"
                   >
                     {loading ? "Inscribing..." : "Inscribe to Catalogue"}
                   </button>

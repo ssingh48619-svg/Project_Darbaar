@@ -245,19 +245,19 @@ export default function AdminDashboardPage() {
   return (
     <div className="w-full bg-[#F7F5F0] min-h-screen pb-24">
       {/* Top Admin Bar */}
-      <div className="bg-[#111111] text-white py-6 px-4 sm:px-6 lg:px-8 border-b border-[#263A31]">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <h1 className="text-xl font-serif tracking-wider uppercase text-white">
+      <div className="bg-[#111111] text-white py-5 sm:py-6 px-4 sm:px-6 lg:px-8 border-b border-[#263A31]">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0"></span>
+            <h1 className="text-base sm:text-xl font-serif tracking-wider uppercase text-white">
               DARBAAR Administration & Curatorial Control
             </h1>
-            <span className="text-[10px] uppercase tracking-widest text-[#A68A55] border border-[#A68A55]/40 px-2 py-0.5">
+            <span className="text-[10px] uppercase tracking-widest text-[#A68A55] border border-[#A68A55]/40 px-2 py-0.5 whitespace-nowrap">
               Superadmin Mode
             </span>
           </div>
           <div className="flex items-center space-x-4">
-            <span className="text-xs text-[#EAE5DC]/80 font-mono hidden sm:inline">
+            <span className="text-xs text-[#EAE5DC]/80 font-mono hidden md:inline">
               Logged in: <strong className="text-white">{currentUser.fullName}</strong> ({currentUser.email})
             </span>
             <button
@@ -277,7 +277,7 @@ export default function AdminDashboardPage() {
 
       {/* Sub Navigation */}
       <div className="bg-white border-b border-[#E5E5EA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center space-x-8 overflow-x-auto text-xs uppercase tracking-[0.16em]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center space-x-5 sm:space-x-8 overflow-x-auto text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.16em]">
           {[
             { id: "overview", label: "Executive Overview" },
             { id: "assets", label: "Asset Management" },
@@ -366,15 +366,15 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* Curated Inventory Table */}
-            <div className="bg-white border border-[#E5E5EA] p-6 space-y-4">
-              <div className="flex items-center justify-between">
+            <div className="bg-white border border-[#E5E5EA] p-4 sm:p-6 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h3 className="text-lg font-serif text-[#111111]">Curated Inventory Status</h3>
                   <p className="text-xs text-[#686868]">Live Catalogue from MongoDB Atlas Repository</p>
                 </div>
                 <button
                   onClick={() => setIsCreateModalOpen(true)}
-                  className="inline-flex items-center space-x-1.5 px-4 py-2 text-xs uppercase tracking-wider font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-1.5 px-4 py-2 text-xs uppercase tracking-wider font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
                 >
                   <Plus className="w-3.5 h-3.5 text-[#C4AC79]" />
                   <span>Inscribe Specimen</span>
@@ -382,7 +382,7 @@ export default function AdminDashboardPage() {
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
+                <table className="w-full min-w-[640px] text-left text-xs">
                   <thead className="bg-[#F7F5F0] text-[#686868] uppercase text-[10px] tracking-wider">
                     <tr>
                       <th className="p-3">Reference</th>
@@ -523,7 +523,7 @@ export default function AdminDashboardPage() {
 
         {/* CURATOR PERMISSIONS & CONSIGNORS TAB (NEW) */}
         {activeSection === "permissions" && (
-          <div className="bg-white border border-[#E5E5EA] p-6 space-y-6">
+          <div className="bg-white border border-[#E5E5EA] p-4 sm:p-6 space-y-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#E5E5EA] pb-5">
               <div>
                 <div className="flex items-center space-x-2.5">
@@ -549,8 +549,8 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* Search Filter Bar */}
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center border border-[#E5E5EA] bg-white px-3 py-2 gap-2.5 flex-1 max-w-md focus-within:border-[#A68A55] rounded-xs shadow-2xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+              <div className="flex items-center border border-[#E5E5EA] bg-white px-3 py-2 gap-2.5 w-full sm:flex-1 sm:max-w-md focus-within:border-[#A68A55] rounded-xs shadow-2xs">
                 <Search className="w-4 h-4 text-[#686868] flex-shrink-0" />
                 <input
                   type="text"
@@ -567,7 +567,7 @@ export default function AdminDashboardPage() {
 
             {/* Users / Curators Table */}
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full min-w-[700px] text-left text-xs">
                 <thead className="bg-[#F7F5F0] text-[#686868] uppercase text-[10px] tracking-wider">
                   <tr>
                     <th className="p-3">Principal / Curator</th>
@@ -693,10 +693,10 @@ export default function AdminDashboardPage() {
 
         {/* ENQUIRIES TAB */}
         {activeSection === "enquiries" && (
-          <div className="bg-white border border-[#E5E5EA] p-6 space-y-6">
-            <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-4">
+          <div className="bg-white border border-[#E5E5EA] p-4 sm:p-6 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#E5E5EA] pb-4 gap-2">
               <div>
-                <h2 className="text-xl font-serif text-[#111111]">Private Inquiries & Advisory Intakes</h2>
+                <h2 className="text-lg sm:text-xl font-serif text-[#111111]">Private Inquiries & Advisory Intakes</h2>
                 <p className="text-xs text-[#686868] mt-0.5">
                   Direct petitions submitted through DARBAAR Private Advisory corridors.
                 </p>
@@ -707,7 +707,7 @@ export default function AdminDashboardPage() {
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full min-w-[680px] text-left text-xs">
                 <thead className="bg-[#F7F5F0] text-[#686868] uppercase text-[10px] tracking-wider">
                   <tr>
                     <th className="p-3">Client Principal</th>
@@ -812,16 +812,16 @@ export default function AdminDashboardPage() {
 
         {/* AUDIT LOGS TAB */}
         {activeSection === "audit" && (
-          <div className="bg-white border border-[#E5E5EA] p-6 space-y-6">
+          <div className="bg-white border border-[#E5E5EA] p-4 sm:p-6 space-y-6">
             <div>
-              <h2 className="text-xl font-serif text-[#111111]">System Audit Logs & Security Telemetry</h2>
+              <h2 className="text-lg sm:text-xl font-serif text-[#111111]">System Audit Logs & Security Telemetry</h2>
               <p className="text-xs text-[#686868] mt-0.5">
                 Immutable chronological event trail of curatorial actions, admissions, and confidential inquiries.
               </p>
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full min-w-[620px] text-left text-xs">
                 <thead className="bg-[#F7F5F0] text-[#686868] uppercase text-[10px] tracking-wider">
                   <tr>
                     <th className="p-3">Timestamp</th>

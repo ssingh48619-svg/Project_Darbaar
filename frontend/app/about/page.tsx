@@ -11,13 +11,13 @@ export default function AboutPage() {
   return (
     <div className="w-full bg-white min-h-screen">
       {/* Editorial Header */}
-      <section className="bg-[#F7F5F0] border-b border-[#E5E5EA] py-16 sm:py-24">
+      <section className="bg-[#F7F5F0] border-b border-[#E5E5EA] py-12 sm:py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-4">
           <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.25em] text-[#A68A55] font-semibold">
             <Sparkles className="w-3.5 h-3.5" />
             <span>The House of DARBAAR</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-serif text-[#111111] font-normal leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-serif text-[#111111] font-normal leading-tight">
             Where Heritage Meets Rarity
           </h1>
           <p className="text-sm sm:text-base text-[#686868] font-light leading-relaxed">
@@ -42,7 +42,7 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative h-[380px] sm:h-[460px] w-full border border-[#E5E5EA] overflow-hidden bg-[#EAE5DC]">
+            <div className="relative h-[280px] sm:h-[400px] lg:h-[460px] w-full border border-[#E5E5EA] overflow-hidden bg-[#EAE5DC]">
               <LuxuryImage
                 src="https://upload.wikimedia.org/wikipedia/commons/6/69/Udaipur_City_Palace.jpg"
                 alt="Palace Architecture Inspiration"

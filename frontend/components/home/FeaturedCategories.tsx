@@ -37,15 +37,15 @@ export function FeaturedCategories() {
   ];
 
   return (
-    <section className="py-20 sm:py-24 bg-white border-b border-[#E5E5EA]">
+    <section className="py-14 sm:py-24 bg-white border-b border-[#E5E5EA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 border-b border-[#E5E5EA] pb-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 border-b border-[#E5E5EA] pb-6">
           <div className="space-y-2">
             <span className="text-xs uppercase tracking-[0.25em] text-[#A68A55] font-semibold block">
               Curated Fields of Excellence
             </span>
-            <h2 className="text-3xl sm:text-4xl font-serif text-[#111111] font-normal">
+            <h2 className="text-2xl sm:text-4xl font-serif text-[#111111] font-normal">
               Three Pillars of Enduring Rarity
             </h2>
           </div>
@@ -63,7 +63,7 @@ export function FeaturedCategories() {
               className="group block bg-[#F7F5F0] border border-[#E5E5EA] overflow-hidden hover:border-[#A68A55] transition-all duration-300"
             >
               {/* Image Frame */}
-              <div className="relative h-72 sm:h-80 w-full overflow-hidden bg-[#EAE5DC]">
+              <div className="relative h-60 sm:h-72 md:h-80 w-full overflow-hidden bg-[#EAE5DC]">
                 <LuxuryImage
                   src={cat.image}
                   alt={cat.title}

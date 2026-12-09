@@ -70,11 +70,11 @@ export default function ClientDashboardPage() {
   return (
     <div className="w-full bg-[#F7F5F0] min-h-screen pb-24">
       {/* Top Client Profile Header Bar */}
-      <div className="bg-[#263A31] text-white border-b border-[#1B2A23] py-10 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-[#263A31] text-white border-b border-[#1B2A23] py-8 sm:py-10 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
           <div className="space-y-1">
-            <div className="flex items-center space-x-2 text-[10px] uppercase tracking-[0.25em] text-[#C4AC79]">
-              <Shield className="w-3.5 h-3.5" />
+            <div className="flex items-center space-x-2 text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#C4AC79]">
+              <Shield className="w-3.5 h-3.5 flex-shrink-0" />
               <span>DARBAAR Private Client Vault • Authenticated Corridor</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-serif text-white">
@@ -86,10 +86,10 @@ export default function ClientDashboardPage() {
             </p>
           </div>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-3 w-full md:w-auto">
             <button
               onClick={() => openInquiryModal()}
-              className="inline-flex items-center space-x-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] font-medium text-[#111111] bg-[#C4AC79] hover:bg-white transition-colors"
+              className="w-full md:w-auto inline-flex items-center justify-center space-x-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] font-medium text-[#111111] bg-[#C4AC79] hover:bg-white transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Commission New Advisory</span>
@@ -100,7 +100,7 @@ export default function ClientDashboardPage() {
 
       {/* Main Navigation Sub-Bar */}
       <div className="bg-white border-b border-[#E5E5EA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center space-x-8 overflow-x-auto text-xs uppercase tracking-[0.16em]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center space-x-5 sm:space-x-8 overflow-x-auto text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.16em]">
           {[
             { id: "overview", label: "Overview & Analytics" },
             { id: "collection", label: `My Collection (${clientCollection.length})` },
@@ -174,7 +174,7 @@ export default function ClientDashboardPage() {
             </div>
 
             {/* Curated Collection Status */}
-            <div className="bg-white border border-[#E5E5EA] p-8 text-center space-y-4">
+            <div className="bg-white border border-[#E5E5EA] p-6 sm:p-8 text-center space-y-4">
               <div className="w-12 h-12 rounded-full bg-[#F7F5F0] border border-[#E5E5EA] flex items-center justify-center mx-auto text-[#A68A55]">
                 <Shield className="w-6 h-6" />
               </div>
@@ -239,17 +239,17 @@ export default function ClientDashboardPage() {
         )}
 
         {activeTab === "enquiries" && (
-          <div className="bg-white p-8 border border-[#E5E5EA] space-y-6">
-            <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-4">
+          <div className="bg-white p-5 sm:p-8 border border-[#E5E5EA] space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#E5E5EA] pb-4 gap-3">
               <div>
-                <h3 className="text-xl font-serif text-[#111111]">Active Advisory & Sourcing Mandates</h3>
+                <h3 className="text-lg sm:text-xl font-serif text-[#111111]">Active Advisory & Sourcing Mandates</h3>
                 <p className="text-xs text-[#686868] mt-0.5">
                   Direct communication channels with the DARBAAR Curatorial Directorate.
                 </p>
               </div>
               <button
                 onClick={() => openInquiryModal()}
-                className="px-4 py-2 text-xs uppercase tracking-wider text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
+                className="w-full sm:w-auto px-4 py-2 text-xs uppercase tracking-wider text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors flex-shrink-0"
               >
                 + New Mandate
               </button>

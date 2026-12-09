@@ -72,14 +72,14 @@ export function AdvisoryPillars() {
   ];
 
   return (
-    <section className="py-20 sm:py-28 bg-white border-b border-[#E5E5EA]">
+    <section className="py-14 sm:py-24 lg:py-28 bg-white border-b border-[#E5E5EA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
+        <div className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-16">
           <span className="text-xs uppercase tracking-[0.25em] text-[#A68A55] font-semibold block">
             Advisory & Stewardship
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-[#111111] font-normal leading-tight">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#111111] font-normal leading-tight">
             Beyond Acquisition. <br />
             <span className="italic text-[#263A31]">A Commitment to Preservation.</span>
           </h2>
@@ -89,13 +89,13 @@ export function AdvisoryPillars() {
         </div>
 
         {/* 4 Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {pillars.map((pillar) => {
             const Icon = pillar.icon;
             return (
               <div
                 key={pillar.id}
-                className="bg-[#F7F5F0] border border-[#E5E5EA] p-8 flex flex-col justify-between group hover:border-[#A68A55] transition-all duration-300"
+                className="bg-[#F7F5F0] border border-[#E5E5EA] p-5 sm:p-8 flex flex-col justify-between group hover:border-[#A68A55] transition-all duration-300"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-4">
@@ -118,7 +118,7 @@ export function AdvisoryPillars() {
 
                   {/* Clear Scope Distinction */}
                   <div className="p-2.5 bg-white border border-[#E5E5EA] rounded-xs text-[11px] text-[#263A31] font-medium flex items-center space-x-2">
-                    <span className="w-2 h-2 rounded-full bg-[#A68A55]"></span>
+                    <span className="w-2 h-2 rounded-full bg-[#A68A55] flex-shrink-0"></span>
                     <span>{pillar.scope}</span>
                   </div>
 

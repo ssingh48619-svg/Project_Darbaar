@@ -64,19 +64,19 @@ export function InquiryModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-[#FFFFFF] border border-[#E5E5EA] shadow-2xl my-8 overflow-hidden rounded-sm flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto">
+      <div className="relative w-full max-w-2xl bg-[#FFFFFF] border border-[#E5E5EA] shadow-2xl my-2 sm:my-8 overflow-hidden rounded-sm flex flex-col max-h-[94vh] sm:max-h-[92vh]">
         {/* Modal Top Bar */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E5EA] bg-[#F7F5F0]">
-          <div className="flex items-center space-x-2 text-[#263A31]">
-            <Shield className="w-4 h-4 text-[#A68A55]" />
-            <span className="text-xs uppercase tracking-[0.22em] font-medium">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-[#E5E5EA] bg-[#F7F5F0]">
+          <div className="flex items-center space-x-2 text-[#263A31] min-w-0">
+            <Shield className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
+            <span className="text-[11px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] font-medium truncate">
               DARBAAR Private Advisory Desk
             </span>
           </div>
           <button
             onClick={closeInquiryModal}
-            className="p-1.5 text-[#686868] hover:text-[#111111] transition-colors rounded-full hover:bg-[#EAE5DC]"
+            className="p-1.5 text-[#686868] hover:text-[#111111] transition-colors rounded-full hover:bg-[#EAE5DC] flex-shrink-0"
             aria-label="Close Inquiry Modal"
           >
             <X className="w-5 h-5" />
@@ -84,7 +84,7 @@ export function InquiryModal() {
         </div>
 
         {/* Modal Content */}
-        <div className="p-6 sm:p-8 overflow-y-auto">
+        <div className="p-4 sm:p-8 overflow-y-auto">
           {submitted ? (
             <div className="py-12 text-center space-y-4">
               <div className="w-16 h-16 bg-[#263A31]/10 text-[#263A31] rounded-full flex items-center justify-center mx-auto">

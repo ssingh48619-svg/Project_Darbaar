@@ -31,13 +31,13 @@ export function PrivateSales() {
   ];
 
   return (
-    <section className="py-20 sm:py-28 bg-[#263A31] text-[#F7F5F0] border-b border-[#1B2A23]">
+    <section className="py-14 sm:py-24 lg:py-28 bg-[#263A31] text-[#F7F5F0] border-b border-[#1B2A23]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
           {/* Left Column: Editorial Headline & Overview */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 bg-[#1B2A23] border border-[#344D42] text-[10px] uppercase tracking-[0.25em] text-[#C4AC79]">
-              <Lock className="w-3 h-3" />
+          <div className="lg:col-span-5 space-y-5 sm:space-y-6">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 bg-[#1B2A23] border border-[#344D42] text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[#C4AC79]">
+              <Lock className="w-3 h-3 flex-shrink-0" />
               <span>Private Treaty & Off-Market Desk</span>
             </div>
 
@@ -54,7 +54,7 @@ export function PrivateSales() {
               <button
                 type="button"
                 onClick={() => openInquiryModal()}
-                className="inline-flex items-center space-x-3 px-8 py-3.5 text-xs uppercase tracking-[0.22em] font-medium text-[#111111] bg-[#C4AC79] hover:bg-white transition-all shadow-md"
+                className="w-full sm:w-auto inline-flex items-center justify-center space-x-3 px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.2em] sm:tracking-[0.22em] font-medium text-[#111111] bg-[#C4AC79] hover:bg-white transition-all shadow-md"
               >
                 <span>Initiate Private Mandate</span>
                 <ArrowRight className="w-3.5 h-3.5" />

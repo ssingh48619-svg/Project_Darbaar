@@ -24,7 +24,7 @@ export function Footer() {
           </div>
           <button
             onClick={() => openInquiryModal()}
-            className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.22em] text-[#111111] bg-[#C4AC79] hover:bg-[#A68A55] px-6 py-3 font-medium transition-colors duration-200"
+            className="w-full md:w-auto inline-flex items-center justify-center space-x-2 text-xs uppercase tracking-[0.22em] text-[#111111] bg-[#C4AC79] hover:bg-[#A68A55] px-6 py-3 font-medium transition-colors duration-200"
           >
             <span>Initiate Confidential Inquiry</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -33,19 +33,19 @@ export function Footer() {
       </div>
 
       {/* Main Footer Directory */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-8">
           {/* Brand Column */}
-          <div className="lg:col-span-2 space-y-5">
-            <Link href="/" className="inline-flex items-center space-x-3.5 group">
+          <div className="sm:col-span-2 lg:col-span-2 space-y-5">
+            <Link href="/" className="inline-flex items-center space-x-3 sm:space-x-3.5 group">
               <div className="relative p-0.5 rounded-sm bg-gradient-to-br from-[#C4AC79]/40 to-transparent flex-shrink-0">
-                <DarbaarCrest className="w-12 h-12 shadow-md group-hover:scale-105 transition-transform" />
+                <DarbaarCrest className="w-10 h-10 sm:w-12 sm:h-12 shadow-md group-hover:scale-105 transition-transform" />
               </div>
               <div>
-                <span className="text-3xl font-serif tracking-[0.25em] text-white font-normal uppercase leading-tight block">
+                <span className="text-2xl sm:text-3xl font-serif tracking-[0.2em] sm:tracking-[0.25em] text-white font-normal uppercase leading-tight block">
                   DARBAAR
                 </span>
-                <p className="text-[10px] tracking-[0.35em] text-[#A68A55] uppercase mt-0.5">
+                <p className="text-[9px] sm:text-[10px] tracking-[0.24em] sm:tracking-[0.35em] text-[#A68A55] uppercase mt-0.5">
                   Where Heritage Meets Rarity
                 </p>
               </div>
@@ -158,16 +158,16 @@ export function Footer() {
         </div>
 
         {/* Global Appointment Salons & Compliance Disclosure */}
-        <div className="mt-16 pt-8 border-t border-white/10 text-[11px] text-[#EAE5DC]/60 space-y-4 leading-relaxed font-light">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center space-x-2 text-[#C4AC79]">
-              <Globe className="w-3.5 h-3.5" />
+        <div className="mt-12 sm:mt-16 pt-8 border-t border-white/10 text-[11px] text-[#EAE5DC]/60 space-y-4 leading-relaxed font-light">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[#C4AC79]">
+              <Globe className="w-3.5 h-3.5 flex-shrink-0" />
               <span className="uppercase tracking-widest text-[10px]">International Operations:</span>
               <span className="text-white/80">London • Geneva • New York • Singapore • Mumbai • Dubai</span>
             </div>
             <div className="flex items-center space-x-4 text-[11px]">
-              <a href="mailto:darbaar3001@gmail.com" className="hover:text-white flex items-center gap-1 font-medium">
-                <Mail className="w-3.5 h-3.5 text-[#C4AC79]" /> darbaar3001@gmail.com
+              <a href="mailto:darbaar3001@gmail.com" className="hover:text-white flex items-center gap-1.5 font-medium">
+                <Mail className="w-3.5 h-3.5 text-[#C4AC79] flex-shrink-0" /> darbaar3001@gmail.com
               </a>
             </div>
           </div>
@@ -179,7 +179,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 text-[10px] text-[#EAE5DC]/50">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 text-[10px] text-[#EAE5DC]/50 text-center sm:text-left">
             <p>© {new Date().getFullYear()} DARBAAR Global Luxury Holdings Ltd. All rights reserved.</p>
             <p className="tracking-widest uppercase">London • Geneva • New York • Singapore</p>
           </div>

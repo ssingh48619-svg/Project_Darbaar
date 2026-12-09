@@ -118,10 +118,10 @@ export default function MarketplacePage() {
   return (
     <div className="w-full bg-[#FFFFFF] min-h-screen">
       {/* Editorial Header */}
-      <section className="bg-[#263A31] text-white py-14 sm:py-20 border-b border-[#1B2A23]">
+      <section className="bg-[#263A31] text-white py-12 sm:py-20 border-b border-[#1B2A23]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-          <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.25em] text-[#C4AC79] font-semibold">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[#C4AC79] font-semibold">
+            <Sparkles className="w-3.5 h-3.5 flex-shrink-0" />
             <span>Curated Global Catalogue</span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal">
@@ -134,11 +134,11 @@ export default function MarketplacePage() {
       </section>
 
       {/* Main Filter & Catalogue Container */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6 sm:space-y-8">
         {/* Filter Bar Controls */}
-        <div className="bg-[#F7F5F0] border border-[#E5E5EA] p-5 space-y-4 rounded-xs shadow-xs">
+        <div className="bg-[#F7F5F0] border border-[#E5E5EA] p-4 sm:p-5 space-y-4 rounded-xs shadow-xs">
           {/* Top Search Input & View Toggles */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
             <div className="flex items-center border border-[#E5E5EA] bg-white px-3 py-2 gap-2.5 w-full sm:max-w-md focus-within:border-[#A68A55] rounded-xs shadow-2xs">
               <Search className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
               <input
@@ -150,15 +150,15 @@ export default function MarketplacePage() {
               />
             </div>
 
-            <div className="flex items-center space-x-3 w-full sm:w-auto justify-end">
+            <div className="flex items-center justify-between sm:justify-end space-x-3 w-full sm:w-auto">
               {/* Sort By Dropdown */}
-              <div className="flex items-center space-x-1.5 text-xs text-[#111111]">
-                <ArrowUpDown className="w-3.5 h-3.5 text-[#A68A55]" />
+              <div className="flex items-center space-x-1.5 text-xs text-[#111111] min-w-0 flex-1 sm:flex-initial">
+                <ArrowUpDown className="w-3.5 h-3.5 text-[#A68A55] flex-shrink-0" />
                 <span className="text-[10px] uppercase tracking-wider text-[#686868] hidden md:inline">Sort:</span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
-                  className="px-2.5 py-1.5 text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55]"
+                  className="w-full sm:w-auto px-2.5 py-1.5 text-xs border border-[#E5E5EA] bg-white text-[#111111] focus:outline-none focus:border-[#A68A55] min-w-0"
                 >
                   <option value="valuation-desc">Valuation: Highest First</option>
                   <option value="valuation-asc">Valuation: Lowest First</option>
@@ -169,7 +169,7 @@ export default function MarketplacePage() {
               </div>
 
               {/* View Mode Toggle */}
-              <div className="flex items-center border border-[#E5E5EA] bg-white p-0.5 rounded-xs">
+              <div className="flex items-center border border-[#E5E5EA] bg-white p-0.5 rounded-xs flex-shrink-0">
                 <button
                   onClick={() => setViewMode("grid")}
                   className={`p-1.5 transition-colors ${
@@ -193,7 +193,7 @@ export default function MarketplacePage() {
           </div>
 
           {/* Sub Filter Dropdowns */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-[#E5E5EA]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-[#E5E5EA]">
             {/* Category Select */}
             <div className="space-y-1">
               <label className="text-[10px] uppercase tracking-wider text-[#686868] block">Field</label>
@@ -257,7 +257,7 @@ export default function MarketplacePage() {
         </div>
 
         {/* Results Metadata Bar */}
-        <div className="flex items-center justify-between text-xs text-[#686868] border-b border-[#E5E5EA] pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-[#686868] border-b border-[#E5E5EA] pb-3">
           <span>
             Displaying <strong className="text-[#111111]">{filteredAssets.length}</strong> authenticated specimens
           </span>
@@ -290,7 +290,7 @@ export default function MarketplacePage() {
                 className="bg-white border border-[#E5E5EA] flex flex-col justify-between group hover:border-[#A68A55] transition-all duration-300 shadow-xs hover:shadow-md"
               >
                 {/* Image Frame */}
-                <div className="relative h-72 sm:h-80 w-full bg-[#EAE5DC] overflow-hidden">
+                <div className="relative h-60 sm:h-72 lg:h-80 w-full bg-[#EAE5DC] overflow-hidden">
                   <LuxuryImage
                     src={asset.image}
                     alt={asset.title}
@@ -302,14 +302,14 @@ export default function MarketplacePage() {
                   />
 
                   {asset.isDemonstration && (
-                    <div className="absolute top-3 left-3 bg-black/75 text-[#F7F5F0] text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-xs backdrop-blur-xs">
+                    <div className="absolute top-3 left-3 max-w-[44%] truncate bg-black/75 text-[#F7F5F0] text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-xs backdrop-blur-xs">
                       Demonstration Listing
                     </div>
                   )}
 
-                  <div className="absolute top-3 right-3 bg-white/90 text-[#263A31] text-[10px] font-medium uppercase tracking-wider px-2.5 py-0.5 rounded-xs border border-[#E5E5EA] backdrop-blur-xs flex items-center gap-1">
-                    <ShieldCheck className="w-3 h-3 text-[#A68A55]" />
-                    <span>{asset.provenanceStatus}</span>
+                  <div className="absolute top-3 right-3 max-w-[48%] truncate bg-white/90 text-[#263A31] text-[9px] sm:text-[10px] font-medium uppercase tracking-wider px-2 py-0.5 rounded-xs border border-[#E5E5EA] backdrop-blur-xs flex items-center gap-1">
+                    <ShieldCheck className="w-3 h-3 text-[#A68A55] flex-shrink-0" />
+                    <span className="truncate">{asset.provenanceStatus}</span>
                   </div>
 
                   {/* Scorecard Pill Badge */}
@@ -319,10 +319,10 @@ export default function MarketplacePage() {
                   </div>
                 </div>
 
-                {/* Editorial Information */}
-                <div className="p-6 flex-grow flex flex-col justify-between space-y-4">
+                  {/* Editorial Information */}
+                  <div className="p-5 sm:p-6 flex-grow flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-[11px] uppercase tracking-widest text-[#A68A55] font-medium">
+                    <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] uppercase tracking-widest text-[#A68A55] font-medium">
                       <span>{asset.makerOrArtist}</span>
                       <span>{asset.year}</span>
                     </div>
@@ -344,7 +344,7 @@ export default function MarketplacePage() {
 
                   {/* Valuation & Dual Actions */}
                   <div className="pt-4 border-t border-[#E5E5EA] space-y-3">
-                    <div className="flex items-baseline justify-between">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="text-[10px] uppercase tracking-wider text-[#686868]">
                         Indicative Valuation:
                       </span>
@@ -378,7 +378,7 @@ export default function MarketplacePage() {
           /* Ledger Table View */
           <div className="bg-white border border-[#E5E5EA] overflow-hidden rounded-xs shadow-xs">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full min-w-[680px] text-left text-xs">
                 <thead className="bg-[#F7F5F0] text-[#686868] uppercase text-[10px] tracking-wider border-b border-[#E5E5EA]">
                   <tr>
                     <th className="p-4">Reference</th>

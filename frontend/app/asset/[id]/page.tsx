@@ -56,8 +56,8 @@ export default function AssetDetailPage() {
   return (
     <div className="w-full bg-white min-h-screen">
       {/* Back Breadcrumb Bar */}
-      <div className="border-b border-[#E5E5EA] bg-[#F7F5F0] py-4 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex items-center justify-between text-xs">
+      <div className="border-b border-[#E5E5EA] bg-[#F7F5F0] py-3.5 sm:py-4 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
           <Link
             href="/"
             className="flex items-center space-x-1.5 text-[#686868] hover:text-[#111111] transition-colors"
@@ -74,12 +74,12 @@ export default function AssetDetailPage() {
       </div>
 
       {/* Main Asset Detail Layout */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
           {/* Left Column: Visual Gallery */}
           <div className="lg:col-span-7 space-y-4">
             <div
-              className="relative w-full h-[420px] sm:h-[540px] bg-[#F7F5F0] border border-[#E5E5EA] overflow-hidden group cursor-crosshair"
+              className="relative w-full h-[300px] sm:h-[440px] lg:h-[540px] bg-[#F7F5F0] border border-[#E5E5EA] overflow-hidden group cursor-crosshair"
               onClick={() => setIsZoomed(!isZoomed)}
             >
               <LuxuryImage
@@ -181,24 +181,24 @@ export default function AssetDetailPage() {
               <h4 className="text-[11px] uppercase tracking-wider text-[#111111] font-semibold">
                 Technical Specifications & Provenance Ledger
               </h4>
-              <div className="grid grid-cols-2 gap-y-2.5 gap-x-4 pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-4 pt-1">
                 <div>
                   <span className="text-[10px] text-[#686868] block">Reference Number:</span>
-                  <span className="font-mono text-[#111111]">{asset.referenceNumber}</span>
+                  <span className="font-mono text-[#111111] break-all">{asset.referenceNumber}</span>
                 </div>
                 <div>
                   <span className="text-[10px] text-[#686868] block">Period / Date:</span>
                   <span className="text-[#111111]">{asset.year}</span>
                 </div>
-                <div className="col-span-2">
+                <div className="sm:col-span-2">
                   <span className="text-[10px] text-[#686868] block">Dimensions / Movement:</span>
                   <span className="text-[#111111]">{asset.dimensionsOrSpecs}</span>
                 </div>
-                <div className="col-span-2">
+                <div className="sm:col-span-2">
                   <span className="text-[10px] text-[#686868] block">Condition Summary:</span>
                   <span className="text-[#111111]">{asset.conditionSummary}</span>
                 </div>
-                <div className="col-span-2">
+                <div className="sm:col-span-2">
                   <span className="text-[10px] text-[#686868] block">Ownership Continuity:</span>
                   <span className="text-[#111111]">{asset.provenanceSummary}</span>
                 </div>
@@ -210,27 +210,27 @@ export default function AssetDetailPage() {
               <button
                 type="button"
                 onClick={() => openInquiryModal(asset)}
-                className="w-full inline-flex items-center justify-center space-x-2 py-4 px-6 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-all shadow-sm"
+                className="w-full inline-flex items-center justify-center space-x-2 py-3.5 sm:py-4 px-4 sm:px-6 text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-all shadow-sm text-center"
               >
-                <Lock className="w-3.5 h-3.5 text-[#C4AC79]" />
+                <Lock className="w-3.5 h-3.5 text-[#C4AC79] flex-shrink-0" />
                 <span>Enquire Privately Regarding Acquisition</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => openSpecimenModal(asset)}
-                className="w-full inline-flex items-center justify-center space-x-2 py-3.5 px-6 text-xs uppercase tracking-[0.2em] font-medium text-[#111111] bg-[#F7F5F0] hover:bg-[#EAE5DC] border border-[#E5E5EA] transition-all"
+                className="w-full inline-flex items-center justify-center space-x-2 py-3.5 px-4 sm:px-6 text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] font-medium text-[#111111] bg-[#F7F5F0] hover:bg-[#EAE5DC] border border-[#E5E5EA] transition-all text-center"
               >
-                <Eye className="w-3.5 h-3.5 text-[#A68A55]" />
+                <Eye className="w-3.5 h-3.5 text-[#A68A55] flex-shrink-0" />
                 <span>Inspect Specimen Scorecard & Timeline</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setDossierModalOpen(true)}
-                className="w-full inline-flex items-center justify-center space-x-2 py-3.5 px-6 text-xs uppercase tracking-[0.2em] font-medium text-[#263A31] hover:text-[#111111] hover:bg-[#F7F5F0] border border-[#A68A55]/50 transition-all"
+                className="w-full inline-flex items-center justify-center space-x-2 py-3.5 px-4 sm:px-6 text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] font-medium text-[#263A31] hover:text-[#111111] hover:bg-[#F7F5F0] border border-[#A68A55]/50 transition-all text-center"
               >
-                <Award className="w-4 h-4 text-[#A68A55]" />
+                <Award className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
                 <span>Print Certified Archival Dossier (PDF)</span>
               </button>
             </div>

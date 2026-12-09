@@ -9,12 +9,12 @@ export default function ProvenancePage() {
 
   return (
     <div className="w-full bg-white min-h-screen">
-      <section className="bg-[#F7F5F0] border-b border-[#E5E5EA] py-16 sm:py-24">
+      <section className="bg-[#F7F5F0] border-b border-[#E5E5EA] py-12 sm:py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-4">
           <span className="text-[10px] uppercase tracking-[0.25em] text-[#A68A55] font-semibold block">
             Academic & Archival Standards
           </span>
-          <h1 className="text-4xl sm:text-5xl font-serif text-[#111111] font-normal leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-serif text-[#111111] font-normal leading-tight">
             Provenance & Authentication Standards
           </h1>
           <p className="text-sm sm:text-base text-[#686868] font-light leading-relaxed">

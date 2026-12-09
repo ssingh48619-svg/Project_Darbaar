@@ -45,13 +45,13 @@ export default function CollectiblesPage() {
   return (
     <div className="w-full bg-[#FFFFFF] min-h-screen">
       {/* Department Hero */}
-      <section className="bg-[#263A31] text-white py-16 sm:py-24 border-b border-[#1B2A23]">
+      <section className="bg-[#263A31] text-white py-12 sm:py-20 lg:py-24 border-b border-[#1B2A23]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl space-y-4">
-          <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.25em] text-[#C4AC79] font-semibold">
-            <Gem className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[#C4AC79] font-semibold">
+            <Gem className="w-3.5 h-3.5 flex-shrink-0" />
             <span>Palace Heritage • DARBAAR</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-serif font-normal leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-serif font-normal leading-tight">
             Antique & Heritage Collectibles
           </h1>
           <p className="text-sm sm:text-base text-[#EAE5DC]/80 font-light leading-relaxed">
@@ -61,9 +61,9 @@ export default function CollectiblesPage() {
       </section>
 
       {/* Main Department Treatise */}
-      <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
-        <div className="space-y-12">
-          <div className="border-b border-[#E5E5EA] pb-6">
+      <section className="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-20">
+        <div className="space-y-8 sm:space-y-12">
+          <div className="border-b border-[#E5E5EA] pb-5 sm:pb-6">
             <span className="text-xs uppercase tracking-[0.25em] text-[#A68A55] font-semibold block">
               Treasury Categories
             </span>
@@ -72,13 +72,13 @@ export default function CollectiblesPage() {
             </h2>
           </div>
 
-          <div className="space-y-12">
+          <div className="space-y-8 sm:space-y-12">
             {traditions.map((t, idx) => (
               <div
                 key={idx}
-                className="bg-[#F7F5F0] border border-[#E5E5EA] p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+                className="bg-[#F7F5F0] border border-[#E5E5EA] p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center"
               >
-                <div className="lg:col-span-5 relative h-72 sm:h-84 w-full bg-[#EAE5DC] overflow-hidden border border-[#E5E5EA]">
+                <div className="lg:col-span-5 relative h-56 sm:h-72 lg:h-84 w-full bg-[#EAE5DC] overflow-hidden border border-[#E5E5EA]">
                   <LuxuryImage
                     src={t.image}
                     alt={`${t.title} - Antique & Heritage Collectibles | DARBAAR`}
@@ -145,7 +145,7 @@ export default function CollectiblesPage() {
                   key={asset.id}
                   className="bg-[#F7F5F0] border border-[#E5E5EA] flex flex-col justify-between group hover:border-[#A68A55] transition-all duration-300 shadow-xs"
                 >
-                  <div className="relative h-64 sm:h-72 w-full bg-[#EAE5DC] overflow-hidden">
+                  <div className="relative h-56 sm:h-72 w-full bg-[#EAE5DC] overflow-hidden">
                     <LuxuryImage
                       src={asset.image}
                       alt={`${asset.title} - Antique & Heritage Collectibles | DARBAAR`}
@@ -155,15 +155,15 @@ export default function CollectiblesPage() {
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
-                    <div className="absolute top-3 left-3 bg-black/75 text-white text-[9px] uppercase tracking-wider px-2 py-0.5 z-10">
+                    <div className="absolute top-3 left-3 max-w-[46%] truncate bg-black/75 text-white text-[9px] uppercase tracking-wider px-2 py-0.5 z-10">
                       {asset.referenceNumber}
                     </div>
-                    <div className="absolute top-3 right-3 bg-white/90 text-[#263A31] text-[9px] uppercase tracking-wider px-2 py-0.5 border border-[#E5E5EA] z-10">
+                    <div className="absolute top-3 right-3 max-w-[46%] truncate bg-white/90 text-[#263A31] text-[9px] uppercase tracking-wider px-2 py-0.5 border border-[#E5E5EA] z-10">
                       {asset.provenanceStatus}
                     </div>
                   </div>
 
-                  <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
                     <div className="space-y-1.5">
                       <span className="text-[10px] uppercase tracking-wider text-[#A68A55] font-semibold">
                         {asset.makerOrArtist} • {asset.year}
@@ -179,7 +179,7 @@ export default function CollectiblesPage() {
                     </div>
 
                     <div className="pt-4 border-t border-[#E5E5EA] space-y-3">
-                      <div className="flex items-baseline justify-between">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <span className="text-[10px] uppercase tracking-wider text-[#686868]">
                           Indicative Valuation:
                         </span>
@@ -213,8 +213,8 @@ export default function CollectiblesPage() {
         )}
 
         {/* Advisory Action Section */}
-        <div className="p-8 sm:p-12 bg-[#263A31] text-[#F7F5F0] text-center space-y-6 max-w-3xl mx-auto rounded-xs">
-          <h3 className="text-2xl sm:text-3xl font-serif text-white">
+        <div className="p-6 sm:p-12 bg-[#263A31] text-[#F7F5F0] text-center space-y-5 sm:space-y-6 max-w-3xl mx-auto rounded-xs">
+          <h3 className="text-xl sm:text-3xl font-serif text-white">
             Commission a Palace Heritage Consultation
           </h3>
           <p className="text-xs sm:text-sm text-[#EAE5DC]/80 font-light max-w-xl mx-auto leading-relaxed">
@@ -222,7 +222,7 @@ export default function CollectiblesPage() {
           </p>
           <button
             onClick={() => openInquiryModal()}
-            className="px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-[#111111] bg-[#C4AC79] hover:bg-white transition-colors"
+            className="w-full sm:w-auto px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-medium text-[#111111] bg-[#C4AC79] hover:bg-white transition-colors"
           >
             Initiate Heritage Consultation
           </button>

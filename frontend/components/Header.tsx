@@ -28,35 +28,35 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 w-full bg-white/98 backdrop-blur-md border-b border-[#E5E5EA]">
       {/* 1. Top Utility Row: Discretion, Currency & Client Access */}
-      <div className="bg-[#263A31] text-[#F7F5F0] text-xs py-2 px-4 sm:px-6 lg:px-8 border-b border-[#1B2A23]">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          {/* Brand Tagline */}
-          <div className="flex items-center space-x-2 text-[11px] tracking-[0.2em] uppercase text-[#EAE5DC]/90 font-light">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C4AC79]"></span>
-            <span>Where Heritage Meets Rarity</span>
-            <span className="text-[#A68A55]/40 hidden md:inline">•</span>
-            <span className="text-[#C4AC79] hidden md:inline">Private Advisory & Curatorial House</span>
+      <div className="bg-[#263A31] text-[#F7F5F0] text-xs py-2 px-3 sm:px-6 lg:px-8 border-b border-[#1B2A23]">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+          {/* Brand Tagline (hidden on small mobile since it sits below in header) */}
+          <div className="hidden sm:flex items-center space-x-2 text-[11px] tracking-[0.2em] uppercase text-[#EAE5DC]/90 font-light min-w-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C4AC79] flex-shrink-0"></span>
+            <span className="truncate">Where Heritage Meets Rarity</span>
+            <span className="text-[#A68A55]/40 hidden md:inline flex-shrink-0">•</span>
+            <span className="text-[#C4AC79] hidden lg:inline whitespace-nowrap">Private Advisory & Curatorial House</span>
           </div>
 
           {/* Right Utilities: Currency, Search, Portal, Appointment */}
-          <div className="flex items-center space-x-4 sm:space-x-6 text-[11px] tracking-wider">
+          <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto space-x-3 sm:space-x-5 text-[11px] tracking-wider">
             {/* Currency Dropdown */}
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setCurrencyDropdownOpen(!currencyDropdownOpen)}
-                className="flex items-center space-x-1.5 text-[#EAE5DC] hover:text-white transition-colors"
+                className="flex items-center space-x-1 sm:space-x-1.5 text-[#EAE5DC] hover:text-white transition-colors py-0.5"
                 title="Select Valuation Currency"
               >
-                <Globe className="w-3.5 h-3.5 text-[#C4AC79]" />
-                <span className="font-semibold tracking-wide text-white">
-                  {CURRENCIES[currency]?.flag} {currency} ({CURRENCIES[currency]?.symbol})
+                <Globe className="w-3.5 h-3.5 text-[#C4AC79] flex-shrink-0" />
+                <span className="font-semibold tracking-wide text-white whitespace-nowrap">
+                  {CURRENCIES[currency]?.flag} {currency} <span className="hidden xs:inline sm:inline">({CURRENCIES[currency]?.symbol})</span>
                 </span>
-                <ChevronDown className="w-3 h-3 text-[#C4AC79]" />
+                <ChevronDown className="w-3 h-3 text-[#C4AC79] flex-shrink-0" />
               </button>
 
               {currencyDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-48 bg-white border border-[#E5E5EA] shadow-xl py-2 z-50 rounded-xs text-[#111111]">
+                <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-48 bg-white border border-[#E5E5EA] shadow-xl py-2 z-50 rounded-xs text-[#111111]">
                   <div className="px-3 py-1 text-[10px] uppercase tracking-wider text-[#686868] border-b border-[#E5E5EA]/60 font-medium">
                     Valuation Currency
                   </div>
@@ -86,11 +86,11 @@ export function Header() {
               )}
             </div>
 
-            {/* Aesthetic Dark / Light Mode Toggle */}
+            {/* Aesthetic Dark / Light Mode Toggle (hidden on xs since main header bar already provides it) */}
             <button
               type="button"
               onClick={toggleTheme}
-              className="flex items-center space-x-1.5 text-[#EAE5DC] hover:text-[#C4AC79] transition-colors"
+              className="hidden sm:flex items-center space-x-1.5 text-[#EAE5DC] hover:text-[#C4AC79] transition-colors"
               title={theme === "dark" ? "Switch to Royal Gallery Light Mode" : "Switch to Nocturne Vault Dark Mode"}
               aria-label="Toggle Theme Mode"
             >
@@ -107,115 +107,120 @@ export function Header() {
               )}
             </button>
 
-            {/* Quick Search Trigger */}
-            <button
-              type="button"
-              onClick={openSearch}
-              className="text-[#EAE5DC] hover:text-white transition-colors flex items-center space-x-1"
-              title="Search Curatorial Records"
-            >
-              <Search className="w-3.5 h-3.5 text-[#C4AC79]" />
-              <span className="hidden sm:inline">Search</span>
-            </button>
+            <div className="flex items-center space-x-3 sm:space-x-5">
+              {/* Quick Search Trigger */}
+              <button
+                type="button"
+                onClick={openSearch}
+                className="text-[#EAE5DC] hover:text-white transition-colors flex items-center space-x-1 py-0.5"
+                title="Search Curatorial Records"
+                aria-label="Search Curatorial Records"
+              >
+                <Search className="w-3.5 h-3.5 text-[#C4AC79]" />
+                <span className="hidden sm:inline">Search</span>
+              </button>
 
-            {/* Client Portal Link / User Status */}
-            {currentUser ? (
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() => setAccountDropdownOpen(!accountDropdownOpen)}
-                  className="text-[#EAE5DC] hover:text-white transition-colors flex items-center space-x-1.5"
-                  title="Your Vault Account"
-                >
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span className="font-medium text-white">{currentUser.fullName?.split(" ")[0] || "Account"}</span>
-                  <ChevronDown className="w-3 h-3 text-[#C4AC79]" />
-                </button>
+              {/* Client Portal Link / User Status */}
+              {currentUser ? (
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setAccountDropdownOpen(!accountDropdownOpen)}
+                    className="text-[#EAE5DC] hover:text-white transition-colors flex items-center space-x-1.5 py-0.5"
+                    title="Your Vault Account"
+                  >
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse flex-shrink-0"></span>
+                    <span className="font-medium text-white max-w-[90px] sm:max-w-none truncate">
+                      {currentUser.fullName?.split(" ")[0] || "Account"}
+                    </span>
+                    <ChevronDown className="w-3 h-3 text-[#C4AC79] flex-shrink-0" />
+                  </button>
 
-                {accountDropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-56 bg-white border border-[#E5E5EA] shadow-xl py-2 z-50 rounded-xs text-[#111111]">
-                    <div className="px-4 py-2 border-b border-[#E5E5EA] bg-[#F7F5F0]">
-                      <p className="text-xs font-semibold text-[#111111] truncate">{currentUser.fullName}</p>
-                      <p className="text-[10px] text-[#686868] truncate font-mono">{currentUser.email}</p>
-                      <span className="inline-block mt-1 text-[9px] uppercase tracking-wider px-2 py-0.5 bg-[#263A31] text-[#C4AC79] font-medium">
-                        {currentUser.role?.toUpperCase() || "COLLECTOR"}
-                      </span>
-                    </div>
-                    <Link
-                      href="/dashboard"
-                      onClick={() => setAccountDropdownOpen(false)}
-                      className="block px-4 py-2 text-xs text-[#111111] hover:bg-[#F7F5F0] transition-colors"
-                    >
-                      My Collection Portfolio
-                    </Link>
-                    {(currentUser.role === "admin" || currentUser.role === "advisor") && (
+                  {accountDropdownOpen && (
+                    <div className="absolute right-0 mt-2 w-56 bg-white border border-[#E5E5EA] shadow-xl py-2 z-50 rounded-xs text-[#111111]">
+                      <div className="px-4 py-2 border-b border-[#E5E5EA] bg-[#F7F5F0]">
+                        <p className="text-xs font-semibold text-[#111111] truncate">{currentUser.fullName}</p>
+                        <p className="text-[10px] text-[#686868] truncate font-mono">{currentUser.email}</p>
+                        <span className="inline-block mt-1 text-[9px] uppercase tracking-wider px-2 py-0.5 bg-[#263A31] text-[#C4AC79] font-medium">
+                          {currentUser.role?.toUpperCase() || "COLLECTOR"}
+                        </span>
+                      </div>
                       <Link
-                        href="/admin"
+                        href="/dashboard"
                         onClick={() => setAccountDropdownOpen(false)}
-                        className="block px-4 py-2 text-xs text-[#263A31] font-semibold hover:bg-[#F7F5F0] transition-colors border-t border-[#E5E5EA]/60"
+                        className="block px-4 py-2 text-xs text-[#111111] hover:bg-[#F7F5F0] transition-colors"
                       >
-                        Curatorial Control Desk →
+                        My Collection Portfolio
                       </Link>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setAccountDropdownOpen(false);
-                        logoutUser();
-                      }}
-                      className="w-full text-left px-4 py-2 text-xs text-red-700 hover:bg-red-50 flex items-center space-x-1.5 border-t border-[#E5E5EA] transition-colors"
-                    >
-                      <LogOut className="w-3.5 h-3.5 text-red-600" />
-                      <span>Sign Out / Logout</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div className="flex items-center space-x-2 text-[11px]">
-                <Link
-                  href="/login"
-                  className="text-[#EAE5DC] hover:text-white transition-colors flex items-center space-x-1 font-medium"
-                >
-                  <User className="w-3.5 h-3.5 text-[#C4AC79]" />
-                  <span>Login</span>
-                </Link>
-                <span className="text-[#EAE5DC]/40">/</span>
-                <Link
-                  href="/register"
-                  className="px-2 py-0.5 text-[10px] uppercase tracking-wider bg-[#C4AC79] text-[#111111] font-bold hover:bg-[#d6be8e] transition-colors rounded-xs"
-                >
-                  Sign Up
-                </Link>
-              </div>
-            )}
+                      {(currentUser.role === "admin" || currentUser.role === "advisor") && (
+                        <Link
+                          href="/admin"
+                          onClick={() => setAccountDropdownOpen(false)}
+                          className="block px-4 py-2 text-xs text-[#263A31] font-semibold hover:bg-[#F7F5F0] transition-colors border-t border-[#E5E5EA]/60"
+                        >
+                          Curatorial Control Desk →
+                        </Link>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAccountDropdownOpen(false);
+                          logoutUser();
+                        }}
+                        className="w-full text-left px-4 py-2 text-xs text-red-700 hover:bg-red-50 flex items-center space-x-1.5 border-t border-[#E5E5EA] transition-colors"
+                      >
+                        <LogOut className="w-3.5 h-3.5 text-red-600" />
+                        <span>Sign Out / Logout</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="flex items-center space-x-1.5 sm:space-x-2 text-[11px] whitespace-nowrap">
+                  <Link
+                    href="/login"
+                    className="text-[#EAE5DC] hover:text-white transition-colors flex items-center space-x-1 font-medium"
+                  >
+                    <User className="w-3.5 h-3.5 text-[#C4AC79]" />
+                    <span>Login</span>
+                  </Link>
+                  <span className="text-[#EAE5DC]/40">/</span>
+                  <Link
+                    href="/register"
+                    className="px-2 py-0.5 text-[10px] uppercase tracking-wider bg-[#C4AC79] text-[#111111] font-bold hover:bg-[#d6be8e] transition-colors rounded-xs"
+                  >
+                    Sign Up
+                  </Link>
+                </div>
+              )}
 
-            {/* Private Appointment CTA */}
-            <button
-              onClick={() => openInquiryModal()}
-              className="text-[#C4AC79] hover:text-white transition-colors flex items-center gap-1 font-medium underline underline-offset-4 decoration-[#A68A55]/60"
-            >
-              <Shield className="w-3 h-3" />
-              <span>Private Appointment</span>
-            </button>
+              {/* Private Appointment CTA */}
+              <button
+                onClick={() => openInquiryModal()}
+                className="hidden md:flex text-[#C4AC79] hover:text-white transition-colors items-center gap-1 font-medium underline underline-offset-4 decoration-[#A68A55]/60 whitespace-nowrap"
+              >
+                <Shield className="w-3 h-3" />
+                <span>Private Appointment</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
       {/* 2. Main Editorial Header Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 md:h-22 gap-6">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-20 md:h-22 gap-2 sm:gap-6">
           {/* Left: Brand Crest & Typography */}
-          <div className="flex-shrink-0">
-            <Link href="/" className="group flex items-center space-x-3 sm:space-x-3.5">
+          <div className="flex-shrink-0 min-w-0">
+            <Link href="/" className="group flex items-center space-x-2.5 sm:space-x-3.5">
               <div className="relative p-0.5 rounded-sm bg-gradient-to-br from-[#C4AC79]/40 via-transparent to-[#A68A55]/20 group-hover:from-[#C4AC79]/70 transition-all flex-shrink-0">
-                <DarbaarCrest className="w-10 h-10 sm:w-11 sm:h-11 shadow-sm group-hover:scale-105 transition-transform" />
+                <DarbaarCrest className="w-9 h-9 sm:w-11 sm:h-11 shadow-sm group-hover:scale-105 transition-transform" />
               </div>
-              <div className="flex flex-col items-start">
-                <span className="text-2xl sm:text-3xl font-serif tracking-[0.24em] text-[#111111] font-normal group-hover:text-[#A68A55] transition-colors uppercase leading-tight">
+              <div className="flex flex-col items-start min-w-0">
+                <span className="text-xl sm:text-3xl font-serif tracking-[0.18em] sm:tracking-[0.24em] text-[#111111] font-normal group-hover:text-[#A68A55] transition-colors uppercase leading-tight">
                   DARBAAR
                 </span>
-                <span className="text-[9px] tracking-[0.32em] text-[#686868] uppercase font-light -mt-0.5">
+                <span className="text-[8px] sm:text-[9px] tracking-[0.2em] sm:tracking-[0.32em] text-[#686868] uppercase font-light -mt-0.5 whitespace-nowrap">
                   Where Heritage Meets Rarity
                 </span>
               </div>
@@ -282,18 +287,35 @@ export function Header() {
 
       {/* Mobile & Tablet Drawer Navigation */}
       {mobileMenuOpen && (
-        <div className="xl:hidden border-t border-[#E5E5EA] bg-[#F7F5F0] px-6 py-6 space-y-4 shadow-lg">
-          <nav className="flex flex-col space-y-3">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-xs uppercase tracking-[0.16em] text-[#111111] hover:text-[#A68A55] py-2 border-b border-[#E5E5EA]/60 font-medium"
-              >
-                {link.label}
-              </Link>
-            ))}
+        <div className="xl:hidden border-t border-[#E5E5EA] bg-[#F7F5F0] px-4 sm:px-6 py-5 space-y-4 shadow-lg max-h-[calc(100vh-6.5rem)] overflow-y-auto">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              openSearch();
+            }}
+            className="w-full flex items-center space-x-2.5 px-3.5 py-2.5 bg-white border border-[#E5E5EA] text-xs text-[#686868] hover:border-[#A68A55] transition-colors"
+          >
+            <Search className="w-4 h-4 text-[#A68A55]" />
+            <span>Search curatorial catalogue, maisons, or references...</span>
+          </button>
+
+          <nav className="flex flex-col space-y-1">
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`text-xs uppercase tracking-[0.16em] py-2.5 border-b border-[#E5E5EA]/60 font-medium transition-colors ${
+                    isActive ? "text-[#263A31] font-semibold" : "text-[#111111] hover:text-[#A68A55]"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="pt-2 flex flex-col space-y-3">

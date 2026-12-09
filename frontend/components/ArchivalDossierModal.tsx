@@ -20,24 +20,25 @@ export function ArchivalDossierModal({ asset, isOpen, onClose }: ArchivalDossier
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-4xl bg-white text-[#111111] border border-[#A68A55]/40 shadow-2xl my-8 overflow-hidden rounded-xs flex flex-col max-h-[94vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto">
+      <div className="relative w-full max-w-4xl bg-white text-[#111111] border border-[#A68A55]/40 shadow-2xl my-2 sm:my-8 overflow-hidden rounded-xs flex flex-col max-h-[94vh]">
         {/* Top Control Bar (Hidden during Print) */}
-        <div className="no-print flex items-center justify-between px-6 py-3.5 border-b border-[#E5E5EA] bg-[#F7F5F0]">
-          <div className="flex items-center space-x-2 text-[#263A31]">
-            <Award className="w-4 h-4 text-[#A68A55]" />
-            <span className="text-xs uppercase tracking-[0.22em] font-semibold">
+        <div className="no-print flex items-center justify-between px-4 sm:px-6 py-3 border-b border-[#E5E5EA] bg-[#F7F5F0] gap-2">
+          <div className="flex items-center space-x-2 text-[#263A31] min-w-0">
+            <Award className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
+            <span className="text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.22em] font-semibold truncate">
               Official Archival Dossier & Certificate of Examination
             </span>
           </div>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
             <button
               onClick={handlePrint}
-              className="inline-flex items-center space-x-1.5 px-4 py-1.5 text-xs uppercase tracking-wider font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
+              className="inline-flex items-center space-x-1.5 px-2.5 sm:px-4 py-1.5 text-[10px] sm:text-xs uppercase tracking-wider font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors whitespace-nowrap"
             >
               <Printer className="w-3.5 h-3.5 text-[#C4AC79]" />
-              <span>Print / Save PDF</span>
+              <span className="hidden sm:inline">Print / Save PDF</span>
+              <span className="sm:hidden">Save PDF</span>
             </button>
             <button
               onClick={onClose}
@@ -49,10 +50,10 @@ export function ArchivalDossierModal({ asset, isOpen, onClose }: ArchivalDossier
         </div>
 
         {/* Printable Archival Certificate Body */}
-        <div className="overflow-y-auto p-8 sm:p-14 space-y-10 print-dossier bg-[#FFFFFF] relative">
+        <div className="overflow-y-auto p-4 sm:p-10 md:p-14 space-y-6 sm:space-y-10 print-dossier bg-[#FFFFFF] relative overflow-x-hidden">
           {/* Subtle Watermark */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03]">
-            <span className="text-9xl font-serif tracking-[0.3em] uppercase text-black rotate-[-25deg]">
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03] overflow-hidden">
+            <span className="text-5xl sm:text-8xl md:text-9xl font-serif tracking-[0.25em] sm:tracking-[0.3em] uppercase text-black rotate-[-25deg] whitespace-nowrap">
               DARBAAR
             </span>
           </div>
@@ -98,12 +99,12 @@ export function ArchivalDossierModal({ asset, isOpen, onClose }: ArchivalDossier
 
           {/* Physical Condition Scorecard */}
           <div className="space-y-4 border-b border-[#E5E5EA] pb-8">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-xs uppercase tracking-[0.2em] font-semibold text-[#111111] flex items-center space-x-2">
-                <ShieldCheck className="w-4 h-4 text-[#A68A55]" />
+                <ShieldCheck className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
                 <span>Physical Examination Scorecard</span>
               </h3>
-              <span className="text-lg font-serif font-bold text-[#263A31]">
+              <span className="text-base sm:text-lg font-serif font-bold text-[#263A31]">
                 {specimenDetails.conditionScorecard.preservationScore} / 100 ({specimenDetails.conditionScorecard.overallGrade})
               </span>
             </div>
@@ -136,8 +137,8 @@ export function ArchivalDossierModal({ asset, isOpen, onClose }: ArchivalDossier
 
             <div className="space-y-3">
               {specimenDetails.provenanceTimeline.map((item, idx) => (
-                <div key={idx} className="flex items-start space-x-4 p-3 bg-[#F7F5F0] border border-[#E5E5EA] text-xs">
-                  <div className="w-16 font-serif font-bold text-[#263A31] text-sm flex-shrink-0">
+                <div key={idx} className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4 p-3 bg-[#F7F5F0] border border-[#E5E5EA] text-xs">
+                  <div className="sm:w-16 font-serif font-bold text-[#263A31] text-sm flex-shrink-0">
                     {item.year}
                   </div>
                   <div className="flex-1 space-y-1">

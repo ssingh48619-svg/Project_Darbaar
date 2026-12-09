@@ -29,14 +29,14 @@ export function SpecimenModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-5xl bg-[#FFFFFF] border border-[#E5E5EA] shadow-2xl my-8 overflow-hidden rounded-sm flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto">
+      <div className="relative w-full max-w-5xl bg-[#FFFFFF] border border-[#E5E5EA] shadow-2xl my-2 sm:my-8 overflow-hidden rounded-sm flex flex-col max-h-[94vh] sm:max-h-[92vh]">
         {/* Modal Top Header Bar */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E5EA] bg-[#F7F5F0]">
-          <div className="flex items-center space-x-3">
-            <span className="text-[10px] uppercase tracking-[0.25em] text-[#A68A55] font-semibold flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#263A31]" />
-              Physical Specimen Inspection & Archival Dossier
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-[#E5E5EA] bg-[#F7F5F0] gap-2">
+          <div className="flex items-center space-x-2 sm:space-x-3 min-w-0">
+            <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.15em] sm:tracking-[0.25em] text-[#A68A55] font-semibold flex items-center gap-1.5 leading-snug">
+              <ShieldCheck className="w-4 h-4 text-[#263A31] flex-shrink-0" />
+              <span className="truncate sm:whitespace-normal">Physical Specimen Inspection & Archival Dossier</span>
             </span>
             {specimenAsset.isDemonstration && (
               <span className="hidden sm:inline-block px-2 py-0.5 text-[9px] uppercase tracking-wider bg-[#EAE5DC] text-[#686868] border border-[#E5E5EA] rounded">
@@ -54,14 +54,14 @@ export function SpecimenModal() {
         </div>
 
         {/* Modal Body: Scrollable Content */}
-        <div className="overflow-y-auto p-6 sm:p-8 space-y-8">
+        <div className="overflow-y-auto p-4 sm:p-8 space-y-6 sm:space-y-8">
           {/* Section 1: Title and Core Reference */}
-          <div className="border-b border-[#E5E5EA] pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="border-b border-[#E5E5EA] pb-5 sm:pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-[#A68A55] font-medium">
                 {specimenAsset.makerOrArtist} • {specimenAsset.year}
               </p>
-              <h2 className="text-2xl sm:text-3xl font-serif text-[#111111] mt-1 font-normal">
+              <h2 className="text-xl sm:text-3xl font-serif text-[#111111] mt-1 font-normal">
                 {specimenAsset.title}
               </h2>
               <p className="text-xs text-[#686868] mt-1 tracking-wide">
@@ -70,7 +70,7 @@ export function SpecimenModal() {
             </div>
             <div className="text-left md:text-right">
               <p className="text-[11px] uppercase tracking-wider text-[#686868]">Indicative Valuation</p>
-              <p className="text-xl font-serif text-[#263A31] font-semibold">
+              <p className="text-lg sm:text-xl font-serif text-[#263A31] font-semibold">
                 {formatRange(specimenAsset.valuationMinUSD, specimenAsset.valuationMaxUSD)}
               </p>
               <p className="text-[10px] text-[#686868] italic">Subject to private treaty confirmation</p>
@@ -78,11 +78,11 @@ export function SpecimenModal() {
           </div>
 
           {/* Section 2: Visual Inspection & Magnification */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
             {/* Image Gallery Column */}
             <div className="lg:col-span-7 space-y-3">
               <div
-                className={`relative w-full h-[340px] sm:h-[420px] bg-[#F7F5F0] border border-[#E5E5EA] overflow-hidden group cursor-crosshair ${
+                className={`relative w-full h-[250px] sm:h-[380px] lg:h-[420px] bg-[#F7F5F0] border border-[#E5E5EA] overflow-hidden group cursor-crosshair ${
                   isZoomed ? "scale-105 transition-transform duration-300" : ""
                 }`}
                 onClick={() => setIsZoomed(!isZoomed)}
@@ -129,7 +129,7 @@ export function SpecimenModal() {
             </div>
 
             {/* Condition Scorecard Column */}
-            <div className="lg:col-span-5 bg-[#F7F5F0] p-6 border border-[#E5E5EA] space-y-5">
+            <div className="lg:col-span-5 bg-[#F7F5F0] p-4 sm:p-6 border border-[#E5E5EA] space-y-5">
               <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-3">
                 <h3 className="text-xs uppercase tracking-[0.2em] text-[#111111] font-semibold flex items-center gap-2">
                   <Eye className="w-4 h-4 text-[#A68A55]" />
@@ -179,20 +179,20 @@ export function SpecimenModal() {
 
           {/* Section 3: Provenance Records & Archival Timeline */}
           <div className="border-t border-[#E5E5EA] pt-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm uppercase tracking-[0.2em] text-[#111111] font-semibold flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#A68A55]" />
-                Documented Provenance Records
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-xs sm:text-sm uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#111111] font-semibold flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
+                <span>Documented Provenance Records</span>
               </h3>
               <span className="text-xs text-[#263A31] font-medium bg-[#EAE5DC] px-2.5 py-1 rounded">
                 Status: {specimenAsset.provenanceStatus}
               </span>
             </div>
 
-            <div className="relative pl-6 border-l border-[#A68A55]/40 space-y-6">
+            <div className="relative pl-5 sm:pl-6 border-l border-[#A68A55]/40 space-y-5 sm:space-y-6">
               {specimenDetails.provenanceTimeline.map((item, idx) => (
                 <div key={idx} className="relative group">
-                  <div className="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-[#A68A55] border-2 border-white"></div>
+                  <div className="absolute -left-[27px] sm:-left-[31px] top-1 w-3 h-3 rounded-full bg-[#A68A55] border-2 border-white"></div>
                   <div className="bg-[#F7F5F0]/60 p-4 border border-[#E5E5EA]">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-serif font-bold text-[#111111]">{item.year}</span>
@@ -233,8 +233,8 @@ export function SpecimenModal() {
           </div>
 
           {/* Section 5: Confidential Dossier Request Action */}
-          <div className="border-t border-[#E5E5EA] pt-6 bg-[#F7F5F0] p-6 rounded-sm">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="border-t border-[#E5E5EA] bg-[#F7F5F0] p-4 sm:p-6 rounded-sm">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <h4 className="text-sm uppercase tracking-[0.18em] text-[#111111] font-medium">
                   Request Complete Archival Dossier

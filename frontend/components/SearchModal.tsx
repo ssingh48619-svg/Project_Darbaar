@@ -33,38 +33,38 @@ export function SearchModal() {
   if (!searchOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-4xl bg-white border border-[#E5E5EA] shadow-2xl my-10 rounded-sm overflow-hidden flex flex-col max-h-[88vh]">
+    <div className="fixed inset-0 z-50 flex items-start justify-center p-2 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto">
+      <div className="relative w-full max-w-4xl bg-white border border-[#E5E5EA] shadow-2xl my-2 sm:my-10 rounded-sm overflow-hidden flex flex-col max-h-[94vh] sm:max-h-[88vh]">
         {/* Search Input Bar */}
-        <div className="flex items-center px-6 py-4 border-b border-[#E5E5EA] bg-[#F7F5F0]">
-          <Search className="w-5 h-5 text-[#A68A55] mr-3 flex-shrink-0" />
+        <div className="flex items-center px-4 sm:px-6 py-3 sm:py-4 border-b border-[#E5E5EA] bg-[#F7F5F0]">
+          <Search className="w-4 h-4 sm:w-5 sm:h-5 text-[#A68A55] mr-2.5 sm:mr-3 flex-shrink-0" />
           <input
             type="text"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by artist, maison, reference number, period, or provenance..."
+            placeholder="Search artist, maison, reference, or provenance..."
             className="w-full bg-transparent text-sm sm:text-base text-[#111111] focus:outline-none placeholder:text-[#686868]/70"
           />
           {query && (
             <button
               onClick={() => setQuery("")}
-              className="p-1 text-[#686868] hover:text-[#111111] mr-2 text-xs"
+              className="p-1 text-[#686868] hover:text-[#111111] mr-1 sm:mr-2 text-xs flex-shrink-0"
             >
               Clear
             </button>
           )}
           <button
             onClick={closeSearch}
-            className="p-1.5 text-[#686868] hover:text-[#111111] rounded-full hover:bg-[#EAE5DC]"
+            className="p-1.5 text-[#686868] hover:text-[#111111] rounded-full hover:bg-[#EAE5DC] flex-shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Category Filter Pills */}
-        <div className="px-6 py-3 border-b border-[#E5E5EA] bg-white flex items-center space-x-2 overflow-x-auto text-xs">
-          <span className="text-[10px] uppercase tracking-wider text-[#686868] font-medium flex items-center gap-1 mr-2">
+        <div className="px-4 sm:px-6 py-2.5 sm:py-3 border-b border-[#E5E5EA] bg-white flex items-center space-x-2 overflow-x-auto text-xs">
+          <span className="text-[10px] uppercase tracking-wider text-[#686868] font-medium flex items-center gap-1 mr-1 sm:mr-2 flex-shrink-0">
             <Filter className="w-3 h-3 text-[#A68A55]" /> Filter:
           </span>
           {[
@@ -88,8 +88,8 @@ export function SearchModal() {
         </div>
 
         {/* Search Results List */}
-        <div className="overflow-y-auto p-6 space-y-4">
-          <div className="flex items-center justify-between text-xs text-[#686868]">
+        <div className="overflow-y-auto p-4 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-1 text-xs text-[#686868]">
             <span>
               Found <strong className="text-[#111111]">{filteredAssets.length}</strong> curated catalogue records
             </span>
@@ -124,7 +124,7 @@ export function SearchModal() {
                   key={asset.id}
                   className="flex border border-[#E5E5EA] p-3 bg-[#F7F5F0]/60 hover:bg-[#F7F5F0] transition-colors rounded-sm gap-3 group"
                 >
-                  <div className="relative w-24 h-24 flex-shrink-0 bg-white border border-[#E5E5EA] overflow-hidden">
+                  <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 bg-white border border-[#E5E5EA] overflow-hidden">
                     <LuxuryImage
                       src={asset.image}
                       alt={asset.title}

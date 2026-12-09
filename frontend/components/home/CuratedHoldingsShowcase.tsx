@@ -14,16 +14,16 @@ export function CuratedHoldingsShowcase() {
   const specimens = assets.slice(0, 6);
 
   return (
-    <section id="curated-specimens" className="py-20 sm:py-28 bg-white border-b border-[#E5E5EA]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <section id="curated-specimens" className="py-14 sm:py-24 lg:py-28 bg-white border-b border-[#E5E5EA]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-[#E5E5EA] pb-6 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-[#E5E5EA] pb-6 gap-5 sm:gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.25em] text-[#A68A55] font-semibold">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[#A68A55] font-semibold">
+              <Sparkles className="w-3.5 h-3.5 flex-shrink-0" />
               <span>Permanent Holdings • Live Archival Catalogue</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-serif text-[#111111] font-normal">
+            <h2 className="text-2xl sm:text-4xl font-serif text-[#111111] font-normal">
               Curated Masterpieces & Rare Holdings
             </h2>
             <p className="text-xs sm:text-sm text-[#686868] font-light max-w-2xl leading-relaxed">
@@ -32,7 +32,7 @@ export function CuratedHoldingsShowcase() {
           </div>
 
           {/* Active Valuation Currency Pill */}
-          <div className="flex items-center space-x-2 bg-[#F7F5F0] border border-[#E5E5EA] px-3.5 py-2 rounded-xs flex-shrink-0">
+          <div className="flex items-center space-x-2 bg-[#F7F5F0] border border-[#E5E5EA] px-3.5 py-2 rounded-xs flex-shrink-0 self-start md:self-auto">
             <span className="text-sm">{CURRENCIES[currency]?.flag}</span>
             <div className="text-left">
               <span className="text-[10px] uppercase tracking-wider text-[#686868] block">Live Currency</span>
@@ -45,7 +45,7 @@ export function CuratedHoldingsShowcase() {
 
         {/* Specimen Cards Grid or Authentic Empty State */}
         {specimens.length === 0 ? (
-          <div className="border border-[#E5E5EA] bg-[#F7F5F0] p-10 sm:p-14 text-center max-w-3xl mx-auto space-y-6">
+          <div className="border border-[#E5E5EA] bg-[#F7F5F0] p-6 sm:p-14 text-center max-w-3xl mx-auto space-y-6">
             <div className="w-14 h-14 rounded-full bg-[#263A31]/10 text-[#263A31] mx-auto flex items-center justify-center">
               <ShieldCheck className="w-7 h-7 text-[#A68A55]" />
             </div>
@@ -87,7 +87,7 @@ export function CuratedHoldingsShowcase() {
                 className="bg-[#F7F5F0] border border-[#E5E5EA] overflow-hidden flex flex-col justify-between group hover:border-[#A68A55] transition-all duration-300 shadow-xs"
               >
                 {/* Image Frame */}
-                <div className="relative h-64 sm:h-72 w-full bg-[#EAE5DC] overflow-hidden">
+                <div className="relative h-56 sm:h-72 w-full bg-[#EAE5DC] overflow-hidden">
                   <LuxuryImage
                     src={asset.image}
                     alt={asset.title}
@@ -97,16 +97,16 @@ export function CuratedHoldingsShowcase() {
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   />
-                  <div className="absolute top-3 left-3 bg-black/75 backdrop-blur-xs text-white text-[9px] uppercase tracking-widest px-2.5 py-1 z-10">
+                  <div className="absolute top-3 left-3 max-w-[46%] truncate bg-black/75 backdrop-blur-xs text-white text-[9px] uppercase tracking-widest px-2 py-1 z-10">
                     {asset.categoryLabel}
                   </div>
-                  <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-xs text-[#263A31] text-[9px] uppercase tracking-wider px-2 py-0.5 font-mono font-medium border border-[#E5E5EA] z-10">
+                  <div className="absolute top-3 right-3 max-w-[46%] truncate bg-white/90 backdrop-blur-xs text-[#263A31] text-[9px] uppercase tracking-wider px-2 py-0.5 font-mono font-medium border border-[#E5E5EA] z-10">
                     {asset.referenceNumber}
                   </div>
                 </div>
 
                 {/* Card Body */}
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-1.5">
                     <span className="text-[10px] uppercase tracking-wider text-[#A68A55] font-semibold">
                       {asset.makerOrArtist} • {asset.year}
@@ -123,7 +123,7 @@ export function CuratedHoldingsShowcase() {
 
                   {/* Valuation Display with Live Converted Currency */}
                   <div className="pt-4 border-t border-[#E5E5EA] space-y-3">
-                    <div className="flex items-baseline justify-between">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="text-[10px] uppercase tracking-wider text-[#686868]">
                         Indicative Valuation ({currency}):
                       </span>
@@ -160,10 +160,10 @@ export function CuratedHoldingsShowcase() {
         <div className="text-center pt-4">
           <Link
             href="/marketplace"
-            className="inline-flex items-center space-x-2 px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors shadow-sm"
+            className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors shadow-sm"
           >
             <span>Explore Full Curatorial Inventory ({assets.length} Holdings)</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#C4AC79]" />
+            <ArrowRight className="w-3.5 h-3.5 text-[#C4AC79] flex-shrink-0" />
           </Link>
         </div>
       </div>
