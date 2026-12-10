@@ -3,9 +3,8 @@
 import React, { useState, useMemo } from "react";
 import { Search, X, ArrowUpRight, Sparkles, Filter } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
-import { CURATED_ASSETS } from "@/lib/data";
-import { AssetCategory } from "@/lib/types";
 import { LuxuryImage } from "@/components/LuxuryImage";
+import { resolveVerificationDisplay } from "@/lib/disclosures";
 
 export function SearchModal() {
   const { searchOpen, closeSearch, openSpecimenModal, openInquiryModal, formatRange, assets } = useDarbaar();
@@ -28,7 +27,7 @@ export function SearchModal() {
 
       return matchesCategory && matchesQuery;
     });
-  }, [query, selectedCategory]);
+  }, [query, selectedCategory, assets]);
 
   if (!searchOpen) return null;
 
@@ -91,10 +90,10 @@ export function SearchModal() {
         <div className="overflow-y-auto p-4 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-1 text-xs text-[#686868]">
             <span>
-              Found <strong className="text-[#111111]">{filteredAssets.length}</strong> curated catalogue records
+              Found <strong className="text-[#111111]">{filteredAssets.length}</strong> catalogue {filteredAssets.length === 1 ? "entry" : "entries"}
             </span>
             <span className="text-[10px] tracking-wider uppercase text-[#A68A55]">
-              Real-time Archive Verification
+              Catalogue Search • Illustrative &amp; Recorded Entries
             </span>
           </div>
 
@@ -136,7 +135,12 @@ export function SearchModal() {
                   </div>
                   <div className="flex flex-col justify-between flex-grow min-w-0">
                     <div>
-                      <span className="text-[9px] uppercase tracking-wider text-[#A68A55] font-semibold">
+                      <span className="text-[9px] uppercase tracking-wider text-[#A68A55] font-semibold block">
+                        {asset.isDemonstration
+                          ? "Demonstration Asset • Not For Sale"
+                          : resolveVerificationDisplay(asset).label}
+                      </span>
+                      <span className="text-[9px] uppercase tracking-wider text-[#686868] block">
                         {asset.makerOrArtist} • {asset.year}
                       </span>
                       <h4 className="text-xs font-serif text-[#111111] font-medium truncate mt-0.5">
