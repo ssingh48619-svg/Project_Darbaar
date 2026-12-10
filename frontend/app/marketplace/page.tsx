@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import {
   Search,
@@ -49,6 +49,8 @@ export default function MarketplacePage() {
   const [sortBy, setSortBy] = useState<"newest" | "price-asc" | "price-desc" | "alpha">("newest");
   const [page, setPage] = useState(1);
   const [viewMode, setViewMode] = useState<"grid" | "ledger">("grid");
+  const [urlHydrated, setUrlHydrated] = useState(false);
+  const firstSearchEffectRef = useRef(true);
 
   // Server result states
   const [items, setItems] = useState<CuratedAsset[]>([]);
@@ -67,25 +69,93 @@ export default function MarketplacePage() {
     requiresAuth?: boolean;
   } | null>(null);
 
-  // Support optional ?q= query param from Site Search
+  // Hydrate all active filters, sort, and page from URL query parameters on load/refresh
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
-    const q = params.get("q");
+    const q = params.get("search") || params.get("q") || "";
+    const cat = params.get("category") || "all";
+    const dept = params.get("department") || "all";
+    const minP = params.get("minPrice") || "";
+    const maxP = params.get("maxPrice") || "";
+    const cond = params.get("condition") || "all";
+    const ver = params.get("verificationStatus") || "all";
+    const typeParam = params.get("listingType");
+    const sortParam = params.get("sort");
+    const pageParam = Number(params.get("page") || "1");
+
     if (q) {
       setSearchInput(q);
       setDebouncedSearch(q);
     }
+    setCategoryFilter(cat);
+    setDepartmentFilter(dept);
+    setMinPrice(minP);
+    setMaxPrice(maxP);
+    setConditionFilter(cond);
+    setVerificationFilter(ver);
+    if (typeParam === "genuine" || typeParam === "demonstration" || typeParam === "all") {
+      setListingTypeFilter(typeParam);
+    }
+    if (
+      sortParam === "newest" ||
+      sortParam === "price-asc" ||
+      sortParam === "price-desc" ||
+      sortParam === "alpha"
+    ) {
+      setSortBy(sortParam);
+    }
+    if (Number.isInteger(pageParam) && pageParam >= 1) {
+      setPage(pageParam);
+    }
+    setUrlHydrated(true);
   }, []);
 
-  // Debounce search text
+  // Sync active filters, sort, and page back to URL so browser refreshes preserve exact state
   useEffect(() => {
+    if (!urlHydrated || typeof window === "undefined") return;
+    const params = new URLSearchParams();
+    if (debouncedSearch) params.set("search", debouncedSearch);
+    if (categoryFilter !== "all") params.set("category", categoryFilter);
+    if (departmentFilter !== "all") params.set("department", departmentFilter);
+    if (minPrice.trim()) params.set("minPrice", minPrice.trim());
+    if (maxPrice.trim()) params.set("maxPrice", maxPrice.trim());
+    if (conditionFilter !== "all") params.set("condition", conditionFilter);
+    if (verificationFilter !== "all") params.set("verificationStatus", verificationFilter);
+    if (listingTypeFilter !== "all") params.set("listingType", listingTypeFilter);
+    if (sortBy !== "newest") params.set("sort", sortBy);
+    if (page > 1) params.set("page", String(page));
+
+    const queryStr = params.toString();
+    const nextUrl = queryStr ? `${window.location.pathname}?${queryStr}` : window.location.pathname;
+    window.history.replaceState(null, "", nextUrl);
+  }, [
+    urlHydrated,
+    debouncedSearch,
+    categoryFilter,
+    departmentFilter,
+    minPrice,
+    maxPrice,
+    conditionFilter,
+    verificationFilter,
+    listingTypeFilter,
+    sortBy,
+    page,
+  ]);
+
+  // Debounce search text without wiping initial hydrated page on mount
+  useEffect(() => {
+    if (!urlHydrated) return;
+    if (firstSearchEffectRef.current) {
+      firstSearchEffectRef.current = false;
+      return;
+    }
     const timer = setTimeout(() => {
       setDebouncedSearch(searchInput.trim());
       setPage(1);
     }, 300);
     return () => clearTimeout(timer);
-  }, [searchInput]);
+  }, [searchInput, urlHydrated]);
 
   const fetchCatalogue = useCallback(async () => {
     try {
@@ -147,8 +217,9 @@ export default function MarketplacePage() {
   ]);
 
   useEffect(() => {
+    if (!urlHydrated) return;
     fetchCatalogue();
-  }, [fetchCatalogue]);
+  }, [urlHydrated, fetchCatalogue]);
 
   const handleResetFilters = () => {
     setSearchInput("");

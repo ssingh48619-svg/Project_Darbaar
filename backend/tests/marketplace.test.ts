@@ -465,6 +465,10 @@ describe("DARBAAR Phase C Marketplace, Demonstration Catalogue & Asset Detail Su
       path.resolve(__dirname, "../../frontend/app/asset/[id]/page.tsx"),
       "utf8"
     );
+    const marketplacePage = fs.readFileSync(
+      path.resolve(__dirname, "../../frontend/app/marketplace/page.tsx"),
+      "utf8"
+    );
     const disclosures = fs.readFileSync(
       path.resolve(__dirname, "../../frontend/lib/disclosures.ts"),
       "utf8"
@@ -475,5 +479,66 @@ describe("DARBAAR Phase C Marketplace, Demonstration Catalogue & Asset Detail Su
     assert.equal(detailPage.includes("ESCROW_SETTLEMENT_DISCLOSURE"), true);
     assert.equal(disclosures.includes("!asset.isDemonstration"), true);
     assert.equal(disclosures.includes("Verification status: Not yet established."), true);
+    assert.equal(marketplacePage.includes("window.history.replaceState"), true);
+  });
+
+  it("10. Public asset endpoints work without auth and collections enforce strict user-scoped JWT isolation", async () => {
+    mock.method(Asset, "countDocuments", async () => 0);
+    mock.method(Asset, "findOne", () => makeSingleQuery(null));
+    mock.method(Asset, "findById", () => makeSingleQuery(null));
+
+    // Public asset lookup succeeds without Authorization header (incognito visitor)
+    const publicDetail = await apiRequest("/api/assets/demo-court-procession-study-mewar");
+    assert.equal(publicDetail.status, 200);
+    assert.equal(publicDetail.json.asset.slug, "demo-court-procession-study-mewar");
+
+    // Unauthenticated collection read returns 401
+    const anonCollection = await apiRequest("/api/collections/my");
+    assert.equal(anonCollection.status, 401);
+
+    // Attempting to access /api/collections/<otherUserId> unauthenticated returns 401
+    const otherUserRoute = await apiRequest(`/api/collections/${CLIENT_USER_ID.toString()}`);
+    assert.ok(otherUserRoute.status === 401 || otherUserRoute.status === 403 || otherUserRoute.status === 404);
+
+    // Attempting to scope POST /api/collections/items to another userId only queries authenticated JWT userId
+    const attackerUserId = new mongoose.Types.ObjectId("670000000000000000000055");
+    const victimUserId = new mongoose.Types.ObjectId("670000000000000000000066");
+    let queriedUserId: string | null = null;
+
+    mock.method(User, "findById", () =>
+      makeSingleQuery({
+        _id: attackerUserId,
+        email: "attacker@example.com",
+        role: "client",
+        isEmailVerified: true,
+      })
+    );
+    mock.method(Asset, "findById", () => makeSingleQuery(GENUINE_ASSETS[0]));
+    mock.method(Asset, "find", () => makeAssetQuery([GENUINE_ASSETS[0]]));
+    mock.method(Collection, "findOne", async (filter: any) => {
+      queriedUserId = String(filter?.userId || "");
+      return {
+        _id: new mongoose.Types.ObjectId(),
+        userId: attackerUserId,
+        assetIds: [],
+        totalEstimatedValueUSD: 0,
+        save: async function () {
+          return this;
+        },
+      };
+    });
+
+    const attackerToken = jwt.sign({ id: attackerUserId.toString(), role: "client" }, getJwtSecret(), {
+      expiresIn: "1h",
+    });
+    const scoped = await apiRequest("/api/collections/items", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${attackerToken}` },
+      body: { assetId: GENUINE_ID_1.toString(), userId: victimUserId.toString() },
+    });
+
+    assert.equal(scoped.status, 201);
+    assert.equal(queriedUserId, attackerUserId.toString());
+    assert.notEqual(queriedUserId, victimUserId.toString());
   });
 });
