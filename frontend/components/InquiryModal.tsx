@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
 import { darbaarApi } from "@/lib/api";
+import { PLANNED_EXPANSION_CITIES, ESCROW_SETTLEMENT_DISCLOSURE } from "@/lib/disclosures";
 
 const INTEREST_OPTIONS = [
   { id: "fine-art", label: "Fine Art & Miniatures", sub: "Mughal, Rajasthani & Modernist works" },
@@ -24,7 +25,7 @@ const BUDGET_OPTIONS = [
   "$25,000 – $100,000",
   "$100,000 – $500,000",
   "$500,000 – $2,000,000",
-  "$2,000,000+ (Museum Tier)",
+  "$2,000,000+",
 ];
 
 const ENGAGEMENT_OPTIONS = [
@@ -32,15 +33,6 @@ const ENGAGEMENT_OPTIONS = [
   "Private Viewing",
   "Consignment",
   "Provenance Research",
-];
-
-const SALON_OPTIONS = [
-  { value: "Mumbai", label: "Mumbai (Heritage Desk)" },
-  { value: "Geneva", label: "Geneva (Freeport & Vault)" },
-  { value: "London", label: "London (Mayfair Liaison)" },
-  { value: "Dubai", label: "Dubai (DIFC Liaison)" },
-  { value: "Singapore", label: "Singapore (Asia-Pacific)" },
-  { value: "New York", label: "New York (Americas)" },
 ];
 
 export function InquiryModal() {
@@ -67,12 +59,15 @@ export function InquiryModal() {
 
   const activeDept = inquiryAsset?.category || department;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
+
     if (!fullName.trim() || !email.trim()) {
       setErrorMessage("Please provide your full name and confidential email address.");
       return;
     }
+
     setErrorMessage("");
     setLoading(true);
 
@@ -80,30 +75,37 @@ export function InquiryModal() {
       message || `Private ${inquiryType.toLowerCase()} mandate for ${inquiryAsset?.title || activeDept}.`
     }`;
 
-    darbaarApi.enquiries
-      .create({
+    try {
+      const res = await darbaarApi.enquiries.create({
         assetId: inquiryAsset?.id,
         assetTitle: inquiryAsset?.title || `Private ${inquiryType} — ${activeDept}`,
         department: activeDept as "fine-art" | "timepieces" | "collectibles" | "advisory",
-        fullName,
-        email,
-        phone,
+        fullName: fullName.trim(),
+        email: email.trim(),
+        phone: phone.trim() || undefined,
         preferredSalon,
         inquiryType,
         message: enrichedNotes,
         confidentialNotes: enrichedNotes,
         confidentialityAgreed: ndaAgreed,
-      })
-      .then((res) => {
-        setReferenceCode(res?.enquiry?._id?.slice(-6).toUpperCase() || "DRB-2026");
-        setLoading(false);
-        setSubmitted(true);
-      })
-      .catch(() => {
-        setReferenceCode("DRB-" + Math.floor(1000 + Math.random() * 9000));
-        setLoading(false);
-        setSubmitted(true);
       });
+
+      const backendRef = res?.enquiry?.referenceNumber || res?.enquiry?.id;
+      if (!res?.success || !backendRef) {
+        throw new Error("Enquiry submission could not be confirmed by the server.");
+      }
+
+      setReferenceCode(String(backendRef));
+      setSubmitted(true);
+    } catch (err: any) {
+      console.error("[InquiryModal] Submission failed:", err?.message || err);
+      setErrorMessage(
+        err?.message ||
+          "Unable to transmit your confidential request right now. Your entered details have been preserved."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleReset = () => {
@@ -294,15 +296,15 @@ export function InquiryModal() {
                 </div>
               )}
 
-              {/* STEP 2: BUDGET RANGE & SALON CORRIDOR */}
+              {/* STEP 2: BUDGET RANGE & PREFERRED CITY */}
               {step === 2 && (
                 <div className="space-y-5">
                   <div>
                     <h3 className="text-xl sm:text-2xl font-serif text-[#111111]">
-                      Target Valuation &amp; Viewing Corridor
+                      Target Range &amp; Preferred City
                     </h3>
                     <p className="text-xs text-[#5A5A5A] font-light mt-1">
-                      This helps us route your inquiry directly to the appropriate senior specialist.
+                      This helps us route your enquiry directly to our advisory desk.
                     </p>
                   </div>
 
@@ -330,19 +332,22 @@ export function InquiryModal() {
 
                   <div className="space-y-1.5">
                     <label className="text-[11px] uppercase tracking-wider text-[#111111] font-medium block">
-                      Preferred Salon Corridor
+                      Preferred City (Planned Markets • By Appointment)
                     </label>
                     <select
                       value={preferredSalon}
                       onChange={(e) => setPreferredSalon(e.target.value)}
                       className="w-full min-h-[44px] px-3 py-2.5 text-xs border border-[#E5E5EA] focus:border-[#A68A55] focus:outline-none bg-white text-[#111111]"
                     >
-                      {SALON_OPTIONS.map((s) => (
+                      {PLANNED_EXPANSION_CITIES.map((s) => (
                         <option key={s.value} value={s.value}>
                           {s.label}
                         </option>
                       ))}
                     </select>
+                    <p className="text-[10px] text-[#686868] font-light leading-relaxed pt-1">
+                      Listed cities represent planned expansion markets. Physical inspections or viewings are partner-coordinated by prior confirmation. {ESCROW_SETTLEMENT_DISCLOSURE}
+                    </p>
                   </div>
 
                   <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">

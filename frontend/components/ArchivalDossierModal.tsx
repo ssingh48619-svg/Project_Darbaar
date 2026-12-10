@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
-import { X, Printer, ShieldCheck, CheckCircle2, Award, Calendar, MapPin, Download } from "lucide-react";
+import { X, Printer, ShieldCheck, CheckCircle2, Award } from "lucide-react";
 import { CuratedAsset } from "@/lib/types";
+import { resolveVerificationDisplay } from "@/lib/disclosures";
 
 interface ArchivalDossierModalProps {
   asset: CuratedAsset | null;
@@ -14,6 +15,7 @@ export function ArchivalDossierModal({ asset, isOpen, onClose }: ArchivalDossier
   if (!isOpen || !asset) return null;
 
   const { specimenDetails } = asset;
+  const verification = resolveVerificationDisplay(asset);
 
   const handlePrint = () => {
     window.print();
@@ -61,17 +63,22 @@ export function ArchivalDossierModal({ asset, isOpen, onClose }: ArchivalDossier
           {/* Certificate Header */}
           <div className="text-center space-y-2 border-b-2 border-[#A68A55] pb-8 relative">
             <span className="text-[10px] uppercase tracking-[0.35em] text-[#A68A55] font-semibold block">
-              Curatorial Directorate of Archival Preservation
+              {asset.isDemonstration
+                ? "Demonstration Documentation Format (Sample)"
+                : "DARBAAR Record & Documentation Summary"}
             </span>
             <h1 className="text-3xl sm:text-4xl font-serif tracking-[0.2em] text-[#111111] uppercase">
               DARBAAR
             </h1>
             <p className="text-[9px] tracking-[0.3em] uppercase text-[#686868]">
-              Where Heritage Meets Rarity • Geneva • London • New York • Singapore
+              Where Heritage Meets Rarity • Private Advisory Platform
             </p>
-            <div className="pt-3">
-              <span className="inline-block px-3 py-1 text-[10px] uppercase tracking-[0.25em] bg-[#F7F5F0] border border-[#E5E5EA] font-mono text-[#263A31]">
-                Dossier Inscription Ref: {specimenDetails.dossierReference}
+            <div className="pt-3 flex flex-wrap items-center justify-center gap-2">
+              <span className="inline-block px-3 py-1 text-[10px] uppercase tracking-[0.2em] bg-[#F7F5F0] border border-[#E5E5EA] font-mono text-[#263A31]">
+                Ref: {specimenDetails.dossierReference}
+              </span>
+              <span className="inline-block px-3 py-1 text-[10px] uppercase tracking-[0.16em] bg-white border border-[#A68A55]/50 text-[#111111]">
+                {verification.label}
               </span>
             </div>
           </div>
@@ -105,7 +112,9 @@ export function ArchivalDossierModal({ asset, isOpen, onClose }: ArchivalDossier
                 <span>Physical Examination Scorecard</span>
               </h3>
               <span className="text-base sm:text-lg font-serif font-bold text-[#263A31]">
-                {specimenDetails.conditionScorecard.preservationScore} / 100 ({specimenDetails.conditionScorecard.overallGrade})
+                {specimenDetails.conditionScorecard.preservationScore > 0
+                  ? `${specimenDetails.conditionScorecard.preservationScore} / 100 (${specimenDetails.conditionScorecard.overallGrade})`
+                  : specimenDetails.conditionScorecard.overallGrade}
               </span>
             </div>
 
@@ -136,45 +145,63 @@ export function ArchivalDossierModal({ asset, isOpen, onClose }: ArchivalDossier
             </h3>
 
             <div className="space-y-3">
-              {specimenDetails.provenanceTimeline.map((item, idx) => (
-                <div key={idx} className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4 p-3 bg-[#F7F5F0] border border-[#E5E5EA] text-xs">
-                  <div className="sm:w-16 font-serif font-bold text-[#263A31] text-sm flex-shrink-0">
-                    {item.year}
-                  </div>
-                  <div className="flex-1 space-y-1">
-                    <div className="flex items-center justify-between">
-                      <span className="font-medium text-[#111111]">{item.location}</span>
-                      <span className="text-[10px] text-emerald-800 font-medium flex items-center space-x-1">
-                        <CheckCircle2 className="w-3 h-3" />
-                        <span>Verified</span>
-                      </span>
-                    </div>
-                    <p className="text-[#686868] font-light">{item.description}</p>
-                    <p className="text-[10px] text-[#A68A55] font-mono">Evidence: {item.documentationType}</p>
-                  </div>
+              {specimenDetails.provenanceTimeline.length === 0 ? (
+                <div className="p-4 bg-[#F7F5F0] border border-[#E5E5EA] text-xs text-[#686868]">
+                  Verification status: Not yet established.
                 </div>
-              ))}
+              ) : (
+                specimenDetails.provenanceTimeline.map((item, idx) => (
+                  <div key={idx} className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4 p-3 bg-[#F7F5F0] border border-[#E5E5EA] text-xs">
+                    <div className="sm:w-16 font-serif font-bold text-[#263A31] text-sm flex-shrink-0">
+                      {item.year}
+                    </div>
+                    <div className="flex-1 space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="font-medium text-[#111111]">{item.location}</span>
+                        <span className={`text-[10px] font-medium flex items-center space-x-1 ${item.isVerified ? "text-emerald-800" : "text-[#686868]"}`}>
+                          {item.isVerified && <CheckCircle2 className="w-3 h-3" />}
+                          <span>{item.isVerified ? "Recorded External Verification" : "Preliminary / Seller Record"}</span>
+                        </span>
+                      </div>
+                      <p className="text-[#686868] font-light">{item.description}</p>
+                      <p className="text-[10px] text-[#A68A55] font-mono">Source: {item.documentationType}</p>
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
           </div>
 
-          {/* Certificate Authorization Seal */}
+          {/* Authorization / Status Footer */}
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="space-y-1 text-center sm:text-left">
-              <p className="text-xs text-[#111111] font-serif">Independent Laboratory Coordinator</p>
-              <p className="text-xs text-[#686868] font-light">{specimenDetails.independentInspector}</p>
-              <p className="text-[10px] text-[#A68A55]">Accredited Curatorial Directorate</p>
+              <p className="text-xs text-[#111111] font-serif">External Specialist / Inspector</p>
+              <p className="text-xs text-[#686868] font-light">
+                {specimenDetails.independentInspector || "Not yet assigned"}
+              </p>
+              <p className="text-[10px] text-[#A68A55]">
+                {verification.isVerified ? "Independent Assessment on Record" : "Verification status: Not yet established."}
+              </p>
             </div>
 
             <div className="w-32 h-32 border-2 border-[#A68A55] rounded-full flex flex-col items-center justify-center text-center p-2 text-[#A68A55]">
               <span className="text-[8px] uppercase tracking-[0.2em] font-bold">DARBAAR</span>
-              <span className="text-[7px] uppercase tracking-wider text-[#263A31] my-0.5 font-semibold">CERTIFIED VAULT</span>
+              <span className="text-[7px] uppercase tracking-wider text-[#263A31] my-0.5 font-semibold">
+                {asset.isDemonstration
+                  ? "DEMO FORMAT"
+                  : verification.isVerified
+                  ? "VERIFIED RECORD"
+                  : "UNVERIFIED DRAFT"}
+              </span>
               <span className="text-[7px] font-mono text-[#686868]">{specimenDetails.dossierReference}</span>
             </div>
 
             <div className="space-y-1 text-center sm:text-right">
-              <p className="text-xs text-[#111111] font-serif">Managing Curatorial Partner</p>
-              <p className="text-xs text-[#686868] font-light">DARBAAR Advisory Directorate</p>
-              <p className="text-[10px] text-[#263A31] font-mono">Digital Signature: VERIFIED 2026</p>
+              <p className="text-xs text-[#111111] font-serif">DARBAAR Advisory Record</p>
+              <p className="text-xs text-[#686868] font-light">Informational Documentation Summary</p>
+              <p className="text-[10px] text-[#263A31] font-mono">
+                {asset.isDemonstration ? "DEMONSTRATION" : verification.label}
+              </p>
             </div>
           </div>
         </div>

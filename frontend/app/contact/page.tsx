@@ -8,6 +8,7 @@ import { darbaarApi } from "@/lib/api";
 export default function ContactPage() {
   const { openInquiryModal } = useDarbaar();
   const [submitted, setSubmitted] = useState(false);
+  const [referenceNumber, setReferenceNumber] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -21,24 +22,41 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
+
+    if (!formData.name.trim() || !formData.email.trim()) {
+      setErrorMessage("Please enter your full name and confidential email address.");
+      return;
+    }
+
     setErrorMessage("");
     try {
       setLoading(true);
-      await darbaarApi.enquiries.create({
-        fullName: formData.name,
-        email: formData.email,
+      const res = await darbaarApi.enquiries.create({
+        fullName: formData.name.trim(),
+        email: formData.email.trim(),
         assetTitle: "Private Viewing & Curatorial Consultation",
         department: "advisory",
         preferredSalon: formData.corridor,
         inquiryType: formData.interest,
-        message: formData.message || "Contact form appointment request",
-        confidentialNotes: formData.message || "Contact form appointment request",
+        message: formData.message.trim() || "Contact form appointment request",
+        confidentialNotes: formData.message.trim() || "Contact form appointment request",
         confidentialityAgreed: true,
       });
+
+      const confirmedRef = res?.enquiry?.referenceNumber || res?.enquiry?.id;
+      if (!res?.success || !confirmedRef) {
+        throw new Error("Enquiry submission could not be confirmed by the server.");
+      }
+
+      setReferenceNumber(String(confirmedRef));
       setSubmitted(true);
     } catch (err: any) {
-      console.warn("Enquiry submission fallback:", err.message);
-      setSubmitted(true);
+      console.error("[ContactPage] Enquiry submission failed:", err?.message || err);
+      setErrorMessage(
+        err?.message ||
+          "Unable to transmit your appointment request at this time. Your entered details have been preserved."
+      );
     } finally {
       setLoading(false);
     }
@@ -56,7 +74,7 @@ export default function ContactPage() {
               Private Appointments & Inquiries
             </h1>
             <p className="text-sm sm:text-base text-[#686868] font-light leading-relaxed max-w-[65ch]">
-              All inquiries are managed directly by our senior advisory desk. Private viewing appointments are scheduled within secure vault corridors in Geneva, London, New York, and Singapore.
+              All enquiries are reviewed directly by our advisory desk. Consultations are handled remotely, with in-person viewings in listed expansion markets partner-coordinated strictly by prior appointment.
             </p>
           </div>
         </div>
@@ -72,12 +90,20 @@ export default function ContactPage() {
                 <h2 className="text-2xl font-serif text-[#111111]">
                   Appointment Request Transmitted
                 </h2>
+                {referenceNumber && (
+                  <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#263A31] bg-white inline-block px-3 py-1.5 border border-[#E5E5EA]">
+                    Reference ID: {referenceNumber}
+                  </p>
+                )}
                 <p className="text-xs text-[#686868] max-w-md mx-auto">
                   Our Senior Advisory Partner will contact you within 24 hours to confirm your private salon appointment details.
                 </p>
                 <button
                   type="button"
-                  onClick={() => setSubmitted(false)}
+                  onClick={() => {
+                    setSubmitted(false);
+                    setReferenceNumber("");
+                  }}
                   className="min-h-[44px] px-6 py-2.5 text-xs uppercase tracking-wider text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
                 >
                   Submit Another Request
@@ -210,10 +236,10 @@ export default function ContactPage() {
 
             <div className="p-6 bg-[#F7F5F0] border border-[#E5E5EA] space-y-3">
               <h2 className="text-xs uppercase tracking-[0.2em] text-[#111111] font-semibold">
-                Planned Salon Corridors
+                Planned Expansion Markets
               </h2>
               <p className="text-xs text-[#686868] font-light leading-relaxed">
-                DARBAAR conducts private appointments in partner vault and gallery corridors across Geneva, London, New York, Singapore, Mumbai, and Dubai. Exact viewing suites are disclosed following KYC and appointment confirmation.
+                Geneva, London, New York, Singapore, Mumbai, and Dubai represent planned markets and partner-coordinated viewing locations rather than permanent DARBAAR-operated facilities. Exact third-party viewing details are confirmed only after mutual KYC and scheduling.
               </p>
             </div>
 

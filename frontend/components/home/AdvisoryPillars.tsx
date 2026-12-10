@@ -28,61 +28,65 @@ export function AdvisoryPillars() {
     {
       id: "provenance-research",
       number: "01",
-      title: "Provenance Research",
+      title: "Provenance Documentation Review",
       subtitle: "Archival Lineage & Historical Tracing",
       icon: BookOpen,
-      scope: "Directly Conducted by DARBAAR Archival Team",
+      tier: "Currently Operational",
+      scope: "Currently Operational • Conducted by DARBAAR Advisory",
       description:
-        "Comprehensive documentary investigation through royal archives, colonial export registers, exhibition catalogues raisonnés, and estate inventories to establish verified ownership continuity.",
+        "Preliminary review of seller-provided ownership records, export manifests, exhibition catalogues raisonnés, and estate inventories before independent specialist escalation.",
       details: [
-        "Primary source archival retrieval (Devanagari, Persian, English manifests)",
-        "Title clearance & cultural heritage export compliance verification",
-        "Continuous ownership lineage reconstruction",
+        "Review of seller-provided records and historical manifests",
+        "Clear distinction between preliminary notes and verified lineage",
+        "Export and cultural-property documentation screening",
       ],
     },
     {
       id: "private-acquisition",
       number: "02",
-      title: "Private Acquisition & Sourcing",
-      subtitle: "Discreet Off-Market Representation",
+      title: "Private Acquisition & Consignment",
+      subtitle: "Confidential Client Advisory",
       icon: KeyRound,
-      scope: "Directly Conducted by Senior DARBAAR Partners",
+      tier: "Currently Operational",
+      scope: "Currently Operational • Coordinated by DARBAAR",
       description:
-        "Anonymous buyer and seller representation in private treaty transactions. Sourcing institutional-grade assets from private family offices, trusts, and collector dynasties without public auction exposure.",
+        "Private sourcing mandates and consignment introductions conducted away from public auction exposure, with transparent scope and independent settlement options.",
       details: [
-        "Confidential bidding and treaty price negotiation",
-        "Off-market mandates across Switzerland, UK, UAE, and India",
-        "Direct peer-to-peer settlement coordination",
+        "Confidential sourcing mandates and private negotiations",
+        "Structured intake and seller-provided asset documentation",
+        "Settlement may be coordinated through independently selected and appropriately licensed third-party providers",
       ],
     },
     {
       id: "independent-authentication",
       number: "03",
-      title: "Independent Authentication Coordination",
-      subtitle: "Third-Party Scientific Verification",
+      title: "Independent Expert Coordination",
+      subtitle: "Partner-Enabled Third-Party Assessment",
       icon: ShieldAlert,
-      scope: "Coordinated with Independent Accredited Laboratories & Maisons",
+      tier: "Partner-Enabled",
+      scope: "Partner-Enabled • External Specialists & Maisons",
       description:
-        "DARBAAR facilitates physical transit to recognized third-party scientific laboratories, manufacturer heritage departments, and accredited art historians for empirical, objective validation.",
+        "DARBAAR does not self-certify authenticity. Where requested or applicable, we coordinate external reviews with manufacturer heritage departments, horologists, and conservation specialists.",
       details: [
-        "Extracts from manufacturer archives (Patek Philippe, Audemars Piguet, etc.)",
-        "Infrared reflectography, Raman spectroscopy & metallurgical testing",
-        "External independent condition report covenants",
+        "Manufacturer heritage archive extract applications",
+        "Third-party pigment, metallurgical, or horological examination",
+        "External written condition opinions with clear verification status",
       ],
     },
     {
       id: "collection-management",
       number: "04",
-      title: "Collection Management & Valuations",
-      subtitle: "Long-Term Heritage Stewardship",
+      title: "Collection Advisory & Future Custody",
+      subtitle: "Digital Cataloguing & Planned Expansion",
       icon: Layers,
-      scope: "Hybrid Advisory & Independent Valuation Coordination",
+      tier: "Planned",
+      scope: "Operational Digital Ledger • Vault Integrations Planned",
       description:
-        "Comprehensive collection digitization, climate-controlled vault liaison in Geneva and Singapore Free Ports, insurance appraisal coordination, and multi-generational succession planning.",
+        "Digital collection record-keeping and independent valuation referrals, alongside planned future expansion markets and third-party vault custody integrations.",
       details: [
-        "Private digital collection ledger with multi-currency tracking",
-        "Freeport custody and conservation facility liaison",
-        "Estate dispersal planning & institutional donation advisory",
+        "Private digital ledger with multi-currency tracking",
+        "External insurance and appraisal specialist referrals",
+        "Planned expansion markets (Geneva, London, New York, Singapore, Mumbai, Dubai)",
       ],
     },
   ];
@@ -257,13 +261,18 @@ export function AdvisoryPillars() {
                       </div>
                     </div>
 
-                    <div>
-                      <h3 className="text-xl font-serif text-[#111111] font-normal darbaar-balance">
-                        {pillar.title}
-                      </h3>
-                      <p className="text-xs text-[#A68A55] tracking-wide mt-0.5">
-                        {pillar.subtitle}
-                      </p>
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <h3 className="text-xl font-serif text-[#111111] font-normal darbaar-balance">
+                          {pillar.title}
+                        </h3>
+                        <p className="text-xs text-[#A68A55] tracking-wide mt-0.5">
+                          {pillar.subtitle}
+                        </p>
+                      </div>
+                      <span className="px-2 py-0.5 text-[9px] uppercase tracking-wider font-medium bg-white border border-[#E5E5EA] text-[#263A31] flex-shrink-0">
+                        {pillar.tier}
+                      </span>
                     </div>
 
                     {/* Clear Scope Distinction */}

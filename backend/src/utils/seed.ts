@@ -1,68 +1,69 @@
 import dotenv from "dotenv";
 dotenv.config();
 
-import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import { connectDatabase } from "../config/database";
 import { User } from "../models/User";
 import { Asset } from "../models/Asset";
 
 async function runSeed() {
-  console.log("[DARBAAR] Initializing Database Master Setup...");
+  const masterEmail = process.env.MASTER_ADMIN_EMAIL?.trim().toLowerCase();
+  const masterPassword = process.env.MASTER_ADMIN_PASSWORD?.trim();
+
+  if (!masterEmail || !masterPassword) {
+    console.error(
+      "[DARBAAR] Missing MASTER_ADMIN_EMAIL or MASTER_ADMIN_PASSWORD in environment. Refusing hardcoded admin passwords."
+    );
+    process.exit(1);
+  }
+
+  if (masterPassword.length < 12) {
+    console.error("[DARBAAR] MASTER_ADMIN_PASSWORD must be at least 12 characters.");
+    process.exit(1);
+  }
 
   const isConnected = await connectDatabase();
   if (!isConnected) {
-    console.error("[DARBAAR] Cannot seed: Database not connected. Please check MONGODB_URI in backend/.env");
+    console.error("[DARBAAR] Cannot seed: Database not connected. Check MONGODB_URI.");
     process.exit(1);
   }
 
   try {
-    // 1. Purge legacy demo users and mock demonstration items
-    console.log("[DARBAAR] Purging mock/demonstration records...");
     await Asset.deleteMany({ isDemonstration: true });
-    await User.deleteMany({
-      email: { $in: ["admin@darbaar.luxury", "collector@darbaar.luxury"] },
-    });
 
-    // 2. Ensure Master Superadmin exists with provided credentials
-    const salt = await bcrypt.genSalt(10);
-    const masterPasswordHash = await bcrypt.hash("1234@Darbaar", salt);
+    const salt = await bcrypt.genSalt(12);
+    const passwordHash = await bcrypt.hash(masterPassword, salt);
 
-    const masterEmail = "darbaar3001@gmail.com";
-    let masterAdmin = await User.findOne({ email: masterEmail });
-
-    if (masterAdmin) {
-      masterAdmin.fullName = "DARBAAR Directorate (Master)";
-      masterAdmin.passwordHash = masterPasswordHash;
-      masterAdmin.role = "admin";
-      masterAdmin.isKycVerified = true;
-      masterAdmin.preferredCurrency = "INR";
-      await masterAdmin.save();
-      console.log(`[DARBAAR] Master account verified & updated: ${masterEmail}`);
+    const existingAdmin = await User.findOne({ email: masterEmail });
+    if (existingAdmin) {
+      existingAdmin.passwordHash = passwordHash;
+      existingAdmin.role = "admin";
+      existingAdmin.isKycVerified = true;
+      existingAdmin.isEmailVerified = true;
+      existingAdmin.passwordChangedAt = new Date();
+      await existingAdmin.save();
     } else {
-      masterAdmin = await User.create({
-        fullName: "DARBAAR Directorate (Master)",
+      await User.create({
+        fullName: process.env.MASTER_ADMIN_NAME?.trim() || "DARBAAR Administrator",
         email: masterEmail,
-        passwordHash: masterPasswordHash,
+        passwordHash,
         role: "admin",
         isKycVerified: true,
+        isEmailVerified: true,
+        passwordChangedAt: new Date(),
         preferredCurrency: "INR",
         preferredSalon: "Mumbai",
-        phone: "+91 98765 00000",
       });
-      console.log(`[DARBAAR] Created Master Superadmin account: ${masterEmail}`);
     }
 
-    const totalUsers = await User.countDocuments();
-    const totalAssets = await Asset.countDocuments();
-
-    console.log(`[DARBAAR] Master verification complete.`);
-    console.log(`- Registered Users in Database: ${totalUsers}`);
-    console.log(`- Curated Assets in Database: ${totalAssets} (Awaiting genuine additions via /admin)`);
-
+    const [totalUsers, totalAssets] = await Promise.all([
+      User.countDocuments(),
+      Asset.countDocuments(),
+    ]);
+    console.log(`[DARBAAR] Bootstrap complete. Users: ${totalUsers}, Assets: ${totalAssets}.`);
     process.exit(0);
   } catch (err: any) {
-    console.error("[DARBAAR] Setup failed:", err.message);
+    console.error("[DARBAAR] Seed failed:", err.message);
     process.exit(1);
   }
 }

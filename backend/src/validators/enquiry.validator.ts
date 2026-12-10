@@ -19,3 +19,16 @@ export const CreateEnquirySchema = z.object({
   }),
 });
 
+export const UpdateEnquiryStatusSchema = z.object({
+  body: z
+    .object({
+      status: z.enum(["pending", "under_review", "contacted", "scheduled", "closed"]).optional(),
+      internalNotes: z.string().trim().max(4000).optional(),
+    })
+    .strict()
+    .refine(
+      (data) => data.status !== undefined || data.internalNotes !== undefined,
+      "Status or internalNotes must be provided"
+    ),
+});
+

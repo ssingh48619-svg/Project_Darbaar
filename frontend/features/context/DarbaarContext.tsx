@@ -9,7 +9,7 @@ import {
   formatPriceRange,
 } from "@/lib/currency";
 import { CuratedAsset } from "@/lib/types";
-import { CURATED_ASSETS } from "@/lib/data";
+import { normalizeAssetRecord } from "@/lib/assetMapper";
 import { darbaarApi } from "@/lib/api";
 
 interface DarbaarContextType {
@@ -24,6 +24,13 @@ interface DarbaarContextType {
   assets: CuratedAsset[];
   loadingAssets: boolean;
   refreshAssets: () => Promise<void>;
+  // Saved Collection Integration
+  savedAssetIds: string[];
+  loadingCollection: boolean;
+  refreshCollection: () => Promise<void>;
+  toggleSavedAsset: (
+    asset: CuratedAsset
+  ) => Promise<{ ok: boolean; saved: boolean; message: string; requiresAuth?: boolean }>;
   // Theme: Light / Dark Mode
   theme: "light" | "dark";
   toggleTheme: () => void;
@@ -144,55 +151,88 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
     refreshCurrentUser();
   }, []);
 
-  // Dynamic Live Assets from MongoDB Atlas (empty by default until genuine specimens are inscribed)
   const [assets, setAssets] = useState<CuratedAsset[]>([]);
   const [loadingAssets, setLoadingAssets] = useState(false);
+  const [savedAssetIds, setSavedAssetIds] = useState<string[]>([]);
+  const [loadingCollection, setLoadingCollection] = useState(false);
+
+  const refreshCollection = async () => {
+    try {
+      if (typeof window === "undefined") return;
+      const token = localStorage.getItem("darbaar_token");
+      if (!token) {
+        setSavedAssetIds([]);
+        return;
+      }
+      setLoadingCollection(true);
+      const res = await darbaarApi.collection.getMy(token);
+      if (res.success && res.collection && Array.isArray(res.collection.assetIds)) {
+        const ids = res.collection.assetIds.map((entry: any) =>
+          typeof entry === "string" ? entry : String(entry._id || entry.id || "")
+        );
+        setSavedAssetIds(ids.filter(Boolean));
+      }
+    } catch {
+      setSavedAssetIds([]);
+    } finally {
+      setLoadingCollection(false);
+    }
+  };
+
+  const toggleSavedAsset = async (
+    asset: CuratedAsset
+  ): Promise<{ ok: boolean; saved: boolean; message: string; requiresAuth?: boolean }> => {
+    if (asset.isDemonstration) {
+      return {
+        ok: false,
+        saved: false,
+        message: "Demonstration entries cannot be saved as client inventory.",
+      };
+    }
+
+    const token = typeof window !== "undefined" ? localStorage.getItem("darbaar_token") : null;
+    if (!token) {
+      return {
+        ok: false,
+        saved: false,
+        requiresAuth: true,
+        message: "Please sign in to save assets to your collection.",
+      };
+    }
+
+    const currentlySaved = savedAssetIds.includes(asset.id);
+    try {
+      const res = currentlySaved
+        ? await darbaarApi.collection.remove(asset.id, token)
+        : await darbaarApi.collection.add({ assetId: asset.id }, token);
+
+      if (res.success && res.collection && Array.isArray(res.collection.assetIds)) {
+        const ids = res.collection.assetIds.map((entry: any) =>
+          typeof entry === "string" ? entry : String(entry._id || entry.id || "")
+        );
+        setSavedAssetIds(ids.filter(Boolean));
+      }
+
+      return {
+        ok: true,
+        saved: !currentlySaved,
+        message: !currentlySaved ? "Asset saved to your collection." : "Asset removed from your collection.",
+      };
+    } catch (err: any) {
+      return {
+        ok: false,
+        saved: currentlySaved,
+        message: err?.message || "Unable to update collection.",
+      };
+    }
+  };
 
   const refreshAssets = async () => {
     try {
       setLoadingAssets(true);
-      const res = await darbaarApi.assets.list();
+      const res = await darbaarApi.assets.list({ limit: 12 });
       if (res.success && Array.isArray(res.assets) && res.assets.length > 0) {
-        const mapped: CuratedAsset[] = res.assets.map((item: any) => ({
-          id: item._id || item.id,
-          slug: item.slug || item.referenceNumber?.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-          title: item.title,
-          makerOrArtist: item.makerOrArtist,
-          year: item.year,
-          category: item.category,
-          categoryLabel: item.categoryLabel || "Curated Asset",
-          referenceNumber: item.referenceNumber,
-          dimensionsOrSpecs: item.dimensionsOrSpecs || "",
-          conditionSummary: item.conditionSummary || "",
-          provenanceSummary: item.provenanceSummary || "",
-          provenanceStatus: item.provenanceStatus || "Documented",
-          valuationMinUSD: item.valuationMinUSD || 0,
-          valuationMaxUSD: item.valuationMaxUSD || 0,
-          isFeatured: item.isFeatured ?? true,
-          isPrivateSale: item.isPrivateSale ?? false,
-          isDemonstration: item.isDemonstration ?? false,
-          image: item.image || item.galleryImages?.[0] || "",
-          galleryImages: item.galleryImages?.length ? item.galleryImages : [item.image || ""],
-          summary: item.summary || "",
-          historicalContext: item.historicalContext || "",
-          specimenDetails: item.specimenDetails || {
-            conditionScorecard: {
-              overallGrade: "Grade I — Imperial Standard",
-              preservationScore: 95,
-              caseOrSupport: "Verified museum conservation",
-              dialOrSurface: "Original surface luminescence",
-              movementOrStructure: "Period-authentic assembly",
-              originalityRating: "100% Period-Correct Components",
-              inspectionLocation: "Geneva Vault Inspection Facility",
-            },
-            provenanceTimeline: [],
-            independentInspector: "DARBAAR Curatorial Directorate",
-            inspectionDate: "Autumn 2026",
-            dossierReference: `DARBAAR-REF-${item._id?.slice(-4) || "01"}`,
-            availableReports: ["Archival Authentication Dossier"],
-          },
-        }));
-        setAssets(mapped);
+        setAssets(res.assets.map(normalizeAssetRecord));
       } else {
         setAssets([]);
       }
@@ -206,6 +246,14 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     refreshAssets();
   }, []);
+
+  useEffect(() => {
+    if (currentUser) {
+      refreshCollection();
+    } else {
+      setSavedAssetIds([]);
+    }
+  }, [currentUser]);
 
   // Sync theme with localStorage & document element on mount
   useEffect(() => {
@@ -333,6 +381,10 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
         assets,
         loadingAssets,
         refreshAssets,
+        savedAssetIds,
+        loadingCollection,
+        refreshCollection,
+        toggleSavedAsset,
         currentUser,
         loadingAuth,
         loginUser,

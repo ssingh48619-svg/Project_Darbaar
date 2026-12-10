@@ -1,10 +1,12 @@
 import { Response } from "express";
+import mongoose from "mongoose";
 import { AuthenticatedRequest } from "../middleware/auth";
 import { Asset } from "../models/Asset";
 import { Enquiry } from "../models/Enquiry";
 import { AdvisoryRequest } from "../models/AdvisoryRequest";
 import { User } from "../models/User";
 import { AuditLog } from "../models/AuditLog";
+import { logAuditEvent } from "../services/audit.service";
 
 export async function getOverviewStats(_req: AuthenticatedRequest, res: Response): Promise<void> {
   try {
@@ -15,23 +17,28 @@ export async function getOverviewStats(_req: AuthenticatedRequest, res: Response
         Enquiry.countDocuments({ status: "pending" }),
         AdvisoryRequest.countDocuments(),
         User.countDocuments(),
-        AuditLog.find().sort({ timestamp: -1 }).limit(10),
+        AuditLog.find()
+          .sort({ timestamp: -1 })
+          .limit(20)
+          .populate("userId", "fullName email role"),
       ]);
 
-    // Aggregate total indicative asset value under management
+    // Aggregate total indicative catalogued asset value directly from valuationMinUSD / valuationMaxUSD
     const valuationAggregation = await Asset.aggregate([
       {
         $group: {
           _id: null,
-          totalMin: { $sum: "$indicativeValuation.min" },
-          totalMax: { $sum: "$indicativeValuation.max" },
+          totalMin: { $sum: { $ifNull: ["$valuationMinUSD", 0] } },
+          totalMax: { $sum: { $ifNull: ["$valuationMaxUSD", 0] } },
         },
       },
     ]);
 
-    const aum = valuationAggregation[0]
-      ? Math.round((valuationAggregation[0].totalMin + valuationAggregation[0].totalMax) / 2)
-      : 24500000;
+    const agg = valuationAggregation[0];
+    const aum =
+      agg && (agg.totalMin > 0 || agg.totalMax > 0)
+        ? Math.round((agg.totalMin + agg.totalMax) / 2)
+        : 0;
 
     res.status(200).json({
       success: true,
@@ -42,6 +49,7 @@ export async function getOverviewStats(_req: AuthenticatedRequest, res: Response
         totalAdvisories,
         totalUsers,
         assetsUnderManagementUSD: aum,
+        valuationBasis: "Midpoint of indicative USD valuation ranges across catalogued assets",
       },
       recentAuditLogs: auditLogs,
     });
@@ -55,7 +63,10 @@ export async function getOverviewStats(_req: AuthenticatedRequest, res: Response
 
 export async function getUsers(_req: AuthenticatedRequest, res: Response): Promise<void> {
   try {
-    const users = await User.find().select("-password").sort({ createdAt: -1 }).limit(50);
+    const users = await User.find()
+      .select("-passwordHash -emailVerificationOtpHash -passwordResetTokenHash")
+      .sort({ createdAt: -1 })
+      .limit(50);
     res.status(200).json({
       success: true,
       count: users.length,
@@ -69,9 +80,47 @@ export async function getUsers(_req: AuthenticatedRequest, res: Response): Promi
   }
 }
 
+export async function getAuditLogs(req: AuthenticatedRequest, res: Response): Promise<void> {
+  try {
+    const limitParam = Math.min(Math.max(Number(req.query.limit) || 50, 1), 100);
+    const pageParam = Math.max(Number(req.query.page) || 1, 1);
+    const skip = (pageParam - 1) * limitParam;
+
+    const [logs, total] = await Promise.all([
+      AuditLog.find()
+        .sort({ timestamp: -1 })
+        .skip(skip)
+        .limit(limitParam)
+        .populate("userId", "fullName email role"),
+      AuditLog.countDocuments(),
+    ]);
+
+    res.status(200).json({
+      success: true,
+      total,
+      page: pageParam,
+      count: logs.length,
+      auditLogs: logs,
+    });
+  } catch (err: any) {
+    res.status(500).json({
+      success: false,
+      error: "Unable to retrieve audit log history.",
+    });
+  }
+}
+
 export async function updateUserPermissions(req: AuthenticatedRequest, res: Response): Promise<void> {
   try {
-    const { id } = req.params;
+    const id = String(req.params.id || "").trim();
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      res.status(400).json({
+        success: false,
+        error: "Invalid user identifier.",
+      });
+      return;
+    }
+
     const { role, isKycVerified } = req.body;
 
     const user = await User.findById(id);
@@ -83,6 +132,28 @@ export async function updateUserPermissions(req: AuthenticatedRequest, res: Resp
       return;
     }
 
+    if (req.user?._id?.toString() === user._id.toString() && role && role !== "admin") {
+      res.status(400).json({
+        success: false,
+        error: "Administrators cannot revoke their own administrative role.",
+      });
+      return;
+    }
+
+    if (user.role === "admin" && role && role !== "admin") {
+      const remainingAdmins = await User.countDocuments({ role: "admin", _id: { $ne: user._id } });
+      if (remainingAdmins === 0) {
+        res.status(400).json({
+          success: false,
+          error: "At least one active administrator account must remain in the system.",
+        });
+        return;
+      }
+    }
+
+    const previousRole = user.role;
+    const previousKyc = user.isKycVerified;
+
     if (role !== undefined) {
       user.role = role;
     }
@@ -92,21 +163,20 @@ export async function updateUserPermissions(req: AuthenticatedRequest, res: Resp
 
     await user.save();
 
-    // Create Audit Log
-    try {
-      await AuditLog.create({
-        action: "CURATOR_PERMISSIONS_UPDATED",
-        userId: req.user?._id,
-        entityType: "User",
-        entityId: user._id.toString(),
-        changes: {
-          role: user.role,
-          isKycVerified: user.isKycVerified,
-        },
-      });
-    } catch {
-      // Audit log non-blocking
-    }
+    await logAuditEvent({
+      userId: req.user?._id,
+      action: "CURATOR_PERMISSIONS_UPDATED",
+      entityType: "User",
+      entityId: user._id.toString(),
+      ipAddress: req.ip,
+      userAgent: req.get("user-agent"),
+      changes: {
+        previousRole,
+        role: user.role,
+        previousKyc,
+        isKycVerified: user.isKycVerified,
+      },
+    });
 
     const hasPublishingRights =
       user.role === "admin" ||

@@ -1,11 +1,26 @@
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001/api";
+export function getApiBaseUrl(): string {
+  const configured = process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/+$/, "");
+  if (configured) {
+    return configured;
+  }
+  if (process.env.NODE_ENV !== "production") {
+    return "http://localhost:5001/api";
+  }
+  return "";
+}
 
 interface RequestOptions extends RequestInit {
   token?: string;
 }
 
 async function request<T>(endpoint: string, options: RequestOptions = {}): Promise<T> {
+  const baseUrl = getApiBaseUrl();
+  if (!baseUrl) {
+    throw new Error(
+      "Backend API is not configured (NEXT_PUBLIC_API_URL). Please verify deployment environment variables."
+    );
+  }
+
   const { token, headers, ...rest } = options;
 
   const config: RequestInit = {
@@ -18,7 +33,7 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
     credentials: "include", // send cookies
   };
 
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, config);
+  const response = await fetch(`${baseUrl}${endpoint}`, config);
 
   if (!response.ok) {
     const errorBody = await response.json().catch(() => ({}));
@@ -56,6 +71,16 @@ export const darbaarApi = {
         method: "POST",
         body: JSON.stringify(payload),
       }),
+    forgotPassword: (payload: { email: string }) =>
+      request<{ success: boolean; message: string; error?: string }>("/auth/forgot-password", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }),
+    resetPassword: (payload: { email: string; token: string; password: string }) =>
+      request<{ success: boolean; message: string; error?: string }>("/auth/reset-password", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }),
     getMe: (token?: string) =>
       request<{ success: boolean; user: any }>("/auth/me", { token }),
     logout: () =>
@@ -66,16 +91,84 @@ export const darbaarApi = {
 
   // Curated Assets
   assets: {
-    list: async (params?: Record<string, string>) => {
-      const query = params ? `?${new URLSearchParams(params).toString()}` : "";
+    list: async (params?: Record<string, string | number | undefined>) => {
+      const searchParams = new URLSearchParams();
+      if (params) {
+        for (const [key, value] of Object.entries(params)) {
+          if (value !== undefined && value !== "" && value !== "all") {
+            searchParams.set(key, String(value));
+          }
+        }
+      }
+      const queryStr = searchParams.toString();
+      const query = queryStr ? `?${queryStr}` : "";
+
       if (typeof window !== "undefined" && !process.env.NEXT_PUBLIC_API_URL) {
         const res = await fetch(`/api/assets${query}`, { cache: "no-store" });
-        return res.json() as Promise<{ success: boolean; count: number; assets: any[] }>;
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || `Request failed with status ${res.status}`);
+        }
+        return data as {
+          success: boolean;
+          count: number;
+          total: number;
+          page: number;
+          limit: number;
+          totalPages: number;
+          catalogueMeta?: {
+            genuineCount: number;
+            demonstrationCount: number;
+            demoModeActive: boolean;
+          };
+          assets: any[];
+        };
       }
-      return request<{ success: boolean; count: number; assets: any[] }>(`/assets${query}`);
+      return request<{
+        success: boolean;
+        count: number;
+        total: number;
+        page: number;
+        limit: number;
+        totalPages: number;
+        catalogueMeta?: {
+          genuineCount: number;
+          demonstrationCount: number;
+          demoModeActive: boolean;
+        };
+        assets: any[];
+      }>(`/assets${query}`);
     },
-    getById: (id: string) =>
-      request<{ success: boolean; asset: any }>(`/assets/${id}`),
+    getById: async (id: string) => {
+      if (typeof window !== "undefined" && !process.env.NEXT_PUBLIC_API_URL) {
+        const res = await fetch(`/api/assets/${encodeURIComponent(id)}`, { cache: "no-store" });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const err: any = new Error(data.error || `Request failed with status ${res.status}`);
+          err.status = res.status;
+          throw err;
+        }
+        return data as { success: boolean; asset: any };
+      }
+      return request<{ success: boolean; asset: any }>(`/assets/${encodeURIComponent(id)}`);
+    },
+    getRelated: async (id: string) => {
+      if (typeof window !== "undefined" && !process.env.NEXT_PUBLIC_API_URL) {
+        const res = await fetch(`/api/assets/${encodeURIComponent(id)}/related`, {
+          cache: "no-store",
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const err: any = new Error(data.error || `Request failed with status ${res.status}`);
+          err.status = res.status;
+          throw err;
+        }
+        return data as { success: boolean; count: number; relatedAssets: any[] };
+      }
+      return request<{ success: boolean; count: number; relatedAssets: any[] }>(
+        `/assets/${encodeURIComponent(id)}/related`
+      );
+    },
     create: (data: any, token: string) =>
       request<{ success: boolean; asset: any }>("/assets", {
         method: "POST",
@@ -114,16 +207,24 @@ export const darbaarApi = {
       request<{ success: boolean; mandates: any[] }>("/advisory/my", { token }),
   },
 
-  // Client Vault Collection
+  // Client Collection
   collection: {
     getMy: (token?: string) =>
       request<{ success: boolean; collection: any }>("/collections/my", { token }),
-    add: (item: any, token: string) =>
+    add: (item: { assetId: string }, token: string) =>
       request<{ success: boolean; collection: any }>("/collections/items", {
         method: "POST",
         body: JSON.stringify(item),
         token,
       }),
+    remove: (assetId: string, token: string) =>
+      request<{ success: boolean; message: string; collection: any }>(
+        `/collections/items/${encodeURIComponent(assetId)}`,
+        {
+          method: "DELETE",
+          token,
+        }
+      ),
   },
 
   // Admin Directorate
@@ -134,6 +235,8 @@ export const darbaarApi = {
       }),
     getUsers: (token: string) =>
       request<{ success: boolean; users: any[] }>("/admin/users", { token }),
+    getAuditLogs: (token: string, limit = 50) =>
+      request<{ success: boolean; total: number; auditLogs: any[] }>(`/admin/audit-logs?limit=${limit}`, { token }),
     updateUserPermissions: (
       userId: string,
       data: { role?: string; isKycVerified?: boolean },
@@ -152,9 +255,13 @@ export const darbaarApi = {
   // Media Vault & Artwork Upload (Cloudinary)
   media: {
     uploadArtwork: async (file: File, token?: string) => {
+      const baseUrl = getApiBaseUrl();
+      if (!baseUrl) {
+        throw new Error("Backend API is not configured (NEXT_PUBLIC_API_URL).");
+      }
       const formData = new FormData();
       formData.append("image", file);
-      const res = await fetch(`${API_BASE_URL}/upload/image`, {
+      const res = await fetch(`${baseUrl}/upload/image`, {
         method: "POST",
         headers: {
           ...(token ? { Authorization: `Bearer ${token}` } : {}),

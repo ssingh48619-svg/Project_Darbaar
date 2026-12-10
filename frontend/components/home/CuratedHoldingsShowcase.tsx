@@ -35,7 +35,7 @@ export function CuratedHoldingsShowcase() {
               />
               <Reveal direction="up" delay={0.1} duration={0.9}>
                 <p className="text-xs sm:text-sm text-[#5A5A5A] font-light max-w-[65ch] leading-relaxed">
-                  Every specimen is preserved under strict museum conservation guidelines, authenticated via laboratory spectrometry, and inscribed into the DARBAAR archival registry.
+                  Each listed work displays its provenance documentation stage, condition notes, and whether an independent third-party assessment has been recorded.
                 </p>
               </Reveal>
             </div>
@@ -68,8 +68,8 @@ export function CuratedHoldingsShowcase() {
                 Vault Holdings in Curatorial Assembly
               </h3>
               <p className="text-xs sm:text-sm text-[#686868] font-light max-w-xl mx-auto leading-relaxed">
-                DARBAAR adheres strictly to museum conservation, spectrometry testing, and physical provenance documentation. Public holdings are currently undergoing physical cataloguing.
-                Private collectors and institutions may initiate a bespoke off-market acquisition mandate or submit heirlooms for curatorial valuation.
+                Public catalogue listings are published only as seller documentation, condition notes, and external assessment status are recorded.
+                Collectors may initiate a private sourcing enquiry or consign an item for preliminary review.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">

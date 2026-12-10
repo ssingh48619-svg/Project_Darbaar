@@ -44,11 +44,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "DARBAAR | Fine Art, Rare Timepieces & Collectibles",
+    default: "DARBAAR | Private Advisory for Fine Art, Timepieces & Collectibles",
     template: "%s | DARBAAR",
   },
   description:
-    "Private advisory for rare vintage timepieces, Indian fine art, and historic collectibles—backed by verifiable provenance and independent reports.",
+    "Private acquisition advisory, consignment coordination, and documented provenance review for rare fine art, vintage timepieces, and heritage collectibles.",
   applicationName: "DARBAAR",
   authors: [{ name: "DARBAAR Advisory" }],
   generator: "Next.js",
@@ -68,9 +68,9 @@ export const metadata: Metadata = {
     apple: "/favicon.svg",
   },
   openGraph: {
-    title: "DARBAAR | Fine Art, Rare Timepieces & Collectibles",
+    title: "DARBAAR | Private Advisory for Fine Art, Timepieces & Collectibles",
     description:
-      "Private advisory for rare vintage timepieces, Indian fine art, and historic collectibles—backed by verifiable provenance and independent reports.",
+      "Private acquisition advisory, consignment coordination, and documented provenance review for rare fine art, vintage timepieces, and heritage collectibles.",
     url: BASE_URL,
     siteName: "DARBAAR",
     images: [
@@ -86,9 +86,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DARBAAR | Fine Art, Rare Timepieces & Collectibles",
+    title: "DARBAAR | Private Advisory for Fine Art, Timepieces & Collectibles",
     description:
-      "Private advisory for rare vintage timepieces, Indian fine art, and historic collectibles—backed by verifiable provenance and independent reports.",
+      "Private acquisition advisory, consignment coordination, and documented provenance review for rare fine art, vintage timepieces, and heritage collectibles.",
     images: ["/og-darbaar.png"],
   },
   robots: {
@@ -115,35 +115,26 @@ export default function RootLayout({
 }) {
   const organizationSchema = {
     "@context": "https://schema.org",
-    "@type": "LuxuryBrand",
+    "@type": "Organization",
     name: "DARBAAR",
-    alternateName: ["House of Darbaar", "DARBAAR Luxury", "DARBAAR Sovereign Advisory"],
+    alternateName: ["House of Darbaar", "DARBAAR Private Advisory"],
     url: BASE_URL,
     logo: `${BASE_URL}/favicon.svg`,
     description:
-      "Global sovereign house specializing in rare vintage timepieces, classical and modern Indian fine art, Mughal antiquities, and private wealth asset advisory.",
+      "Private luxury asset advisory and consignment coordination platform for rare timepieces, classical and modern Indian fine art, and heritage collectibles.",
     slogan: "Where Heritage Meets Rarity",
-    foundingDate: "2024",
-    founders: [{ "@type": "Person", name: "DARBAAR Curatorial Directorate" }],
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Mumbai",
-      addressRegion: "Maharashtra",
-      addressCountry: "IN",
-    },
-    areaServed: ["IN", "GB", "CH", "AE", "US", "SG"],
     knowsAbout: [
-      "Haute Horlogerie & Vintage Watches",
-      "Patek Philippe & Rolex Archival Models",
-      "Indian Miniature Paintings (Mewar, Kangra, Basohli)",
-      "Modern Indian Masterpieces (M.F. Husain, S.H. Raza)",
-      "Provenance Stewardship & Verification",
-      "Museum-Grade Condition Scorecards",
-      "Discreet Private Treaty Brokerage",
+      "Private Acquisition Advisory",
+      "Rare Mechanical Timepieces",
+      "Indian Miniature Paintings & Modern Art",
+      "Heritage Collectibles",
+      "Provenance Documentation Review",
+      "Independent Expert Coordination",
+      "Private Treaty Consignment Coordination",
     ],
     contactPoint: {
       "@type": "ContactPoint",
-      contactType: "Curatorial Concierge & Advisory",
+      contactType: "Private Advisory & Client Support",
       email: "darbaar3001@gmail.com",
       availableLanguage: ["English", "Hindi"],
     },

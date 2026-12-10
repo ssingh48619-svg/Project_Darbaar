@@ -4,6 +4,8 @@ import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import morgan from "morgan";
 
+import { getAllowedOrigins, getCookieSecret, validateProductionEnv } from "./config/env";
+
 // Route Imports
 import authRoutes from "./routes/auth.routes";
 import assetRoutes from "./routes/asset.routes";
@@ -14,37 +16,37 @@ import adminRoutes from "./routes/admin.routes";
 import uploadRoutes from "./routes/upload.routes";
 
 export function createApp(): Application {
+  validateProductionEnv();
+
   const app: Application = express();
 
-  // Allowed origins (support localhost, Vercel deployments and custom origins)
-  const allowedOrigins = [
-    process.env.CORS_ORIGIN || "http://localhost:3000",
-    "http://localhost:3001",
-    "http://localhost:3000",
-    "http://127.0.0.1:3001",
-    "http://127.0.0.1:3000",
-    "https://project-darbaar.vercel.app",
-  ];
+  // Trust proxy headers on Vercel / Cloud load balancers for accurate rate limiting & IP logging
+  app.set("trust proxy", 1);
 
-  // Security headers & CORS
+  // Security headers & strict explicit CORS allowlist
   app.use(helmet());
   app.use(
     cors({
       origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin) || origin.endsWith(".vercel.app")) {
-          callback(null, true);
-        } else {
-          callback(null, true); // Permissive callback for client apps
+        if (!origin) {
+          return callback(null, true);
         }
+        const allowed = getAllowedOrigins();
+        if (allowed.includes(origin)) {
+          return callback(null, true);
+        }
+        return callback(new Error("CORS_ORIGIN_FORBIDDEN"));
       },
       credentials: true,
+      methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+      allowedHeaders: ["Content-Type", "Authorization"],
     })
   );
 
   // Parsing & Logging
-  app.use(express.json({ limit: "10mb" }));
-  app.use(express.urlencoded({ extended: true, limit: "10mb" }));
-  app.use(cookieParser(process.env.COOKIE_SECRET || "darbaar-secret"));
+  app.use(express.json({ limit: "2mb" }));
+  app.use(express.urlencoded({ extended: true, limit: "2mb" }));
+  app.use(cookieParser(getCookieSecret()));
   if (process.env.NODE_ENV !== "test") {
     app.use(morgan("dev"));
   }
@@ -56,7 +58,6 @@ export function createApp(): Application {
       house: "DARBAAR",
       tagline: "Where Heritage Meets Rarity",
       timestamp: new Date().toISOString(),
-      salons: ["Geneva", "London", "New York", "Singapore", "Mumbai"],
     });
   });
 
@@ -69,17 +70,27 @@ export function createApp(): Application {
   app.use("/api/admin", adminRoutes);
   app.use("/api/upload", uploadRoutes);
 
-  // 404 Handler for Unrecognized Corridors
+  // 404 Handler
   app.use((_req: Request, res: Response) => {
     res.status(404).json({
       success: false,
-      error: "The requested curatorial corridor does not exist in DARBAAR.",
+      error: "The requested resource does not exist.",
     });
   });
 
   // Global Error Handler
   app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
-    console.error("[DARBAAR API Error]:", err);
+    if (err.message === "CORS_ORIGIN_FORBIDDEN") {
+      res.status(403).json({
+        success: false,
+        error: "Origin not permitted by CORS policy.",
+      });
+      return;
+    }
+
+    if (process.env.NODE_ENV !== "test") {
+      console.error("[DARBAAR API Error]:", err.message);
+    }
     res.status(500).json({
       success: false,
       error: "Internal Advisory Service Error",
@@ -89,5 +100,11 @@ export function createApp(): Application {
 
   return app;
 }
-const app = createApp();
-export default app;
+
+let defaultApp: Application | null = null;
+export function getDefaultApp(): Application {
+  if (!defaultApp) {
+    defaultApp = createApp();
+  }
+  return defaultApp;
+}

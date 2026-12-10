@@ -24,33 +24,33 @@ export function TrustIntegrity() {
 
   const steps = [
     {
-      title: "Seller Identity Verification",
-      desc: "Strict Know-Your-Customer (KYC) and beneficial ownership due diligence on every consigning party.",
+      title: "Seller Identity Due Diligence",
+      desc: "Identity and ownership declaration screening on consigning parties prior to private mandate review.",
       icon: UserCheck,
     },
     {
-      title: "Asset Documentation",
-      desc: "Comprehensive physical intake audit, micro-photography, serial number registration, and archival stamping.",
+      title: "Seller-Provided Documentation",
+      desc: "Intake of owner photographs, purchase receipts, serial records, and written provenance histories. Submissions alone do not establish verification.",
       icon: FileCheck,
     },
     {
-      title: "Provenance Review",
-      desc: "Rigorous historical ownership tracing through institutional catalogues, bill-of-sale registers, and export manifests.",
+      title: "Preliminary Document Review",
+      desc: "Internal completeness check against historical catalogues, export records, and reference archives prior to specialist referral.",
       icon: SearchCode,
     },
     {
-      title: "Condition Inspection Coordination",
-      desc: "Multispectral imaging, mechanical amplitude testing, and physical condition scorecards executed in secure vault suites.",
+      title: "Partner-Enabled Physical Inspection",
+      desc: "Where arranged, physical condition examination and imaging conducted with independent specialists by advance appointment.",
       icon: Eye,
     },
     {
-      title: "Independent Expert Reports",
-      desc: "Coordination with manufacturer heritage departments, accredited horological institutes, and art historian guilds.",
+      title: "Independent Expert Assessment",
+      desc: "Optional coordination with manufacturer heritage departments, independent horologists, or specialist art scholars for external opinions.",
       icon: ShieldCheck,
     },
     {
-      title: "Secure Document Handling",
-      desc: "Confidential archival storage, cryptographic record hashing, and restricted-access digital dossiers for principals.",
+      title: "Verified Provenance & Confidentiality",
+      desc: "External verification badges appear only when an authorized verification record is stored. Unverified entries are labeled clearly as not yet established.",
       icon: FileKey,
     },
   ];
@@ -307,10 +307,10 @@ export function TrustIntegrity() {
         <Reveal direction="up" duration={0.95}>
           <div className="mt-12 p-6 bg-[#F7F5F0] border-l-4 border-[#A68A55] text-xs text-[#686868] space-y-1 max-w-5xl mx-auto">
             <p className="font-semibold text-[#111111]">
-              Standards of Independent Corroboration:
+              Verification Transparency Disclosure:
             </p>
             <p className="font-light leading-relaxed">
-              DARBAAR commits to rigorous due diligence and scientific inspection. In accordance with international art and horological best practices, DARBAAR coordinates independent specialist opinions and manufacturer register extracts. We never claim infallible or 100% unilateral authentication guarantees; our assessments reflect the highest prevailing standards of accredited scholarship, scientific analysis, and archival corroboration.
+              DARBAAR coordinates documentation review and third-party specialist introductions, and does not issue unilateral guarantees of authenticity, value, or future return. Seller uploads and preliminary checks do not establish verified provenance unless supported by an authorized external assessment record.
             </p>
           </div>
         </Reveal>

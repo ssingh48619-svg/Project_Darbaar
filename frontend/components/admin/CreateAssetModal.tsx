@@ -47,10 +47,12 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
   const [dimensionsOrSpecs, setDimensionsOrSpecs] = useState("");
   const [valuationMinUSD, setValuationMinUSD] = useState<number>(100000);
   const [valuationMaxUSD, setValuationMaxUSD] = useState<number>(150000);
-  const [provenanceStatus, setProvenanceStatus] = useState<"Documented" | "Private Estate" | "Archival Verified" | "Palace Heritage">("Archival Verified");
+  const [provenanceStatus, setProvenanceStatus] = useState<
+    "Documented" | "Private Estate" | "Archival Verified" | "Palace Heritage" | "Pending Verification"
+  >("Pending Verification");
   const [provenanceSummary, setProvenanceSummary] = useState("");
-  const [conditionSummary, setConditionSummary] = useState("Pristine museum conservation grade");
-  const [preservationScore, setPreservationScore] = useState<number>(96);
+  const [conditionSummary, setConditionSummary] = useState("Seller-submitted summary — awaiting independent condition inspection");
+  const [preservationScore, setPreservationScore] = useState<number>(0);
   const [summary, setSummary] = useState("");
   const [historicalContext, setHistoricalContext] = useState("");
   const [imageUrl, setImageUrl] = useState("/images/editorial/watch-mechanical-2.jpg");
@@ -153,14 +155,15 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
         title,
         slug: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""),
         makerOrArtist,
-        year: year || "Circa 1900",
+        year: year || "Date unspecified",
         category,
         categoryLabel: categoryLabels[category],
         referenceNumber,
-        dimensionsOrSpecs: dimensionsOrSpecs || "Museum standard proportions",
+        dimensionsOrSpecs: dimensionsOrSpecs || "Specifications pending physical inspection",
         conditionSummary,
-        provenanceSummary: provenanceSummary || "Preserved in private sovereign estate.",
+        provenanceSummary: provenanceSummary || "Seller-provided summary pending independent review.",
         provenanceStatus,
+        verificationStatus: "Seller Documentation",
         valuationMinUSD: Number(valuationMinUSD),
         valuationMaxUSD: Number(valuationMaxUSD),
         isFeatured: true,
@@ -168,31 +171,31 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
         isDemonstration: false,
         image: imageUrl,
         galleryImages: [imageUrl],
-        summary: summary || `${title} by ${makerOrArtist}. An exceptional historical creation.`,
-        historicalContext: historicalContext || "Archival documentation verified under strict curatorial guidelines.",
+        summary: summary || `${title} by ${makerOrArtist}. Subject to independent verification.`,
+        historicalContext: historicalContext || "Seller-submitted historical notes pending external specialist verification.",
         specimenDetails: {
           conditionScorecard: {
-            overallGrade: "Grade I — Imperial Standard",
-            preservationScore: Number(preservationScore),
-            caseOrSupport: "Verified museum conservation",
-            dialOrSurface: "Original surface luminescence",
-            movementOrStructure: "Period-authentic assembly",
-            originalityRating: "100% Period-Correct Components",
-            inspectionLocation: "Geneva Vault Inspection Facility",
+            overallGrade: "Pending independent physical inspection",
+            preservationScore: Number(preservationScore) || 0,
+            caseOrSupport: "Seller-provided photographs — external physical inspection pending",
+            dialOrSurface: "Pending specialist inspection",
+            movementOrStructure: "Pending specialist inspection",
+            originalityRating: "Verification status: Not yet established.",
+            inspectionLocation: "Not yet established",
           },
           provenanceTimeline: [
             {
-              year: year || "1900",
-              location: "Royal Ateliers",
-              description: "Original commission entry documented in state register.",
-              documentationType: "Palace Treasury Inscription",
-              isVerified: true,
+              year: year || "Undated",
+              location: "Seller Documentation",
+              description: "Initial entry recorded from seller submission. Independent verification pending.",
+              documentationType: "Seller-Provided Documentation",
+              isVerified: false,
             },
           ],
-          independentInspector: "DARBAAR Curatorial Directorate",
-          inspectionDate: "Autumn 2026",
+          independentInspector: "Not yet assigned",
+          inspectionDate: "Pending",
           dossierReference: `DARBAAR-REF-${referenceNumber}`,
-          availableReports: ["Archival Authentication Dossier"],
+          availableReports: ["Seller Submission Summary (Preliminary — Unverified)"],
         },
       };
 
@@ -521,7 +524,7 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
                       rows={2}
                       value={provenanceSummary}
                       onChange={(e) => setProvenanceSummary(e.target.value)}
-                      placeholder="e.g. Single-owner private Swiss collection, preserved in Geneva vault since 1991."
+                      placeholder="e.g. Single-owner private family collection with documented purchase receipts and estate ledger."
                       className="w-full px-3 py-2 text-xs border border-[#E5E5EA] focus:border-[#A68A55] focus:outline-none bg-white text-[#111111]"
                     />
                   </div>

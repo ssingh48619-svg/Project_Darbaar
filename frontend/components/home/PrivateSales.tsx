@@ -7,6 +7,7 @@ import { Lock, FileSearch, Handshake, Scale, ArrowRight } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
 import { MagneticButton, Reveal, SplitLines } from "@/components/motion";
 import { DARBAAR_EASE, ensureGsapPlugins, useReducedMotion } from "@/lib/motion";
+import { ESCROW_SETTLEMENT_DISCLOSURE } from "@/lib/disclosures";
 
 // Tweakable Private Treaty Banner Motion Constants
 const INITIAL_WORD_OPACITY = 0.2;
@@ -29,22 +30,22 @@ export function PrivateSales() {
   const services = [
     {
       title: "Private Sourcing Mandates",
-      desc: "Retain DARBAAR to source specific museum-tier horological references, Indian miniature paintings, or royal armory pieces from off-market private estates.",
+      desc: "Retain DARBAAR for curated asset discovery across rare vintage watches, Indian miniature paintings, and heritage collectibles outside public auction channels.",
       icon: FileSearch,
     },
     {
-      title: "Discreet Seller Representation",
-      desc: "Consign significant assets without public auction cataloguing or price exposure. Direct introduction to qualified private collectors under binding NDAs.",
+      title: "Consignment Coordination",
+      desc: "Introduce high-value works privately to vetted collectors under mutual non-disclosure, avoiding premature market or hammer-price exposure.",
       icon: Handshake,
     },
     {
       title: "Confidential Client Enquiries",
-      desc: "Complete anonymity for principals. All discussions and negotiations are fronted by Senior DARBAAR Partners with rigorous privacy safeguards.",
+      desc: "Structured privacy protocols protecting party identities during introductory correspondence and preliminary documentation review.",
       icon: Lock,
     },
     {
-      title: "Collection Succession Consultation",
-      desc: "Structuring long-term preservation, physical vaulting coordination across Zurich and Geneva free ports, and multi-generational collection transfer.",
+      title: "Collection Advisory & Planning",
+      desc: "Digital documentation support, independent appraisal referrals, and partner-coordinated preservation planning across future expansion markets.",
       icon: Scale,
     },
   ];
@@ -207,9 +208,10 @@ export function PrivateSales() {
             </div>
 
             {/* Legal Notice */}
-            <div className="p-4 bg-[#1B2A23]/60 border border-[#344D42] text-[10px] text-[#EAE5DC]/60 font-light leading-relaxed">
+            <div className="p-4 bg-[#1B2A23]/60 border border-[#344D42] text-[10px] text-[#EAE5DC]/75 font-light leading-relaxed">
               <p>
-                <strong className="text-[#C4AC79]">Operational Transparency:</strong> DARBAAR acts strictly as a luxury advisory and private treaty transaction coordinator. DARBAAR does not provide banking, escrow, deposit-taking, or investment management services. Settlement and third-party custody are conducted through licensed trust and escrow institutions.
+                <strong className="text-[#C4AC79]">Operational &amp; Settlement Disclosure:</strong> DARBAAR acts strictly as a private luxury advisory and intermediary platform. DARBAAR does not operate a banking, custodial, deposit-taking, or regulated escrow service.{" "}
+                {ESCROW_SETTLEMENT_DISCLOSURE}
               </p>
             </div>
           </div>

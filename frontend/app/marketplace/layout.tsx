@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const PAGE_TITLE = "Curated Catalogue & Registry | DARBAAR";
 const PAGE_DESCRIPTION =
-  "Browse authenticated fine art, rare mechanical timepieces, and heritage collectibles prepared with condition reports and provenance dossiers at DARBAAR.";
+  "Explore catalogued fine art, vintage timepieces, and heritage collectibles prepared with transparent condition notes and verification status at DARBAAR.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },

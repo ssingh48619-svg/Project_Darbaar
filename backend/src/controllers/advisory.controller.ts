@@ -1,7 +1,7 @@
 import { Response } from "express";
 import { AdvisoryRequest } from "../models/AdvisoryRequest";
 import { AuthenticatedRequest } from "../middleware/auth";
-import { AuditLog } from "../models/AuditLog";
+import { logAuditEvent } from "../services/audit.service";
 import { emailService } from "../services/email.service";
 
 export async function createAdvisoryRequest(req: AuthenticatedRequest, res: Response): Promise<void> {
@@ -30,17 +30,18 @@ export async function createAdvisoryRequest(req: AuthenticatedRequest, res: Resp
       status: "submitted",
     });
 
-    try {
-      await AuditLog.create({
-        userId: req.user?._id,
-        action: "ADVISORY_MANDATE_SUBMITTED",
-        resource: "AdvisoryRequest",
-        resourceId: newMandate._id.toString(),
-        details: { serviceType: newMandate.serviceType, email: newMandate.email, salon: newMandate.preferredSalon },
-      });
-    } catch {
-      // Non-blocking
-    }
+    await logAuditEvent({
+      userId: req.user?._id,
+      action: "ADVISORY_MANDATE_SUBMITTED",
+      entityType: "AdvisoryRequest",
+      entityId: newMandate._id.toString(),
+      ipAddress: req.ip,
+      userAgent: req.get("user-agent"),
+      changes: {
+        serviceType: newMandate.serviceType,
+        preferredSalon: newMandate.preferredSalon,
+      },
+    });
 
     // Trigger instant email alert to Directorate (darbaar3001@gmail.com)
     emailService

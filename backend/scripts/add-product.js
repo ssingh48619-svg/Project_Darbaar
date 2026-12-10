@@ -10,9 +10,11 @@ const mongoose = require("mongoose");
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "../.env") });
 
-const MONGODB_URI =
-  process.env.MONGODB_URI ||
-  "mongodb://ssingh48619_db_user:LmnePvuftJGqa10T@ac-bvflyvr-shard-00-00.0ix10w9.mongodb.net:27017,ac-bvflyvr-shard-00-01.0ix10w9.mongodb.net:27017,ac-bvflyvr-shard-00-02.0ix10w9.mongodb.net:27017/darbaar?ssl=true&replicaSet=atlas-t6pgaj-shard-0&authSource=admin&compressors=zlib";
+const MONGODB_URI = process.env.MONGODB_URI;
+if (!MONGODB_URI) {
+  console.error("[DARBAAR] Error: MONGODB_URI environment variable is required in backend/.env");
+  process.exit(1);
+}
 
 // =============================================================================
 // YAHAN APNE PRODUCT KI DETAILS LIKHO:

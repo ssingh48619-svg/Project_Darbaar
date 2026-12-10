@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const PAGE_TITLE = "Private Appointments & Inquiries | DARBAAR";
 const PAGE_DESCRIPTION =
-  "Schedule a confidential consultation or viewing inquiry across Geneva, London, New York, Singapore, Mumbai, and Dubai with the DARBAAR advisory desk.";
+  "Submit a confidential consultation, acquisition mandate, or partner-coordinated viewing enquiry directly to the DARBAAR private advisory desk.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },

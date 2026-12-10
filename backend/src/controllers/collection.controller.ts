@@ -1,7 +1,19 @@
 import { Response } from "express";
 import mongoose from "mongoose";
 import { Collection } from "../models/Collection";
+import { Asset } from "../models/Asset";
 import { AuthenticatedRequest } from "../middleware/auth";
+import { logAuditEvent } from "../services/audit.service";
+
+async function calculateTrustedCollectionValuation(assetIds: mongoose.Types.ObjectId[]): Promise<number> {
+  if (!assetIds || assetIds.length === 0) return 0;
+  const assets = await Asset.find({ _id: { $in: assetIds } }).select("valuationMinUSD valuationMaxUSD");
+  return assets.reduce((sum, item) => {
+    const min = Number(item.valuationMinUSD) || 0;
+    const max = Number(item.valuationMaxUSD) || 0;
+    return sum + Math.round((min + max) / 2);
+  }, 0);
+}
 
 export async function getMyCollection(req: AuthenticatedRequest, res: Response): Promise<void> {
   try {
@@ -20,6 +32,17 @@ export async function getMyCollection(req: AuthenticatedRequest, res: Response):
         assetIds: [],
         totalEstimatedValueUSD: 0,
       });
+    } else {
+      const populatedAssets = Array.isArray(collection.assetIds) ? collection.assetIds : [];
+      const computedValue = populatedAssets.reduce((sum: number, item: any) => {
+        const min = Number(item?.valuationMinUSD) || 0;
+        const max = Number(item?.valuationMaxUSD) || 0;
+        return sum + Math.round((min + max) / 2);
+      }, 0);
+      if (collection.totalEstimatedValueUSD !== computedValue) {
+        collection.totalEstimatedValueUSD = computedValue;
+        await collection.save();
+      }
     }
 
     res.status(200).json({
@@ -41,7 +64,33 @@ export async function addToCollection(req: AuthenticatedRequest, res: Response):
       return;
     }
 
-    const { assetId, estimatedValueUSD } = req.body;
+    const { assetId } = req.body;
+    if (!assetId || typeof assetId !== "string" || !mongoose.Types.ObjectId.isValid(assetId)) {
+      res.status(400).json({
+        success: false,
+        error: "A valid assetId is required.",
+      });
+      return;
+    }
+
+    const asset = await Asset.findById(assetId).select(
+      "_id valuationMinUSD valuationMaxUSD title isDemonstration"
+    );
+    if (!asset) {
+      res.status(404).json({
+        success: false,
+        error: "Asset not found in DARBAAR catalogue.",
+      });
+      return;
+    }
+
+    if (asset.isDemonstration) {
+      res.status(400).json({
+        success: false,
+        error: "Demonstration assets are illustrative only and cannot be saved as client inventory.",
+      });
+      return;
+    }
 
     let collection = await Collection.findOne({ userId: req.user._id });
     if (!collection) {
@@ -54,28 +103,103 @@ export async function addToCollection(req: AuthenticatedRequest, res: Response):
       });
     }
 
-    if (assetId) {
-      const objId = new mongoose.Types.ObjectId(assetId);
-      if (!collection.assetIds.some((id) => id.toString() === assetId)) {
-        collection.assetIds.push(objId);
-      }
+    const assetIdStr = asset._id.toString();
+    if (!collection.assetIds.some((id) => id.toString() === assetIdStr)) {
+      collection.assetIds.push(new mongoose.Types.ObjectId(assetIdStr));
     }
 
-    if (estimatedValueUSD) {
-      collection.totalEstimatedValueUSD += Number(estimatedValueUSD);
-    }
+    // Never trust client-supplied estimatedValueUSD; calculate exclusively from trusted Asset documents.
+    collection.totalEstimatedValueUSD = await calculateTrustedCollectionValuation(collection.assetIds);
 
     await collection.save();
 
+    await logAuditEvent({
+      userId: req.user._id,
+      action: "COLLECTION_ITEM_ADDED",
+      entityType: "Collection",
+      entityId: collection._id.toString(),
+      ipAddress: req.ip,
+      userAgent: req.get("user-agent"),
+      changes: {
+        assetId: assetIdStr,
+        totalEstimatedValueUSD: collection.totalEstimatedValueUSD,
+      },
+    });
+
     res.status(201).json({
       success: true,
-      message: "Specimen deposited into private portfolio vault.",
+      message: "Asset saved to collection.",
       collection,
     });
   } catch (err: any) {
     res.status(500).json({
       success: false,
-      error: "Unable to deposit asset into vault.",
+      error: "Unable to save asset to collection.",
+    });
+  }
+}
+
+export async function removeFromCollection(req: AuthenticatedRequest, res: Response): Promise<void> {
+  try {
+    if (!req.user) {
+      res.status(401).json({ success: false, error: "Authentication required" });
+      return;
+    }
+
+    const assetId = String(req.params.assetId || "").trim();
+    if (!mongoose.Types.ObjectId.isValid(assetId)) {
+      res.status(400).json({
+        success: false,
+        error: "A valid assetId parameter is required.",
+      });
+      return;
+    }
+
+    const collection = await Collection.findOne({ userId: req.user._id });
+    if (!collection) {
+      res.status(404).json({
+        success: false,
+        error: "Collection not found.",
+      });
+      return;
+    }
+
+    const beforeCount = collection.assetIds.length;
+    collection.assetIds = collection.assetIds.filter((id) => id.toString() !== assetId);
+
+    if (collection.assetIds.length === beforeCount) {
+      res.status(404).json({
+        success: false,
+        error: "Asset is not in your saved collection.",
+      });
+      return;
+    }
+
+    collection.totalEstimatedValueUSD = await calculateTrustedCollectionValuation(collection.assetIds);
+    await collection.save();
+
+    await logAuditEvent({
+      userId: req.user._id,
+      action: "COLLECTION_ITEM_REMOVED",
+      entityType: "Collection",
+      entityId: collection._id.toString(),
+      ipAddress: req.ip,
+      userAgent: req.get("user-agent"),
+      changes: {
+        assetId,
+        totalEstimatedValueUSD: collection.totalEstimatedValueUSD,
+      },
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Asset removed from collection.",
+      collection,
+    });
+  } catch (err: any) {
+    res.status(500).json({
+      success: false,
+      error: "Unable to remove asset from collection.",
     });
   }
 }

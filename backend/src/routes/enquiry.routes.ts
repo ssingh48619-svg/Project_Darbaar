@@ -5,21 +5,17 @@ import {
   getAllEnquiries,
   updateEnquiryStatus,
 } from "../controllers/enquiry.controller";
-import { authenticate, authorize } from "../middleware/auth";
+import { authenticate, authorize, optionalAuthenticate } from "../middleware/auth";
 import { validate } from "../middleware/validate";
-import { CreateEnquirySchema } from "../validators/enquiry.validator";
+import { createEnquiryRateLimiter } from "../middleware/rateLimit";
+import { CreateEnquirySchema, UpdateEnquiryStatusSchema } from "../validators/enquiry.validator";
 
 const router = Router();
+const enquiryLimiter = createEnquiryRateLimiter();
 
-// Public / Guest / Client enquiry submission
-router.post("/", validate(CreateEnquirySchema), createEnquiry);
-
-// Client personal inquiries
+router.post("/", enquiryLimiter, optionalAuthenticate, validate(CreateEnquirySchema), createEnquiry);
 router.get("/my", authenticate, getMyEnquiries);
-
-// Curatorial Directorate / Admin inquiry management
 router.get("/", authenticate, authorize("admin", "advisor"), getAllEnquiries);
-router.patch("/:id", authenticate, authorize("admin", "advisor"), updateEnquiryStatus);
+router.patch("/:id", authenticate, authorize("admin", "advisor"), validate(UpdateEnquiryStatusSchema), updateEnquiryStatus);
 
 export default router;
-

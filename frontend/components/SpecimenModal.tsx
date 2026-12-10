@@ -5,6 +5,7 @@ import { X, ShieldCheck, CheckCircle2, FileText, Calendar, MapPin, ZoomIn, Eye, 
 import { useDarbaar } from "@/features/context/DarbaarContext";
 import { LuxuryImage } from "@/components/LuxuryImage";
 import { ArchivalDossierModal } from "@/components/ArchivalDossierModal";
+import { resolveVerificationDisplay, ESCROW_SETTLEMENT_DISCLOSURE } from "@/lib/disclosures";
 
 export function SpecimenModal() {
   const { specimenAsset, closeSpecimenModal, openInquiryModal, formatRange } = useDarbaar();
@@ -16,6 +17,7 @@ export function SpecimenModal() {
   if (!specimenAsset) return null;
 
   const { specimenDetails } = specimenAsset;
+  const verification = resolveVerificationDisplay(specimenAsset);
   const currentImage = specimenAsset.galleryImages[activeImageIndex] || specimenAsset.image;
 
   const handleRequestDossier = (e: React.FormEvent) => {
@@ -130,36 +132,43 @@ export function SpecimenModal() {
 
             {/* Condition Scorecard Column */}
             <div className="lg:col-span-5 bg-[#F7F5F0] p-4 sm:p-6 border border-[#E5E5EA] space-y-5">
-              <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-3">
+              <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-3 gap-2">
                 <h3 className="text-xs uppercase tracking-[0.2em] text-[#111111] font-semibold flex items-center gap-2">
                   <Eye className="w-4 h-4 text-[#A68A55]" />
-                  Condition Scorecard
+                  Condition &amp; Verification
                 </h3>
                 <div className="text-right">
-                  <span className="text-lg font-serif font-bold text-[#263A31]">
-                    {specimenDetails.conditionScorecard.preservationScore}/100
+                  <span className="text-base font-serif font-bold text-[#263A31]">
+                    {specimenDetails.conditionScorecard.preservationScore > 0
+                      ? `${specimenDetails.conditionScorecard.preservationScore}/100`
+                      : "Pending"}
                   </span>
                   <p className="text-[9px] uppercase tracking-wider text-[#A68A55]">
-                    {specimenDetails.conditionScorecard.overallGrade}
+                    {specimenDetails.conditionScorecard.overallGrade || "Not yet established"}
                   </p>
                 </div>
               </div>
 
+              <div className="p-3 bg-white border border-[#E5E5EA] text-[11px] space-y-1">
+                <span className="font-semibold text-[#263A31] block">{verification.label}</span>
+                <p className="text-[#686868] font-light">{verification.detail}</p>
+              </div>
+
               <div className="space-y-3 text-xs text-[#111111]">
                 <div>
-                  <span className="text-[10px] uppercase tracking-wider text-[#686868] block">Case & Support:</span>
+                  <span className="text-[10px] uppercase tracking-wider text-[#686868] block">Case &amp; Support:</span>
                   <p className="font-light mt-0.5">{specimenDetails.conditionScorecard.caseOrSupport}</p>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase tracking-wider text-[#686868] block">Dial & Surface:</span>
+                  <span className="text-[10px] uppercase tracking-wider text-[#686868] block">Dial &amp; Surface:</span>
                   <p className="font-light mt-0.5">{specimenDetails.conditionScorecard.dialOrSurface}</p>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase tracking-wider text-[#686868] block">Movement & Structure:</span>
+                  <span className="text-[10px] uppercase tracking-wider text-[#686868] block">Movement &amp; Structure:</span>
                   <p className="font-light mt-0.5">{specimenDetails.conditionScorecard.movementOrStructure}</p>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase tracking-wider text-[#686868] block">Originality Assessment:</span>
+                  <span className="text-[10px] uppercase tracking-wider text-[#686868] block">Verification Assessment:</span>
                   <p className="font-medium text-[#263A31] mt-0.5">{specimenDetails.conditionScorecard.originalityRating}</p>
                 </div>
               </div>
@@ -167,11 +176,11 @@ export function SpecimenModal() {
               <div className="pt-3 border-t border-[#E5E5EA] text-[11px] text-[#686868] space-y-1">
                 <div className="flex items-center space-x-1.5">
                   <MapPin className="w-3.5 h-3.5 text-[#A68A55]" />
-                  <span>Vault: {specimenDetails.conditionScorecard.inspectionLocation}</span>
+                  <span>Inspection facility: {specimenDetails.conditionScorecard.inspectionLocation || "Not yet established"}</span>
                 </div>
                 <div className="flex items-center space-x-1.5">
                   <Calendar className="w-3.5 h-3.5 text-[#A68A55]" />
-                  <span>Inspected on: {specimenDetails.inspectionDate}</span>
+                  <span>Inspection date: {specimenDetails.inspectionDate || "Pending"}</span>
                 </div>
               </div>
             </div>
@@ -185,10 +194,15 @@ export function SpecimenModal() {
                 <span>Documented Provenance Records</span>
               </h3>
               <span className="text-xs text-[#263A31] font-medium bg-[#EAE5DC] px-2.5 py-1 rounded">
-                Status: {specimenAsset.provenanceStatus}
+                {verification.label}
               </span>
             </div>
 
+            {specimenDetails.provenanceTimeline.length === 0 ? (
+              <div className="p-4 bg-[#F7F5F0] border border-[#E5E5EA] text-xs text-[#686868]">
+                Verification status: Not yet established. Ownership history records have not yet been independently verified.
+              </div>
+            ) : (
             <div className="relative pl-5 sm:pl-6 border-l border-[#A68A55]/40 space-y-5 sm:space-y-6">
               {specimenDetails.provenanceTimeline.map((item, idx) => (
                 <div key={idx} className="relative group">
@@ -203,21 +217,27 @@ export function SpecimenModal() {
                     <p className="text-xs text-[#111111] mt-1.5 font-light">{item.description}</p>
                     <div className="mt-2 flex items-center space-x-1.5 text-[10px] text-[#263A31] font-medium">
                       <CheckCircle2 className="w-3 h-3 text-[#263A31]" />
-                      <span>Documentation: {item.documentationType}</span>
+                      <span>
+                        {item.isVerified ? "Verified Record" : "Seller / Preliminary Documentation"}: {item.documentationType}
+                      </span>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
+            )}
           </div>
 
           {/* Section 4: Independent Specialist Reports Available */}
           <div className="border-t border-[#E5E5EA] pt-6 space-y-3">
             <h3 className="text-xs uppercase tracking-[0.2em] text-[#111111] font-semibold">
-              Available Specialist Reports & Dossiers
+              Available Documentation &amp; Specialist Reports
             </h3>
             <p className="text-xs text-[#686868] font-light">
-              Coordinated via {specimenDetails.independentInspector}. Full physical and digital dossiers are accessible to verified collectors.
+              External specialist / inspector: {specimenDetails.independentInspector || "Not yet assigned"}.
+              {specimenDetails.availableReports.length === 0
+                ? " No independent laboratory or archive reports have been attached yet."
+                : " Supporting materials are shared upon confidential enquiry review."}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
               {specimenDetails.availableReports.map((report, rIdx) => (
@@ -233,14 +253,14 @@ export function SpecimenModal() {
           </div>
 
           {/* Section 5: Confidential Dossier Request Action */}
-          <div className="border-t border-[#E5E5EA] bg-[#F7F5F0] p-4 sm:p-6 rounded-sm">
+          <div className="border-t border-[#E5E5EA] bg-[#F7F5F0] p-4 sm:p-6 rounded-sm space-y-3">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <h4 className="text-sm uppercase tracking-[0.18em] text-[#111111] font-medium">
-                  Request Complete Archival Dossier
+                  Request Documentation Summary
                 </h4>
                 <p className="text-xs text-[#686868] font-light mt-0.5">
-                  Receive high-resolution microscopic condition files, laboratory spectrography, and full ownership records under NDA.
+                  Request available condition files, seller-provided records, and third-party specialist options under mutual NDA.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
@@ -250,7 +270,7 @@ export function SpecimenModal() {
                   className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-5 py-3 text-xs uppercase tracking-[0.18em] font-medium text-[#263A31] hover:text-[#111111] hover:bg-[#EAE5DC] border border-[#A68A55]/60 transition-colors flex-shrink-0"
                 >
                   <Award className="w-4 h-4 text-[#A68A55]" />
-                  <span>View Archival Certificate</span>
+                  <span>View Record Summary</span>
                 </button>
 
                 <button
@@ -262,17 +282,20 @@ export function SpecimenModal() {
                   {dossierRequested ? (
                     <>
                       <CheckCircle2 className="w-4 h-4 text-[#C4AC79]" />
-                      <span>Preparing Private Dossier...</span>
+                      <span>Preparing Enquiry...</span>
                     </>
                   ) : (
                     <>
                       <Send className="w-3.5 h-3.5 text-[#C4AC79]" />
-                      <span>Request Confidential Dossier</span>
+                      <span>Enquire About This Piece</span>
                     </>
                   )}
                 </button>
               </div>
             </div>
+            <p className="text-[10px] text-[#686868] border-t border-[#E5E5EA] pt-2.5">
+              {ESCROW_SETTLEMENT_DISCLOSURE}
+            </p>
           </div>
         </div>
       </div>

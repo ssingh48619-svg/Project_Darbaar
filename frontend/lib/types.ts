@@ -4,14 +4,23 @@ export type AssetCategory =
   | "collectibles"
   | "private-sales";
 
+export type VerificationStatusType =
+  | "Seller Documentation"
+  | "Preliminary Review"
+  | "Third-Party Assessment"
+  | "Independent Authentication"
+  | "Verified Provenance"
+  | "Pending Verification"
+  | "Not Yet Established";
+
 export interface ConditionScorecard {
-  overallGrade: string; // e.g. "Grade I — Exceptional"
-  preservationScore: number; // e.g. 98 out of 100
-  caseOrSupport: string; // e.g. "Flawless unpolished edges, crisp hallmarks"
-  dialOrSurface: string; // e.g. "Original enamel dial, no hairline cracks, luminous patina"
-  movementOrStructure: string; // e.g. "Original cal. 27-460 Q, amplitude 295°, ±2s/day"
-  originalityRating: string; // e.g. "100% Period-Correct Components"
-  inspectionLocation: string; // e.g. "Freeport Geneva Vault Inspection Facility"
+  overallGrade: string; // e.g. "Condition pending specialist review"
+  preservationScore: number; // 0 when not yet assessed; 1-100 when assessed
+  caseOrSupport: string;
+  dialOrSurface: string;
+  movementOrStructure: string;
+  originalityRating: string;
+  inspectionLocation: string; // e.g. "Not yet established"
 }
 
 export interface ProvenanceEvent {
@@ -34,7 +43,13 @@ export interface CuratedAsset {
   dimensionsOrSpecs: string;
   conditionSummary: string;
   provenanceSummary: string;
-  provenanceStatus: "Documented" | "Private Estate" | "Archival Verified" | "Palace Heritage";
+  provenanceStatus:
+    | "Documented"
+    | "Private Estate"
+    | "Archival Verified"
+    | "Palace Heritage"
+    | "Pending Verification";
+  verificationStatus?: VerificationStatusType;
   valuationMinUSD: number;
   valuationMaxUSD: number;
   isPrivateSale?: boolean;

@@ -91,12 +91,12 @@ export function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 lg:gap-16 items-center">
           {/* Left Text / Editorial Content */}
           <div className="lg:col-span-6 min-w-0 space-y-6 sm:space-y-8">
-            {/* Royal House Badge */}
+            {/* Brand Positioning Badge */}
             <Reveal direction="up" distance={16} duration={0.9} triggerOnScroll={false}>
               <div className="inline-flex items-center space-x-2.5 px-3.5 py-1.5 bg-[#FFFFFF] border border-[#E5E5EA] rounded-full shadow-xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#263A31] flex-shrink-0"></span>
                 <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#263A31] font-semibold">
-                  DARBAAR • Global Luxury House
+                  DARBAAR • Where Heritage Meets Rarity
                 </span>
               </div>
             </Reveal>
@@ -126,7 +126,7 @@ export function Hero() {
               triggerOnScroll={false}
             >
               <p className="text-sm sm:text-base lg:text-lg text-[#5A5A5A] font-light leading-relaxed max-w-[62ch]">
-                Discover, acquire, and preserve rare fine art, vintage timepieces, and historic collectibles—guided by private consultation and verifiable provenance.
+                Private acquisition advisory, curated asset discovery, and documented provenance coordination for rare fine art, vintage timepieces, and heritage collectibles.
               </p>
             </Reveal>
 
@@ -172,10 +172,10 @@ export function Hero() {
             <div className="pt-1 sm:pt-2 grid grid-cols-1 min-[480px]:grid-cols-3 gap-4 text-left">
               <div>
                 <p className="text-lg sm:text-2xl font-serif text-[#111111] font-normal">
-                  <CountUp end={100} suffix="%" />
+                  Documented
                 </p>
                 <p className="text-[9px] sm:text-[10px] uppercase tracking-wider text-[#686868] mt-0.5 leading-snug">
-                  Archival Provenance Review
+                  Provenance Documentation Review
                 </p>
               </div>
               <div>
@@ -183,13 +183,13 @@ export function Hero() {
                   <CountUp end={6} />
                 </p>
                 <p className="text-[9px] sm:text-[10px] uppercase tracking-wider text-[#686868] mt-0.5 leading-snug">
-                  Global Appointment Salons
+                  Planned Expansion Markets
                 </p>
               </div>
               <div>
-                <p className="text-lg sm:text-2xl font-serif text-[#111111] font-normal">Strict</p>
+                <p className="text-lg sm:text-2xl font-serif text-[#111111] font-normal">NDA</p>
                 <p className="text-[9px] sm:text-[10px] uppercase tracking-wider text-[#686868] mt-0.5 leading-snug">
-                  Client Confidentiality
+                  Confidential Client Enquiries
                 </p>
               </div>
             </div>

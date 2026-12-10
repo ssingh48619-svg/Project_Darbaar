@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
-import { Lock, Shield, FileCheck, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Lock } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
+import { ESCROW_SETTLEMENT_DISCLOSURE } from "@/lib/disclosures";
 
 export default function PrivateSalesPage() {
   const { openInquiryModal } = useDarbaar();
@@ -13,13 +14,13 @@ export default function PrivateSalesPage() {
         <div className="darbaar-container">
           <div className="max-w-3xl space-y-4">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#C4AC79] font-semibold block">
-              Discreet Off-Market Brokerage
+              Discreet Off-Market Advisory
             </span>
             <h1 className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif font-normal leading-tight darbaar-balance">
               Private Treaty Sales
             </h1>
             <p className="text-sm sm:text-base text-[#EAE5DC]/80 font-light leading-relaxed max-w-[65ch]">
-              Tailored acquisitions and direct consignments outside public auctions. Protecting collector anonymity and preserving asset market values through private negotiation.
+              Tailored private acquisition introductions and direct consignment coordination outside public auctions, safeguarding client privacy.
             </p>
           </div>
         </div>
@@ -28,26 +29,41 @@ export default function PrivateSalesPage() {
       <section className="py-12 sm:py-20 darbaar-container space-y-10 sm:space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           <div className="min-w-0 p-6 sm:p-8 bg-[#F7F5F0] border border-[#E5E5EA] space-y-3">
-            <span className="text-xs font-serif text-[#A68A55] font-semibold">01 / SOURCING</span>
-            <h2 className="text-xl font-serif text-[#111111] darbaar-balance">Targeted Acquisition</h2>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-serif text-[#A68A55] font-semibold">01 / SOURCING</span>
+              <span className="px-2 py-0.5 text-[9px] uppercase tracking-wider bg-white border border-[#E5E5EA] text-[#263A31]">
+                Currently Operational
+              </span>
+            </div>
+            <h2 className="text-xl font-serif text-[#111111] darbaar-balance">Targeted Acquisition Advisory</h2>
             <p className="text-xs text-[#686868] font-light leading-relaxed">
-              Locating historical wristwatches, court miniatures, or rare palace arms held in private trusts that never reach public auctions.
+              Sourcing mandates for rare mechanical watches, Indian court miniatures, and heritage collectibles through private collector networks.
             </p>
           </div>
 
           <div className="min-w-0 p-6 sm:p-8 bg-[#F7F5F0] border border-[#E5E5EA] space-y-3">
-            <span className="text-xs font-serif text-[#A68A55] font-semibold">02 / BROKERAGE</span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-serif text-[#A68A55] font-semibold">02 / CONSIGNMENT</span>
+              <span className="px-2 py-0.5 text-[9px] uppercase tracking-wider bg-white border border-[#E5E5EA] text-[#263A31]">
+                Currently Operational
+              </span>
+            </div>
             <h2 className="text-xl font-serif text-[#111111] darbaar-balance">Seller Representation</h2>
             <p className="text-xs text-[#686868] font-light leading-relaxed">
-              Consign high-value assets directly to vetted private buyers under binding confidentiality agreements, avoiding public hammer price exposure.
+              Private introductions between consignors and prospective buyers under mutual non-disclosure agreements, avoiding public auction exposure.
             </p>
           </div>
 
           <div className="min-w-0 p-6 sm:p-8 bg-[#F7F5F0] border border-[#E5E5EA] space-y-3">
-            <span className="text-xs font-serif text-[#A68A55] font-semibold">03 / SETTLEMENT</span>
-            <h2 className="text-xl font-serif text-[#111111] darbaar-balance">Regulated Escrow Liaison</h2>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-serif text-[#A68A55] font-semibold">03 / SETTLEMENT</span>
+              <span className="px-2 py-0.5 text-[9px] uppercase tracking-wider bg-white border border-[#E5E5EA] text-[#263A31]">
+                Partner-Enabled
+              </span>
+            </div>
+            <h2 className="text-xl font-serif text-[#111111] darbaar-balance">Settlement Coordination</h2>
             <p className="text-xs text-[#686868] font-light leading-relaxed">
-              Coordinating title transfer and escrow settlements with accredited third-party Swiss and UK trust entities.
+              {ESCROW_SETTLEMENT_DISCLOSURE}
             </p>
           </div>
         </div>
@@ -57,7 +73,7 @@ export default function PrivateSalesPage() {
             Initiate a Confidential Sourcing or Consignment Mandate
           </h2>
           <p className="text-xs sm:text-sm text-[#686868] font-light max-w-xl mx-auto">
-            Our Senior Private Treaty Advisors are available across our Geneva, London, New York, and Singapore private corridors.
+            Advisory consultations are handled remotely or coordinated by advance appointment in planned expansion markets (Geneva, London, New York, Singapore, Mumbai, and Dubai).
           </p>
           <button
             type="button"

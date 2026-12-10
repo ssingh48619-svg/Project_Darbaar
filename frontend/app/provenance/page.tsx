@@ -15,6 +15,7 @@ import { useDarbaar } from "@/features/context/DarbaarContext";
 import { ArchivalDossierModal } from "@/components/ArchivalDossierModal";
 import { CuratedAsset } from "@/lib/types";
 import { MagneticButton, Reveal } from "@/components/motion";
+import { VERIFICATION_STAGE_DEFINITIONS } from "@/lib/disclosures";
 
 const SAMPLE_DOSSIER_SPECIMEN: CuratedAsset = {
   id: "sample-dossier-01",
@@ -28,7 +29,8 @@ const SAMPLE_DOSSIER_SPECIMEN: CuratedAsset = {
   dimensionsOrSpecs: "Mineral pigments & burnished gold on layered wasli paper, 31 × 23 cm",
   conditionSummary: "Sample record illustrating how pigment, paper, and border integrity are logged.",
   provenanceSummary: "Illustrative three-generation provenance chain format for demonstration.",
-  provenanceStatus: "Archival Verified",
+  provenanceStatus: "Pending Verification",
+  verificationStatus: "Seller Documentation",
   valuationMinUSD: 120000,
   valuationMaxUSD: 165000,
   isFeatured: false,
@@ -42,13 +44,13 @@ const SAMPLE_DOSSIER_SPECIMEN: CuratedAsset = {
     "This demonstration entry illustrates our standard documentation format before private inspection.",
   specimenDetails: {
     conditionScorecard: {
-      overallGrade: "Sample Grade I — Archive Format",
+      overallGrade: "Sample Archive Format (Demo)",
       preservationScore: 94,
       caseOrSupport: "Multi-layered wasli intact; original cinnabar-red margin preserved without modern trim.",
       dialOrSurface: "Mineral lapis and gold leaf legible; minor aged craquelure consistent with 18th-century binding.",
       movementOrStructure: "Reverse Devanagari court inventory inscription translated and photographed under raking light.",
       originalityRating: "Illustrative Sample Record (Demo)",
-      inspectionLocation: "Mumbai / Geneva Conservation Desk (Sample)",
+      inspectionLocation: "Independent Specialist Desk (Sample)",
     },
     provenanceTimeline: [
       {
@@ -60,7 +62,7 @@ const SAMPLE_DOSSIER_SPECIMEN: CuratedAsset = {
       },
       {
         year: "1968",
-        location: "Private Family Collection, London (Illustrative)",
+        location: "Private Family Collection (Illustrative)",
         description: "Catalogued in private estate ledger with dated customs clearance manifest.",
         documentationType: "Estate Ledger & Export Manifest",
         isVerified: true,
@@ -150,6 +152,33 @@ export default function ProvenancePage() {
               >
                 <CheckCircle2 className="w-4 h-4 text-[#263A31] flex-shrink-0 mt-0.5" />
                 <span className="text-xs text-[#111111] font-light">{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Clear Verification Stage Transparency */}
+        <div className="space-y-6 border-t border-[#E5E5EA] pt-16">
+          <div className="max-w-3xl space-y-2">
+            <span className="text-[10px] uppercase tracking-[0.25em] text-[#8C7243] font-semibold block">
+              Verification Transparency
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-serif text-[#111111]">
+              How Verification Statuses Are Distinguished
+            </h2>
+            <p className="text-xs sm:text-sm text-[#5A5A5A] font-light leading-relaxed max-w-[65ch]">
+              Uploading photographs or seller statements never marks an asset as verified. Verified badges are shown only when an authorized independent assessment or archival confirmation is recorded.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {VERIFICATION_STAGE_DEFINITIONS.map((item) => (
+              <div key={item.stage} className="p-4 bg-[#F7F5F0] border border-[#E5E5EA] space-y-1.5">
+                <h3 className="text-xs font-serif font-semibold text-[#111111] uppercase tracking-wider">
+                  {item.stage}
+                </h3>
+                <p className="text-xs text-[#686868] font-light leading-relaxed">
+                  {item.description}
+                </p>
               </div>
             ))}
           </div>

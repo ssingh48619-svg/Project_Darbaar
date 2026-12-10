@@ -1,13 +1,26 @@
 import dotenv from "dotenv";
 dotenv.config();
 
-import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import { connectDatabase } from "../config/database";
 import { User } from "../models/User";
 
 async function upsertMaster() {
-  console.log("[DARBAAR] Upserting Master Superadmin Account...");
+  const masterEmail = process.env.MASTER_ADMIN_EMAIL?.trim().toLowerCase();
+  const masterPassword = process.env.MASTER_ADMIN_PASSWORD?.trim();
+
+  if (!masterEmail || !masterPassword) {
+    console.error(
+      "[DARBAAR] Missing MASTER_ADMIN_EMAIL or MASTER_ADMIN_PASSWORD environment variables. Refusing default credentials."
+    );
+    process.exit(1);
+  }
+
+  if (masterPassword.length < 12) {
+    console.error("[DARBAAR] MASTER_ADMIN_PASSWORD must be at least 12 characters.");
+    process.exit(1);
+  }
+
   const isConnected = await connectDatabase();
   if (!isConnected) {
     console.error("[DARBAAR] Cannot connect to MongoDB Atlas.");
@@ -15,48 +28,34 @@ async function upsertMaster() {
   }
 
   try {
-    const salt = await bcrypt.genSalt(10);
-    const passwordHash = await bcrypt.hash("1234@Darbaar", salt);
+    const salt = await bcrypt.genSalt(12);
+    const passwordHash = await bcrypt.hash(masterPassword, salt);
 
-    // Upsert primary owner/directorate account
-    const masterEmail = "darbaar3001@gmail.com";
     let user = await User.findOne({ email: masterEmail });
 
     if (user) {
       user.passwordHash = passwordHash;
       user.role = "admin";
       user.isKycVerified = true;
-      user.fullName = "DARBAAR Directorate (Master)";
+      user.isEmailVerified = true;
+      user.passwordChangedAt = new Date();
       await user.save();
-      console.log(`[DARBAAR] Existing master account updated: ${masterEmail}`);
+      console.log(`[DARBAAR] Existing master account updated cleanly for ${masterEmail}.`);
     } else {
-      user = await User.create({
-        fullName: "DARBAAR Directorate (Master)",
+      await User.create({
+        fullName: process.env.MASTER_ADMIN_NAME?.trim() || "DARBAAR Administrator",
         email: masterEmail,
         passwordHash,
         role: "admin",
         isKycVerified: true,
+        isEmailVerified: true,
+        passwordChangedAt: new Date(),
         preferredCurrency: "INR",
         preferredSalon: "Mumbai",
-        phone: "+91 98765 00000",
       });
-      console.log(`[DARBAAR] Created new master superadmin account: ${masterEmail}`);
+      console.log(`[DARBAAR] Master administrator provisioned for ${masterEmail}.`);
     }
 
-    // Also sync admin@darbaar.luxury with same password for backward compatibility
-    const legacyAdmin = await User.findOne({ email: "admin@darbaar.luxury" });
-    if (legacyAdmin) {
-      legacyAdmin.passwordHash = passwordHash;
-      legacyAdmin.role = "admin";
-      legacyAdmin.isKycVerified = true;
-      await legacyAdmin.save();
-      console.log("[DARBAAR] Synced legacy admin@darbaar.luxury account.");
-    }
-
-    console.log("[DARBAAR] Master account setup verified!");
-    console.log("Credentials:");
-    console.log(`Email: ${masterEmail}`);
-    console.log("Password hash stored safely in MongoDB Atlas.");
     process.exit(0);
   } catch (err: any) {
     console.error("[DARBAAR] Upsert failed:", err.message);
@@ -65,4 +64,3 @@ async function upsertMaster() {
 }
 
 upsertMaster();
-

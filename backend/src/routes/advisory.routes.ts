@@ -4,20 +4,16 @@ import {
   getMyAdvisoryRequests,
   getAllAdvisoryRequests,
 } from "../controllers/advisory.controller";
-import { authenticate, authorize } from "../middleware/auth";
+import { authenticate, authorize, optionalAuthenticate } from "../middleware/auth";
 import { validate } from "../middleware/validate";
+import { createEnquiryRateLimiter } from "../middleware/rateLimit";
 import { CreateAdvisorySchema } from "../validators/advisory.validator";
 
 const router = Router();
+const advisoryLimiter = createEnquiryRateLimiter();
 
-// Submit advisory request
-router.post("/", validate(CreateAdvisorySchema), createAdvisoryRequest);
-
-// Client's mandates
+router.post("/", advisoryLimiter, optionalAuthenticate, validate(CreateAdvisorySchema), createAdvisoryRequest);
 router.get("/my", authenticate, getMyAdvisoryRequests);
-
-// Admin oversight
 router.get("/", authenticate, authorize("admin", "advisor"), getAllAdvisoryRequests);
 
 export default router;
-

@@ -29,10 +29,13 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  // OTP flow for unverified accounts
-  const [step, setStep] = useState<"login" | "otp">("login");
+  // OTP & password recovery flow
+  const [step, setStep] = useState<"login" | "otp" | "forgot" | "reset">("login");
   const [otp, setOtp] = useState("");
   const [otpEmail, setOtpEmail] = useState("");
+  const [resetEmail, setResetEmail] = useState("");
+  const [resetToken, setResetToken] = useState("");
+  const [newPassword, setNewPassword] = useState("");
   const [resendCountdown, setResendCountdown] = useState(0);
   const [resending, setResending] = useState(false);
   const [resendMessage, setResendMessage] = useState("");
@@ -49,6 +52,18 @@ export default function LoginPage() {
       return () => clearTimeout(timer);
     }
   }, [resendCountdown]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const tok = params.get("resetToken");
+    const em = params.get("email");
+    if (tok && em) {
+      setResetToken(tok);
+      setResetEmail(em);
+      setStep("reset");
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -154,6 +169,74 @@ export default function LoginPage() {
     }
   };
 
+  const handleForgotPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setResendMessage("");
+
+    const targetEmail = (resetEmail || email).trim().toLowerCase();
+    if (!targetEmail) {
+      setError("Please enter your registered email address.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const res = await darbaarApi.auth.forgotPassword({ email: targetEmail });
+      setResetEmail(targetEmail);
+      setResendMessage(
+        res.message || "If an account matches this email, a reset token has been dispatched."
+      );
+      setStep("reset");
+    } catch (err: any) {
+      setError(err.message || "Unable to initiate password reset right now.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResetPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setResendMessage("");
+
+    if (!resetEmail.trim() || !resetToken.trim()) {
+      setError("Please provide your email address and reset token.");
+      return;
+    }
+    if (
+      newPassword.length < 12 ||
+      !/[A-Z]/.test(newPassword) ||
+      !/[a-z]/.test(newPassword) ||
+      !/[0-9]/.test(newPassword) ||
+      !/[^A-Za-z0-9]/.test(newPassword)
+    ) {
+      setError(
+        "New password must be at least 12 characters with uppercase, lowercase, numeric, and special characters."
+      );
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const res = await darbaarApi.auth.resetPassword({
+        email: resetEmail.trim().toLowerCase(),
+        token: resetToken.trim(),
+        password: newPassword,
+      });
+      setResendMessage(res.message || "Password updated. You may now sign in.");
+      setEmail(resetEmail.trim().toLowerCase());
+      setPassword("");
+      setResetToken("");
+      setNewPassword("");
+      setStep("login");
+    } catch (err: any) {
+      setError(err.message || "Password reset failed. The token may be invalid or expired.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleResendOtp = async () => {
     if (resendCountdown > 0 || resending) return;
     try {
@@ -244,7 +327,98 @@ export default function LoginPage() {
           </div>
         )}
 
-        {step === "otp" ? (
+        {step === "forgot" ? (
+          <form onSubmit={handleForgotPassword} className="space-y-4">
+            <div className="space-y-1.5">
+              <label htmlFor="forgot-email" className="text-xs font-semibold text-[#111111] block">
+                Registered Email Address *
+              </label>
+              <input
+                id="forgot-email"
+                type="email"
+                required
+                value={resetEmail}
+                onChange={(e) => setResetEmail(e.target.value)}
+                placeholder="collector@darbaar.luxury"
+                className="w-full min-h-[44px] px-3 py-2 text-base sm:text-sm border border-[#E5E5EA] bg-white text-[#111111] rounded-xs focus:outline-none focus:border-[#A68A55]"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full min-h-[46px] py-3.5 bg-[#263A31] text-white hover:bg-[#1B2A23] font-medium text-xs uppercase tracking-[0.2em] transition-all disabled:opacity-50"
+            >
+              {loading ? "Dispatching Reset Instructions..." : "Send Password Reset Token"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setStep("login");
+                setError("");
+                setResendMessage("");
+              }}
+              className="w-full min-h-[44px] text-xs text-[#263A31] hover:underline flex items-center justify-center space-x-1"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to Sign In</span>
+            </button>
+          </form>
+        ) : step === "reset" ? (
+          <form onSubmit={handleResetPassword} className="space-y-4">
+            <div className="space-y-1.5">
+              <label htmlFor="reset-token" className="text-xs font-semibold text-[#111111] block">
+                Single-Use Reset Token *
+              </label>
+              <input
+                id="reset-token"
+                type="text"
+                required
+                value={resetToken}
+                onChange={(e) => setResetToken(e.target.value)}
+                placeholder="Paste reset token from your email"
+                className="w-full min-h-[44px] px-3 py-2 text-xs font-mono border border-[#E5E5EA] bg-white text-[#111111] rounded-xs focus:outline-none focus:border-[#A68A55]"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor="reset-new-password" className="text-xs font-semibold text-[#111111] block">
+                New Password (12+ chars, mixed case, number, symbol) *
+              </label>
+              <input
+                id="reset-new-password"
+                type="password"
+                required
+                minLength={12}
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="Create a strong new password"
+                className="w-full min-h-[44px] px-3 py-2 text-base sm:text-sm border border-[#E5E5EA] bg-white text-[#111111] rounded-xs focus:outline-none focus:border-[#A68A55]"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full min-h-[46px] py-3.5 bg-[#263A31] text-white hover:bg-[#1B2A23] font-medium text-xs uppercase tracking-[0.2em] transition-all disabled:opacity-50"
+            >
+              {loading ? "Updating Password..." : "Reset Password & Sign In"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setStep("login");
+                setError("");
+              }}
+              className="w-full min-h-[44px] text-xs text-[#263A31] hover:underline flex items-center justify-center space-x-1"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to Sign In</span>
+            </button>
+          </form>
+        ) : step === "otp" ? (
           /* UNVERIFIED EMAIL OTP SCREEN */
           <div className="space-y-4">
             <div className="bg-[#F7F5F0] border border-[#E5E5EA] p-3.5 text-center rounded-xs space-y-1">
@@ -348,9 +522,23 @@ export default function LoginPage() {
 
             {/* Password Field */}
             <div className="space-y-1.5">
-              <label htmlFor="login-password" className="text-xs font-semibold text-[#111111] block">
-                Password *
-              </label>
+              <div className="flex items-center justify-between">
+                <label htmlFor="login-password" className="text-xs font-semibold text-[#111111] block">
+                  Password *
+                </label>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setResetEmail(email.trim().toLowerCase());
+                    setError("");
+                    setResendMessage("");
+                    setStep("forgot");
+                  }}
+                  className="text-[11px] font-medium text-[#A68A55] hover:text-[#263A31] hover:underline"
+                >
+                  Forgot Password?
+                </button>
+              </div>
               <div className="flex items-center border border-[#E5E5EA] bg-white rounded-xs focus-within:border-[#A68A55] px-3 min-h-[44px] gap-3 transition-colors shadow-2xs">
                 <Lock className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
                 <input

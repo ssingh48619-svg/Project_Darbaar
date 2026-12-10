@@ -66,7 +66,7 @@ export default function FineArtPage() {
               className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif font-normal leading-tight darbaar-balance"
             />
             <p className="text-sm sm:text-base text-[#EAE5DC]/80 font-light leading-relaxed max-w-[65ch]">
-              Curating authenticated Indian miniature paintings, Mughal miniature paintings, and Rajasthani miniature paintings alongside traditional Indian art and modernist masterworks. DARBAAR coordinates confidential acquisition, archival provenance tracing, and museum-grade condition reports for discerning private collectors and institutions.
+              Private acquisition advisory for Indian miniature paintings, Mughal miniature paintings, and Rajasthani miniature paintings alongside traditional Indian art and modernist masterworks. DARBAAR coordinates confidential enquiries, provenance documentation review, and third-party condition assessments.
             </p>
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function FineArtPage() {
                       <span className="text-[#686868] font-light">{t.focus}</span>
                     </div>
                     <div>
-                      <strong className="text-[#111111] font-medium">Authentication Protocol:</strong>{" "}
+                      <strong className="text-[#111111] font-medium">Evaluation Focus (Partner-Enabled):</strong>{" "}
                       <span className="text-[#686868] font-light">{t.standards}</span>
                     </div>
                   </div>

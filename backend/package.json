@@ -9,9 +9,10 @@
     "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
     "add:product": "node scripts/add-product.js",
     "seed": "ts-node src/utils/seed.ts",
+    "seed:demo": "ts-node src/utils/seedDemo.ts",
     "test:credentials": "ts-node src/utils/test-credentials.ts",
     "lint": "eslint . --ext .ts",
-    "test": "echo \"Running test suite...\" && exit 0"
+    "test": "node -r ts-node/register/transpile-only --test tests/security.test.ts tests/marketplace.test.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

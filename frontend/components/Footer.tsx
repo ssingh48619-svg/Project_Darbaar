@@ -7,6 +7,7 @@ import { ShieldCheck, Mail, Globe, ArrowUpRight } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
 import { DarbaarCrest } from "@/components/DarbaarCrest";
 import { MagneticButton } from "@/components/motion";
+import { ESCROW_SETTLEMENT_DISCLOSURE } from "@/lib/disclosures";
 import {
   DARBAAR_EASE,
   DARBAAR_REDUCED_DURATION,
@@ -111,7 +112,7 @@ export function Footer() {
               Private Client Advisory Desk
             </p>
             <p className="text-sm text-[#EAE5DC]/85 font-light max-w-xl">
-              Discreet acquisitions, museum-standard condition assessments, and international provenance documentation for private collectors.
+              Private acquisition advisory, consignment coordination, and documented provenance review for discerning collectors.
             </p>
           </div>
           <MagneticButton className="w-full md:w-auto">
@@ -249,21 +250,26 @@ export function Footer() {
               </li>
               <li data-footer-link="">
                 <Link href="/terms" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
-                  Terms of Private Treaty
+                  Terms, Buyer &amp; Seller Policies
+                </Link>
+              </li>
+              <li data-footer-link="">
+                <Link href="/cookies" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                  Cookie &amp; Storage Policy
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Global Appointment Salons & Compliance Disclosure */}
+        {/* Planned Markets & Compliance Disclosure */}
         <div className="mt-12 sm:mt-16 pt-8 border-t border-white/10 text-[11px] text-[#EAE5DC]/75 space-y-4 leading-relaxed font-light">
           <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[#C4AC79]">
               <Globe className="w-3.5 h-3.5 flex-shrink-0" />
-              <span className="uppercase tracking-widest text-[10px]">Planned Corridors:</span>
+              <span className="uppercase tracking-widest text-[10px]">Planned Expansion Markets (By Appointment):</span>
               <span className="text-white/85 break-words">
-                London • Geneva • New York • Singapore • Mumbai • Dubai
+                Mumbai • Geneva • London • New York • Singapore • Dubai
               </span>
             </div>
             <div className="flex items-center text-[11px]">
@@ -277,16 +283,18 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Essential Legal Transparency Notice */}
-          <div className="bg-[#1B2A23]/50 p-4 rounded border border-[#263A31] text-[10px] text-[#EAE5DC]/80">
+          {/* Essential Regulatory, Settlement & Demonstration Notice */}
+          <div className="bg-[#1B2A23]/50 p-4 rounded border border-[#263A31] text-[10px] text-[#EAE5DC]/80 space-y-1.5">
             <p>
-              <strong className="text-[#C4AC79]">Regulatory &amp; Demonstration Notice:</strong> DARBAAR operates as a specialized luxury advisory and private treaty intermediary. DARBAAR does not provide banking, escrow, deposit-taking, or custodial financial services. All asset records marked with demonstration markers are curated illustrative catalogue entries for technical and presentation demonstration. Regional salon mentions represent planned client appointment corridors and advisory liaisons. Independent inspection reports and authentication dossiers are coordinated through accredited external specialists and laboratories.
+              <strong className="text-[#C4AC79]">Regulatory &amp; Demonstration Notice:</strong> DARBAAR operates as a private luxury advisory and intermediary platform. DARBAAR does not operate a banking, custodial, deposit-taking, or regulated escrow service.{" "}
+              {ESCROW_SETTLEMENT_DISCLOSURE}{" "}
+              Records labeled &ldquo;Demonstration&rdquo; or &ldquo;Sample&rdquo; are illustrative presentations only and not inventory for sale. Listed international cities denote planned expansion markets where in-person viewings are partner-coordinated by prior confirmation, not permanent DARBAAR-operated facilities. Independent assessments are performed by external specialists when engaged.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 text-[10px] text-[#EAE5DC]/65 text-center sm:text-left">
             <p>© 2026 DARBAAR. All rights reserved.</p>
-            <p className="tracking-widest uppercase">London • Geneva • New York • Singapore</p>
+            <p className="tracking-wider uppercase">Where Heritage Meets Rarity</p>
           </div>
         </div>
       </div>

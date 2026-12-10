@@ -75,7 +75,7 @@ export default function ClientDashboardPage() {
           <div className="space-y-1">
             <div className="flex items-center space-x-2 text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#C4AC79]">
               <Shield className="w-3.5 h-3.5 flex-shrink-0" />
-              <span>DARBAAR Private Client Vault • Authenticated Corridor</span>
+              <span>DARBAAR Private Client Portal</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-serif text-white">
               Private Collection & Advisory Desk
@@ -149,9 +149,9 @@ export default function ClientDashboardPage() {
                   Catalogued Heirlooms
                 </span>
                 <p className="text-2xl font-serif font-semibold text-[#111111]">
-                  {clientCollection.length.toString().padStart(2, "0")} Specimens
+                  {clientCollection.length.toString().padStart(2, "0")} Items
                 </p>
-                <p className="text-[11px] text-[#686868]">Geneva & London Freeports</p>
+                <p className="text-[11px] text-[#686868]">Digital Collection Registry</p>
               </div>
 
               <div className="bg-white p-6 border border-[#E5E5EA] space-y-2">
@@ -161,17 +161,17 @@ export default function ClientDashboardPage() {
                 <p className="text-2xl font-serif font-semibold text-[#111111]">
                   {userEnquiries.length.toString().padStart(2, "0")} Active
                 </p>
-                <p className="text-[11px] text-[#686868]">Private Sourcing & Inquiries</p>
+                <p className="text-[11px] text-[#686868]">Private Sourcing &amp; Enquiries</p>
               </div>
 
               <div className="bg-white p-6 border border-[#E5E5EA] space-y-2">
                 <span className="text-[10px] uppercase tracking-wider text-[#686868] block">
-                  Archival Condition Dossiers
+                  Verification Dossiers
                 </span>
-                <p className="text-2xl font-serif font-semibold text-[#111111]">
-                  00 Certified
+                <p className="text-sm font-serif font-semibold text-[#111111]">
+                  Not Yet Established
                 </p>
-                <p className="text-[11px] text-[#263A31] font-medium">Encrypted Vault Storage</p>
+                <p className="text-[11px] text-[#263A31] font-medium">Awaiting Authorized Records</p>
               </div>
             </div>
 
@@ -182,10 +182,10 @@ export default function ClientDashboardPage() {
               </div>
               <div className="space-y-1">
                 <h2 className="text-lg font-serif text-[#111111]">
-                  Vault Collection Ledger
+                  Collection Ledger
                 </h2>
                 <p className="text-xs text-[#686868] max-w-md mx-auto leading-relaxed">
-                  Your private collection ledger is currently empty. Authenticated acquisitions and museum accession records will appear here upon transfer of custody.
+                  Your private collection ledger is currently empty. Completed acquisitions and documented ownership records will appear here once recorded.
                 </p>
               </div>
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
@@ -211,7 +211,7 @@ export default function ClientDashboardPage() {
           <div className="bg-white p-8 border border-[#E5E5EA] text-center space-y-4">
             <h2 className="text-xl font-serif text-[#111111]">Registered Collection Assets</h2>
             <p className="text-xs text-[#686868] max-w-md mx-auto">
-              No authenticated specimens currently held in your private vault. Once an acquisition mandate clears laboratory spectrometry and archival settlement, its ledger record will appear here.
+              No assets are currently recorded in your private ledger. Once an acquisition concludes and documentation is attached, its entry will appear here.
             </p>
             <div className="pt-2">
               <button
@@ -280,7 +280,7 @@ export default function ClientDashboardPage() {
                         {m.assetTitle || m.inquiryType || "Confidential Advisory Mandate"}
                       </h3>
                       <p className="text-xs text-[#686868]">
-                        Salon: {m.preferredSalon || "Geneva / Mumbai"} • Date: {new Date(m.createdAt || Date.now()).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+                        Preferred City: {m.preferredSalon || "Unspecified"} • Date: {new Date(m.createdAt || Date.now()).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                       </p>
                     </div>
                     <span className="text-xs px-3 py-1 bg-white border border-[#E5E5EA] text-[#263A31] font-medium self-start sm:self-auto uppercase tracking-wider text-[10px]">
@@ -295,9 +295,9 @@ export default function ClientDashboardPage() {
 
         {activeTab === "documents" && (
           <div className="bg-white p-8 border border-[#E5E5EA] text-center space-y-4">
-            <h2 className="text-xl font-serif text-[#111111]">Certified Archival Documents & Reports</h2>
+            <h2 className="text-xl font-serif text-[#111111]">Documentation &amp; Specialist Reports</h2>
             <p className="text-xs text-[#686868] max-w-md mx-auto">
-              Certified provenance certificates, laboratory spectrometry reports, and Swiss freeport storage receipts will be issued directly to your account upon verified specimen acquisition.
+              Verification status: Not yet established. Seller submissions, third-party inspection reports, and archive extracts attached to your enquiries or assets will appear here when recorded.
             </p>
             <div className="pt-2">
               <button

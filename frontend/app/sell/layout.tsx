@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const PAGE_TITLE = "Private Consignment & Valuation | DARBAAR";
 const PAGE_DESCRIPTION =
-  "Consign rare fine art, vintage timepieces, and heritage collectibles privately with confidential appraisal, specialist intake, and third-party escrow.";
+  "Consign fine art, vintage timepieces, and heritage collectibles privately with confidential documentation review and third-party settlement coordination.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },

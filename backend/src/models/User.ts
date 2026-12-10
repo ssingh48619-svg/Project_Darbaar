@@ -15,12 +15,30 @@ export interface IUser extends Document {
   isKycVerified: boolean;
   kycDocuments: string[];
   isEmailVerified: boolean;
-  emailVerificationOtp?: string;
+  emailVerificationOtpHash?: string;
   emailVerificationOtpExpires?: Date;
+  emailVerificationAttempts: number;
+  lastOtpSentAt?: Date;
+  passwordResetTokenHash?: string;
+  passwordResetExpires?: Date;
+  passwordChangedAt?: Date;
   createdAt: Date;
   updatedAt: Date;
   comparePassword(candidatePassword: string): Promise<boolean>;
 }
+
+const stripSensitiveFields = (_doc: any, ret: any) => {
+  delete ret.passwordHash;
+  delete ret.password;
+  delete ret.emailVerificationOtpHash;
+  delete ret.emailVerificationOtp;
+  delete ret.emailVerificationOtpExpires;
+  delete ret.emailVerificationAttempts;
+  delete ret.passwordResetTokenHash;
+  delete ret.passwordResetExpires;
+  delete ret.__v;
+  return ret;
+};
 
 const UserSchema = new Schema<IUser>(
   {
@@ -76,13 +94,33 @@ const UserSchema = new Schema<IUser>(
       default: false,
       index: true,
     },
-    emailVerificationOtp: {
+    emailVerificationOtpHash: {
       type: String,
       select: false,
     },
     emailVerificationOtpExpires: {
       type: Date,
       select: false,
+    },
+    emailVerificationAttempts: {
+      type: Number,
+      default: 0,
+      select: false,
+    },
+    lastOtpSentAt: {
+      type: Date,
+      select: false,
+    },
+    passwordResetTokenHash: {
+      type: String,
+      select: false,
+    },
+    passwordResetExpires: {
+      type: Date,
+      select: false,
+    },
+    passwordChangedAt: {
+      type: Date,
     },
     kycDocuments: [
       {
@@ -92,10 +130,11 @@ const UserSchema = new Schema<IUser>(
   },
   {
     timestamps: true,
+    toJSON: { transform: stripSensitiveFields },
+    toObject: { transform: stripSensitiveFields },
   }
 );
 
-// Method to verify password
 UserSchema.methods.comparePassword = async function (
   candidatePassword: string
 ): Promise<boolean> {
@@ -104,4 +143,3 @@ UserSchema.methods.comparePassword = async function (
 
 export const User: Model<IUser> =
   mongoose.models.User || mongoose.model<IUser>("User", UserSchema);
-

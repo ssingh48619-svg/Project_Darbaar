@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-const PAGE_TITLE = "Terms of Private Treaty | DARBAAR";
+const PAGE_TITLE = "Terms, Buyer & Seller Policies | DARBAAR";
 const PAGE_DESCRIPTION =
-  "Review DARBAAR's terms of advisory, independent condition report disclosures, demonstration notices, escrow coordination, and governing contract law.";
+  "Review DARBAAR's terms of advisory, buyer terms, consignment agreement, cancellation policy, and third-party settlement disclosures.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },

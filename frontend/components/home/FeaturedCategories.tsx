@@ -39,19 +39,19 @@ export function FeaturedCategories() {
       title: "Rare Timepieces",
       subtitle: "Haute Horlogerie & Historic Complications",
       description:
-        "Patek Philippe, F.P. Journe, Audemars Piguet, and historically significant neo-vintage complications preserved in unpolished condition.",
+        "Patek Philippe, F.P. Journe, Audemars Piguet, and historically significant neo-vintage complications evaluated for originality and condition.",
       image: "/images/editorial/watch-mechanical-2.jpg",
       link: "/timepieces",
-      itemCount: "Geneva Vault Council",
+      itemCount: "Horology Advisory",
     },
     {
       title: "Heritage Collectibles",
-      subtitle: "Palace Toshakhana Antiquities & Royal Regalia",
+      subtitle: "Court Antiquities & Ceremonial Regalia",
       description:
-        "Museum-standard wootz steel blades, carved nephrite jade hilts, royal gemstones, and priceless ceremonial relics preserved across centuries.",
+        "Historic crucible wootz steel blades, carved nephrite jade hilts, royal jewels, and ceremonial heritage objects preserved across generations.",
       image: "/images/museum/khanjar-dagger.jpg",
       link: "/collectibles",
-      itemCount: "Royal Toshakhana",
+      itemCount: "Heritage & Regalia",
     },
   ];
 

@@ -1,7 +1,20 @@
 import mongoose, { Document, Schema, Model } from "mongoose";
 
 export type AssetCategoryType = "fine-art" | "timepieces" | "collectibles" | "private-sales";
-export type ProvenanceStatusType = "Documented" | "Private Estate" | "Archival Verified" | "Palace Heritage";
+export type ProvenanceStatusType =
+  | "Documented"
+  | "Private Estate"
+  | "Archival Verified"
+  | "Palace Heritage"
+  | "Pending Verification";
+export type VerificationStatusType =
+  | "Seller Documentation"
+  | "Preliminary Review"
+  | "Third-Party Assessment"
+  | "Independent Authentication"
+  | "Verified Provenance"
+  | "Pending Verification"
+  | "Not Yet Established";
 
 export interface IProvenanceEvent {
   year: string;
@@ -33,6 +46,7 @@ export interface IAsset extends Document {
   conditionSummary: string;
   provenanceSummary: string;
   provenanceStatus: ProvenanceStatusType;
+  verificationStatus: VerificationStatusType;
   valuationMinUSD: number;
   valuationMaxUSD: number;
   isFeatured: boolean;
@@ -110,8 +124,22 @@ const AssetSchema = new Schema<IAsset>(
     },
     provenanceStatus: {
       type: String,
-      enum: ["Documented", "Private Estate", "Archival Verified", "Palace Heritage"],
-      default: "Documented",
+      enum: ["Documented", "Private Estate", "Archival Verified", "Palace Heritage", "Pending Verification"],
+      default: "Pending Verification",
+      index: true,
+    },
+    verificationStatus: {
+      type: String,
+      enum: [
+        "Seller Documentation",
+        "Preliminary Review",
+        "Third-Party Assessment",
+        "Independent Authentication",
+        "Verified Provenance",
+        "Pending Verification",
+        "Not Yet Established",
+      ],
+      default: "Not Yet Established",
       index: true,
     },
     valuationMinUSD: {
@@ -169,12 +197,12 @@ const AssetSchema = new Schema<IAsset>(
           location: { type: String, required: true },
           description: { type: String, required: true },
           documentationType: { type: String, required: true },
-          isVerified: { type: Boolean, default: true },
+          isVerified: { type: Boolean, default: false },
         },
       ],
-      independentInspector: { type: String, required: true },
-      inspectionDate: { type: String, required: true },
-      dossierReference: { type: String, required: true },
+      independentInspector: { type: String, default: "Not yet established" },
+      inspectionDate: { type: String, default: "Pending" },
+      dossierReference: { type: String, default: "Pending" },
       availableReports: [{ type: String }],
     },
     createdBy: {
@@ -186,6 +214,10 @@ const AssetSchema = new Schema<IAsset>(
     timestamps: true,
   }
 );
+
+AssetSchema.index({ isDemonstration: 1, category: 1, createdAt: -1 });
+AssetSchema.index({ verificationStatus: 1, category: 1 });
+AssetSchema.index({ valuationMinUSD: 1, valuationMaxUSD: 1 });
 
 export const Asset: Model<IAsset> =
   mongoose.models.Asset || mongoose.model<IAsset>("Asset", AssetSchema);

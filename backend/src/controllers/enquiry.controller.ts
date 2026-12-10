@@ -2,7 +2,7 @@ import { Response } from "express";
 import mongoose from "mongoose";
 import { Enquiry } from "../models/Enquiry";
 import { AuthenticatedRequest } from "../middleware/auth";
-import { AuditLog } from "../models/AuditLog";
+import { logAuditEvent } from "../services/audit.service";
 import { emailService } from "../services/email.service";
 
 export async function createEnquiry(req: AuthenticatedRequest, res: Response): Promise<void> {
@@ -38,21 +38,24 @@ export async function createEnquiry(req: AuthenticatedRequest, res: Response): P
       status: "pending",
     });
 
-    try {
-      await AuditLog.create({
-        userId: req.user?._id,
-        action: "ENQUIRY_CREATED",
-        resource: "Enquiry",
-        resourceId: newEnquiry._id.toString(),
-        details: { assetTitle, email, salon: newEnquiry.preferredSalon },
-      });
-    } catch {
-      // Non-blocking
-    }
-
     const refNum = newEnquiry._id.toString().slice(-8).toUpperCase();
 
-    // Trigger instant email alert to Directorate (darbaar3001@gmail.com)
+    await logAuditEvent({
+      userId: req.user?._id,
+      action: "ENQUIRY_CREATED",
+      entityType: "Enquiry",
+      entityId: newEnquiry._id.toString(),
+      ipAddress: req.ip,
+      userAgent: req.get("user-agent"),
+      changes: {
+        assetTitle: newEnquiry.assetTitle,
+        preferredSalon: newEnquiry.preferredSalon,
+        inquiryType: newEnquiry.inquiryType,
+        referenceNumber: refNum,
+      },
+    });
+
+    // Trigger notification email to Directorate when SMTP is configured
     emailService
       .notifyNewEnquiry({
         fullName,
@@ -82,13 +85,14 @@ export async function createEnquiry(req: AuthenticatedRequest, res: Response): P
       message: "Confidential inquiry submitted. A DARBAAR Senior Specialist will contact you discreetly.",
       enquiry: {
         id: newEnquiry._id,
-        referenceNumber: newEnquiry._id.toString().slice(-8).toUpperCase(),
+        referenceNumber: refNum,
         inquiryType: newEnquiry.inquiryType,
         status: newEnquiry.status,
         createdAt: newEnquiry.createdAt,
       },
     });
   } catch (err: any) {
+    console.error("[Enquiry Create Error]", err?.message || err);
     res.status(500).json({
       success: false,
       error: "Unable to lodge confidential inquiry at this time.",
@@ -126,10 +130,10 @@ export async function getMyEnquiries(req: AuthenticatedRequest, res: Response): 
 export async function getAllEnquiries(req: AuthenticatedRequest, res: Response): Promise<void> {
   try {
     const { status, salon } = req.query;
-    const filter: any = {};
+    const filter: Record<string, unknown> = {};
 
-    if (status) filter.status = status;
-    if (salon) filter.preferredSalon = salon;
+    if (typeof status === "string" && status.trim()) filter.status = status.trim();
+    if (typeof salon === "string" && salon.trim()) filter.preferredSalon = salon.trim();
 
     const enquiries = await Enquiry.find(filter)
       .populate("userId", "fullName email")
@@ -152,22 +156,37 @@ export async function getAllEnquiries(req: AuthenticatedRequest, res: Response):
 
 export async function updateEnquiryStatus(req: AuthenticatedRequest, res: Response): Promise<void> {
   try {
-    const { id } = req.params;
+    const id = String(req.params.id || "").trim();
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      res.status(400).json({ success: false, error: "Invalid enquiry identifier." });
+      return;
+    }
+
     const { status, internalNotes } = req.body;
+    const updateData: Record<string, unknown> = {};
+    if (status !== undefined) updateData.status = status;
+    if (internalNotes !== undefined) updateData.internalNotes = internalNotes;
 
     const enquiry = await Enquiry.findByIdAndUpdate(
       id,
-      {
-        ...(status && { status }),
-        ...(internalNotes && { internalNotes }),
-      },
-      { new: true }
+      { $set: updateData },
+      { new: true, runValidators: true }
     );
 
     if (!enquiry) {
       res.status(404).json({ success: false, error: "Enquiry record not found" });
       return;
     }
+
+    await logAuditEvent({
+      userId: req.user?._id,
+      action: "ENQUIRY_STATUS_UPDATED",
+      entityType: "Enquiry",
+      entityId: enquiry._id.toString(),
+      ipAddress: req.ip,
+      userAgent: req.get("user-agent"),
+      changes: updateData,
+    });
 
     res.status(200).json({
       success: true,

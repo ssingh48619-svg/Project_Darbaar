@@ -34,8 +34,8 @@ export default function CollectiblesPage() {
       period: "17th & 18th Century",
       description:
         "The zenith of Indian royal goldsmithing. Featuring pure 24k gold refined in kundan foil techniques, set with unheated Burmese rubies, Colombian emerald drops, Basra seed pearls, and reverse Jaipur meenakari champlevé polychrome enamel.",
-      focus: "Royal turban aigrettes (Sarpech), ceremonial armbands (Bazuband), and sovereign toshakhana regalia.",
-      protocols: "SSEF/GIA gemmological origin certification, 24k gold purity spectrometry, and historical palace inventory cross-referencing.",
+      focus: "Royal turban aigrettes (Sarpech), ceremonial armbands (Bazuband), and historic treasury regalia.",
+      protocols: "Partner-coordinated gemmological testing, precious metal purity review, and historical inventory cross-referencing where applicable.",
       image: "/images/museum/kundan-enamel.jpg",
     },
     {
@@ -138,7 +138,7 @@ export default function CollectiblesPage() {
                       <span className="text-[#686868] font-light">{t.focus}</span>
                     </div>
                     <div>
-                      <strong className="text-[#111111] font-medium">Scientific Due Diligence:</strong>{" "}
+                      <strong className="text-[#111111] font-medium">Evaluation Focus (Partner-Enabled):</strong>{" "}
                       <span className="text-[#686868] font-light">{t.protocols}</span>
                     </div>
                   </div>

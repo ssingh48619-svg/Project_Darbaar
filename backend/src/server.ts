@@ -10,13 +10,12 @@ const PORT = process.env.PORT || 5000;
 async function bootstrap() {
   const app = createApp();
 
-  // Configure Cloudinary Media Vault
   configureCloudinary();
 
   if (process.env.MONGODB_URI) {
     await connectDatabase(process.env.MONGODB_URI);
   } else {
-    console.warn("[DARBAAR] MONGODB_URI not set. Running in development demonstration mode.");
+    console.warn("[DARBAAR] MONGODB_URI not set. Running without active database connection.");
   }
 
   app.listen(PORT, () => {
@@ -26,4 +25,3 @@ async function bootstrap() {
 }
 
 bootstrap();
-

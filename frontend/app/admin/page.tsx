@@ -31,6 +31,7 @@ import {
 import { useDarbaar } from "@/features/context/DarbaarContext";
 import { darbaarApi } from "@/lib/api";
 import { CreateAssetModal } from "@/components/admin/CreateAssetModal";
+import { resolveVerificationDisplay } from "@/lib/disclosures";
 
 export default function AdminDashboardPage() {
   const {
@@ -48,8 +49,12 @@ export default function AdminDashboardPage() {
     "overview" | "assets" | "permissions" | "enquiries" | "verification" | "audit"
   >("overview");
   const [liveStats, setLiveStats] = useState<any>(null);
+  const [auditLogsList, setAuditLogsList] = useState<any[]>([]);
+  const [loadingOverview, setLoadingOverview] = useState(true);
+  const [overviewError, setOverviewError] = useState("");
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [enquiriesList, setEnquiriesList] = useState<any[]>([]);
+  const [updatingEnquiryId, setUpdatingEnquiryId] = useState<string | null>(null);
 
   // Curator Permissions State
   const [usersList, setUsersList] = useState<any[]>([]);
@@ -61,32 +66,62 @@ export default function AdminDashboardPage() {
     message: string;
   } | null>(null);
 
-  const fetchOverview = () => {
+  const fetchOverview = async () => {
     try {
+      setLoadingOverview(true);
+      setOverviewError("");
       const token = localStorage.getItem("darbaar_token") || "";
-      if (token) {
-        darbaarApi.admin
-          .getOverview(token)
-          .then((res) => {
-            if (res.success && res.stats) {
-              setLiveStats(res.stats);
-            }
-          })
-          .catch((err) => {
-            console.warn("Backend admin stats offline, using demonstration telemetry:", err.message);
-          });
-
-        darbaarApi.enquiries
-          .getAll(token)
-          .then((res) => {
-            if (res.success && Array.isArray(res.enquiries)) {
-              setEnquiriesList(res.enquiries);
-            }
-          })
-          .catch(() => {});
+      if (!token) {
+        setOverviewError("Authentication token unavailable. Please sign in again.");
+        return;
       }
-    } catch {
-      // Safe fallback
+
+      const [overviewRes, enquiriesRes] = await Promise.all([
+        darbaarApi.admin.getOverview(token),
+        darbaarApi.enquiries.getAll(token),
+      ]);
+
+      if (overviewRes.success && overviewRes.stats) {
+        setLiveStats(overviewRes.stats);
+      }
+      if (overviewRes.success && Array.isArray(overviewRes.recentAuditLogs)) {
+        setAuditLogsList(overviewRes.recentAuditLogs);
+      }
+      if (enquiriesRes.success && Array.isArray(enquiriesRes.enquiries)) {
+        setEnquiriesList(enquiriesRes.enquiries);
+      }
+    } catch (err: any) {
+      setOverviewError(
+        err?.message || "Unable to load live administrative telemetry from the backend."
+      );
+    } finally {
+      setLoadingOverview(false);
+    }
+  };
+
+  const handleUpdateEnquiryStatus = async (enquiryId: string, newStatus: string) => {
+    try {
+      setUpdatingEnquiryId(enquiryId);
+      setActionNotification(null);
+      const token = localStorage.getItem("darbaar_token") || "";
+      const res = await darbaarApi.enquiries.updateStatus(enquiryId, newStatus, token);
+      if (res.success && res.enquiry) {
+        setEnquiriesList((prev) =>
+          prev.map((item) => (item._id === enquiryId ? { ...item, status: res.enquiry.status } : item))
+        );
+        setActionNotification({
+          type: "success",
+          message: `Enquiry status updated to ${res.enquiry.status}.`,
+        });
+        fetchOverview();
+      }
+    } catch (err: any) {
+      setActionNotification({
+        type: "error",
+        message: err?.message || "Failed to update enquiry status.",
+      });
+    } finally {
+      setUpdatingEnquiryId(null);
     }
   };
 
@@ -159,7 +194,7 @@ export default function AdminDashboardPage() {
         <div className="bg-white p-8 border border-[#E5E5EA] text-center space-y-4 max-w-md shadow-xs">
           <RefreshCw className="w-8 h-8 text-[#A68A55] animate-spin mx-auto" />
           <h2 className="text-lg font-serif text-[#111111]">Verifying Curatorial Credentials...</h2>
-          <p className="text-xs text-[#686868]">Connecting to DARBAAR Sovereign Vault Gateway</p>
+          <p className="text-xs text-[#686868]">Connecting to DARBAAR Administrative Console</p>
         </div>
       </div>
     );
@@ -181,8 +216,8 @@ export default function AdminDashboardPage() {
               Curatorial Administration Sign In Required
             </h2>
             <p className="text-xs text-[#686868] leading-relaxed">
-              This secure corridor is strictly restricted to authorized Directorate Administrators and accredited Curators.
-              Please sign in with your credentials to access curatorial controls.
+              This private administration console is restricted to authorized administrators and approved staff.
+              Please sign in with your credentials to continue.
             </p>
           </div>
 
@@ -327,41 +362,72 @@ export default function AdminDashboardPage() {
         {/* OVERVIEW SECTION */}
         {activeSection === "overview" && (
           <div className="space-y-8">
+            {overviewError && (
+              <div
+                role="alert"
+                className="p-4 bg-red-50 border border-red-200 text-red-800 text-xs flex items-center justify-between gap-4"
+              >
+                <div className="flex items-center space-x-2">
+                  <AlertCircle className="w-4 h-4 text-red-700 flex-shrink-0" />
+                  <span>{overviewError}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => fetchOverview()}
+                  className="px-3 py-1 bg-white border border-red-300 text-red-800 uppercase tracking-wider text-[10px] font-semibold"
+                >
+                  Retry
+                </button>
+              </div>
+            )}
+
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               <div className="bg-white p-6 border border-[#E5E5EA] space-y-1">
                 <span className="text-[10px] uppercase text-[#686868]">Active Curated Listings</span>
                 <p className="text-2xl font-serif font-bold text-[#111111]">
-                  {liveStats ? liveStats.totalAssets : assets.length}
+                  {loadingOverview ? "Loading..." : liveStats ? liveStats.totalAssets : "Unavailable"}
                 </p>
-                <p className="text-[11px] text-emerald-700">100% Archival Scorecards Complete</p>
+                <p className="text-[11px] text-emerald-700">Live MongoDB Catalogue Count</p>
               </div>
 
               <div className="bg-white p-6 border border-[#E5E5EA] space-y-1">
                 <span className="text-[10px] uppercase text-[#686868]">Pending Inquiries</span>
                 <p className="text-2xl font-serif font-bold text-[#A68A55]">
-                  {liveStats ? `${liveStats.pendingEnquiries} Active` : `${enquiriesList.length || "07"} Active`}
+                  {loadingOverview
+                    ? "Loading..."
+                    : liveStats
+                    ? `${liveStats.pendingEnquiries} Pending`
+                    : "Unavailable"}
                 </p>
-                <p className="text-[11px] text-[#686868]">Geneva • London • Singapore</p>
+                <p className="text-[11px] text-[#686868]">
+                  {liveStats ? `${liveStats.totalEnquiries} Total Recorded` : "Awaiting Backend Connection"}
+                </p>
               </div>
 
               <div className="bg-white p-6 border border-[#E5E5EA] space-y-1">
                 <span className="text-[10px] uppercase text-[#686868]">Registered Collectors & Curators</span>
                 <p className="text-2xl font-serif font-bold text-[#111111]">
-                  {liveStats ? `${liveStats.totalUsers} Principals` : `${usersList.length || 4} Principals`}
+                  {loadingOverview
+                    ? "Loading..."
+                    : liveStats
+                    ? `${liveStats.totalUsers} Accounts`
+                    : "Unavailable"}
                 </p>
-                <p className="text-[11px] text-[#686868]">MongoDB Atlas User Registry</p>
+                <p className="text-[11px] text-[#686868]">Verified Database User Count</p>
               </div>
 
               <div className="bg-white p-6 border border-[#E5E5EA] space-y-1">
-                <span className="text-[10px] uppercase text-[#686868]">Aggregate Private Value ({currency})</span>
+                <span className="text-[10px] uppercase text-[#686868]">Catalogued Midpoint Value ({currency})</span>
                 <p className="text-xl font-serif font-bold text-[#263A31]">
-                  {liveStats?.assetsUnderManagementUSD !== undefined
+                  {loadingOverview
+                    ? "Loading..."
+                    : liveStats?.assetsUnderManagementUSD !== undefined
                     ? formatAmount(liveStats.assetsUnderManagementUSD)
-                    : formatAmount(
-                        assets.reduce((sum, a) => sum + (a.valuationMaxUSD || 0), 0)
-                      )}
+                    : "Unavailable"}
                 </p>
-                <p className="text-[11px] text-[#A68A55]">Live Portfolio Valuation</p>
+                <p className="text-[11px] text-[#A68A55]">
+                  {liveStats?.valuationBasis || "Midpoint of indicative USD valuation ranges"}
+                </p>
               </div>
             </div>
 
@@ -445,8 +511,8 @@ export default function AdminDashboardPage() {
               <div>
                 <h2 className="text-xl font-serif text-[#111111]">Curatorial Specimen Registry</h2>
                 <p className="text-xs text-[#686868] mt-1">
-                  Manage museum-grade holdings, archival condition scorecards, and high-resolution plates.
-                  Publishing is protected: only users authorized in the Curator Permissions console may add specimens.
+                  Manage catalogued works, documentation status, and asset images.
+                  Publishing is restricted to authorized administrators, advisors, and approved consignors.
                 </p>
               </div>
               <button
@@ -698,11 +764,11 @@ export default function AdminDashboardPage() {
               <div>
                 <h2 className="text-lg sm:text-xl font-serif text-[#111111]">Private Inquiries & Advisory Intakes</h2>
                 <p className="text-xs text-[#686868] mt-0.5">
-                  Direct petitions submitted through DARBAAR Private Advisory corridors.
+                  Direct client enquiries submitted through DARBAAR advisory forms.
                 </p>
               </div>
               <span className="text-xs font-mono text-[#A68A55] font-semibold">
-                Total: {enquiriesList.length} Petitions
+                Total: {enquiriesList.length} Enquiries
               </span>
             </div>
 
@@ -710,9 +776,9 @@ export default function AdminDashboardPage() {
               <table className="w-full min-w-[680px] text-left text-xs">
                 <thead className="bg-[#F7F5F0] text-[#686868] uppercase text-[10px] tracking-wider">
                   <tr>
-                    <th className="p-3">Client Principal</th>
+                    <th className="p-3">Client</th>
                     <th className="p-3">Subject / Asset</th>
-                    <th className="p-3">Corridor</th>
+                    <th className="p-3">Preferred City</th>
                     <th className="p-3">Type</th>
                     <th className="p-3">Status</th>
                     <th className="p-3 text-right">Actions</th>
@@ -744,12 +810,22 @@ export default function AdminDashboardPage() {
                           )}
                         </td>
                         <td className="p-3 font-medium text-[#111111]">{enq.assetTitle || "General Advisory Mandate"}</td>
-                        <td className="p-3 uppercase text-[10px] text-[#A68A55]">{enq.preferredSalon || "Geneva"}</td>
+                        <td className="p-3 uppercase text-[10px] text-[#A68A55]">{enq.preferredSalon || "Unspecified"}</td>
                         <td className="p-3 text-[11px] text-[#686868]">{enq.inquiryType}</td>
                         <td className="p-3">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider bg-[#EAE5DC] text-[#263A31] border border-[#E5E5EA]">
-                            {enq.status || "pending"}
-                          </span>
+                          <select
+                            aria-label={`Status for ${enq.fullName}`}
+                            disabled={updatingEnquiryId === enq._id}
+                            value={enq.status || "pending"}
+                            onChange={(e) => handleUpdateEnquiryStatus(enq._id, e.target.value)}
+                            className="px-2 py-1 rounded text-[10px] font-medium uppercase tracking-wider bg-[#EAE5DC] text-[#263A31] border border-[#E5E5EA] disabled:opacity-50"
+                          >
+                            <option value="pending">pending</option>
+                            <option value="under_review">under_review</option>
+                            <option value="contacted">contacted</option>
+                            <option value="scheduled">scheduled</option>
+                            <option value="closed">closed</option>
+                          </select>
                         </td>
                         <td className="p-3 text-right">
                           <a
@@ -772,39 +848,42 @@ export default function AdminDashboardPage() {
         {activeSection === "verification" && (
           <div className="bg-white border border-[#E5E5EA] p-6 space-y-6">
             <div>
-              <h2 className="text-xl font-serif text-[#111111]">Independent Specialist Reports & Condition Diagnostics</h2>
+              <h2 className="text-xl font-serif text-[#111111]">Verification &amp; Condition Documentation</h2>
               <p className="text-xs text-[#686868] mt-0.5">
-                Multi-spectral analysis, alloy purity spectroscopy, and archival extract coordination.
+                Verification stages, seller-submitted notes, and independent specialist assessment records.
               </p>
             </div>
 
             {assets.length === 0 ? (
               <div className="bg-[#F7F5F0] border border-[#E5E5EA] p-8 text-center space-y-2">
                 <FileCheck className="w-8 h-8 text-[#A68A55] mx-auto" />
-                <h3 className="text-base font-serif text-[#111111]">No Diagnostic Dossiers on File</h3>
+                <h3 className="text-base font-serif text-[#111111]">No Documentation Records on File</h3>
                 <p className="text-xs text-[#686868] max-w-md mx-auto">
-                  When genuine specimens are inscribed into the catalogue, their laboratory dockets, spectrometry results, and condition scorecards will appear here.
+                  When catalogued works are added, their documentation stage, condition notes, and external assessment records will appear here.
                 </p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {assets.map((asset) => (
-                  <div key={asset.id} className="p-5 bg-[#F7F5F0] border border-[#E5E5EA] space-y-3">
-                    <span className="text-[10px] uppercase tracking-wider text-[#A68A55] font-semibold">
-                      Laboratory Docket: {asset.referenceNumber}
-                    </span>
-                    <h3 className="text-base font-serif text-[#111111]">
-                      {asset.title} — Condition Scorecard
-                    </h3>
-                    <p className="text-xs text-[#686868] leading-relaxed">
-                      {asset.summary || asset.conditionSummary || "Archival condition inspection completed."}
-                    </p>
-                    <div className="pt-2 text-[10px] uppercase tracking-wider text-emerald-800 font-medium flex items-center space-x-1.5">
-                      <CheckCircle className="w-3.5 h-3.5 text-emerald-700" />
-                      <span>{asset.provenanceStatus} • Archival Record</span>
+                {assets.map((asset) => {
+                  const verification = resolveVerificationDisplay(asset);
+                  return (
+                    <div key={asset.id} className="p-5 bg-[#F7F5F0] border border-[#E5E5EA] space-y-3">
+                      <span className="text-[10px] uppercase tracking-wider text-[#A68A55] font-semibold">
+                        Reference: {asset.referenceNumber}
+                      </span>
+                      <h3 className="text-base font-serif text-[#111111]">
+                        {asset.title} — Condition &amp; Documentation
+                      </h3>
+                      <p className="text-xs text-[#686868] leading-relaxed">
+                        {asset.summary || asset.conditionSummary || "Condition assessment pending."}
+                      </p>
+                      <div className={`pt-2 text-[10px] uppercase tracking-wider font-medium flex items-center space-x-1.5 ${verification.isVerified ? "text-emerald-800" : "text-[#686868]"}`}>
+                        {verification.isVerified && <CheckCircle className="w-3.5 h-3.5 text-emerald-700" />}
+                        <span>{verification.label}</span>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
@@ -826,27 +905,50 @@ export default function AdminDashboardPage() {
                   <tr>
                     <th className="p-3">Timestamp</th>
                     <th className="p-3">Action</th>
-                    <th className="p-3">Resource</th>
-                    <th className="p-3">Status</th>
+                    <th className="p-3">Entity</th>
+                    <th className="p-3">Actor</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E5E5EA] font-mono text-[11px]">
-                  {[
-                    { time: "Nov 11, 2026 - 13:15:08", action: "CURATOR_PERMISSIONS_ENDPOINT", res: "PATCH /api/admin/users/:id/permissions", status: "ACTIVE" },
-                    { time: "Nov 11, 2026 - 12:54:22", action: "DATABASE_CONNECTED", res: "MongoDB Atlas / darbaar", status: "SUCCESS" },
-                    { time: "Nov 11, 2026 - 12:53:49", action: "MEDIA_VAULT_PING", res: "Cloudinary ebnwmsqd", status: "VERIFIED" },
-                    { time: "Nov 11, 2026 - 12:44:11", action: "JWT_SECURITY_AUDIT", res: "256-bit Cryptographic Salt", status: "ACTIVE" },
-                    { time: "Nov 11, 2026 - 12:23:01", action: "SPECIMEN_SEED_EXEC", res: "3 Curatorial Masterpieces", status: "COMMITTED" },
-                  ].map((log, i) => (
-                    <tr key={i} className="hover:bg-[#F7F5F0]/50">
-                      <td className="p-3 text-[#686868]">{log.time}</td>
-                      <td className="p-3 font-semibold text-[#111111]">{log.action}</td>
-                      <td className="p-3 text-[#A68A55]">{log.res}</td>
-                      <td className="p-3">
-                        <span className="text-emerald-700 font-semibold">{log.status}</span>
+                  {loadingOverview ? (
+                    <tr>
+                      <td colSpan={4} className="p-6 text-center text-[#686868] font-sans">
+                        Loading audit records from database...
                       </td>
                     </tr>
-                  ))}
+                  ) : overviewError ? (
+                    <tr>
+                      <td colSpan={4} className="p-6 text-center text-red-700 bg-red-50 font-sans">
+                        {overviewError}
+                      </td>
+                    </tr>
+                  ) : auditLogsList.length === 0 ? (
+                    <tr>
+                      <td colSpan={4} className="p-8 text-center text-[#686868] bg-[#F7F5F0] font-sans">
+                        No audit events have been recorded yet. Administrative actions, enquiries, and security updates appear here automatically.
+                      </td>
+                    </tr>
+                  ) : (
+                    auditLogsList.map((log: any) => (
+                      <tr key={log._id} className="hover:bg-[#F7F5F0]/50">
+                        <td className="p-3 text-[#686868]">
+                          {log.timestamp ? new Date(log.timestamp).toLocaleString() : "—"}
+                        </td>
+                        <td className="p-3 font-semibold text-[#111111]">{log.action}</td>
+                        <td className="p-3 text-[#A68A55]">
+                          {log.entityType}
+                          {log.entityId ? ` (${String(log.entityId).slice(-8)})` : ""}
+                        </td>
+                        <td className="p-3 text-[#263A31]">
+                          {typeof log.userId === "object" && log.userId?.email
+                            ? log.userId.email
+                            : log.userId
+                            ? String(log.userId).slice(-8)
+                            : "Anonymous / Public"}
+                        </td>
+                      </tr>
+                    ))
+                  )}
                 </tbody>
               </table>
             </div>

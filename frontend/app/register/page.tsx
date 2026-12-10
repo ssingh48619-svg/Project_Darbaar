@@ -73,8 +73,19 @@ export default function RegisterPage() {
       setError("Please create a confidential password.");
       return;
     }
-    if (password.length < 6) {
-      setError("Password must be at least 6 characters in length.");
+    if (password.length < 12) {
+      setError("Password must be at least 12 characters long.");
+      return;
+    }
+    if (
+      !/[A-Z]/.test(password) ||
+      !/[a-z]/.test(password) ||
+      !/[0-9]/.test(password) ||
+      !/[^A-Za-z0-9]/.test(password)
+    ) {
+      setError(
+        "Password must include an uppercase letter, a lowercase letter, a number, and a special character."
+      );
       return;
     }
     if (password !== confirmPassword) {
@@ -96,7 +107,6 @@ export default function RegisterPage() {
         email: targetEmail,
         phone: phone.trim() || undefined,
         password,
-        role: "client",
       });
 
       // Check if backend requires OTP verification
@@ -420,9 +430,9 @@ export default function RegisterPage() {
 
             {/* Password Field */}
             <div className="space-y-1.5">
-              <label htmlFor="register-password" className="text-xs font-semibold text-[#111111] flex items-center justify-between">
+              <label htmlFor="register-password" className="text-xs font-semibold text-[#111111] flex items-center justify-between gap-2">
                 <span>4. Create Confidential Password *</span>
-                <span className="text-[10px] text-[#686868] font-normal">Minimum 6 characters</span>
+                <span className="text-[10px] text-[#686868] font-normal">12+ chars, A-Z, a-z, 0-9, symbol</span>
               </label>
               <div className="flex items-center border border-[#E5E5EA] bg-white rounded-xs focus-within:border-[#A68A55] px-3 min-h-[44px] gap-3 transition-colors shadow-2xs">
                 <Lock className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
@@ -431,10 +441,10 @@ export default function RegisterPage() {
                   type={showPassword ? "text" : "password"}
                   autoComplete="new-password"
                   required
-                  minLength={6}
+                  minLength={12}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Create your confidential password"
+                  placeholder="Create your confidential password (12+ chars)"
                   className="w-full min-h-[44px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
                 />
                 <button
@@ -462,7 +472,7 @@ export default function RegisterPage() {
                   type={showConfirmPassword ? "text" : "password"}
                   autoComplete="new-password"
                   required
-                  minLength={6}
+                  minLength={12}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter your password to confirm"
