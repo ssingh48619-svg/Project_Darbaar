@@ -83,6 +83,21 @@ export const darbaarApi = {
       }),
     getMe: (token?: string) =>
       request<{ success: boolean; user: any }>("/auth/me", { token }),
+    updateMe: (
+      payload: {
+        fullName?: string;
+        phone?: string;
+        country?: string;
+        preferredCurrency?: string;
+        preferredSalon?: string;
+      },
+      token: string
+    ) =>
+      request<{ success: boolean; message: string; user: any }>("/auth/me", {
+        method: "PATCH",
+        body: JSON.stringify(payload),
+        token,
+      }),
     logout: () =>
       request<{ success: boolean; message: string }>("/auth/logout", {
         method: "POST",
@@ -175,6 +190,248 @@ export const darbaarApi = {
         body: JSON.stringify(data),
         token,
       }),
+    update: (id: string, data: any, token: string) =>
+      request<{ success: boolean; asset: any }>(`/assets/${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        body: JSON.stringify(data),
+        token,
+      }),
+  },
+
+  // Consignments (Phase D)
+  consignments: {
+    create: (data: any, token: string) =>
+      request<{
+        success: boolean;
+        message: string;
+        duplicatePrevented?: boolean;
+        notificationSent?: boolean;
+        consignment: any;
+      }>("/consignments", {
+        method: "POST",
+        body: JSON.stringify(data),
+        token,
+      }),
+    getMy: (params?: { status?: string; page?: number; limit?: number }, token?: string) => {
+      const sp = new URLSearchParams();
+      if (params?.status && params.status !== "all") sp.set("status", params.status);
+      if (params?.page) sp.set("page", String(params.page));
+      if (params?.limit) sp.set("limit", String(params.limit));
+      const q = sp.toString() ? `?${sp.toString()}` : "";
+      return request<{
+        success: boolean;
+        total: number;
+        page: number;
+        limit: number;
+        count: number;
+        consignments: any[];
+      }>(`/consignments/my${q}`, { token });
+    },
+    getById: (id: string, token: string) =>
+      request<{ success: boolean; consignment: any }>(
+        `/consignments/${encodeURIComponent(id)}`,
+        { token }
+      ),
+    updateDraft: (id: string, data: any, token: string) =>
+      request<{ success: boolean; message: string; consignment: any }>(
+        `/consignments/${encodeURIComponent(id)}`,
+        {
+          method: "PATCH",
+          body: JSON.stringify(data),
+          token,
+        }
+      ),
+    submitDraft: (id: string, token: string) =>
+      request<{
+        success: boolean;
+        message: string;
+        notificationSent?: boolean;
+        consignment: any;
+      }>(`/consignments/${encodeURIComponent(id)}/submit`, {
+        method: "POST",
+        token,
+      }),
+    transitionStatus: (
+      id: string,
+      payload: { status: string; note?: string; reason?: string; assignedAdvisorId?: string },
+      token: string
+    ) =>
+      request<{
+        success: boolean;
+        message: string;
+        notificationSent?: boolean;
+        consignment: any;
+      }>(`/consignments/${encodeURIComponent(id)}/status`, {
+        method: "POST",
+        body: JSON.stringify(payload),
+        token,
+      }),
+    requestDocumentation: (
+      id: string,
+      payload: { message: string; moveToDocumentationRequired?: boolean },
+      token: string
+    ) =>
+      request<{
+        success: boolean;
+        message: string;
+        notificationSent?: boolean;
+        consignment: any;
+      }>(`/consignments/${encodeURIComponent(id)}/request-documentation`, {
+        method: "POST",
+        body: JSON.stringify(payload),
+        token,
+      }),
+    listAdmin: (
+      params: { status?: string; category?: string; search?: string; page?: number; limit?: number },
+      token: string
+    ) => {
+      const sp = new URLSearchParams();
+      if (params.status && params.status !== "all") sp.set("status", params.status);
+      if (params.category && params.category !== "all") sp.set("category", params.category);
+      if (params.search) sp.set("search", params.search);
+      if (params.page) sp.set("page", String(params.page));
+      if (params.limit) sp.set("limit", String(params.limit));
+      const q = sp.toString() ? `?${sp.toString()}` : "";
+      return request<{
+        success: boolean;
+        total: number;
+        page: number;
+        limit: number;
+        totalPages: number;
+        count: number;
+        consignments: any[];
+      }>(`/consignments${q}`, { token });
+    },
+  },
+
+  // Valuation Proposals (Phase D)
+  valuations: {
+    create: (
+      payload: {
+        consignmentId: string;
+        min: number;
+        max: number;
+        currency: string;
+        methodology: string;
+        notes?: string;
+        specialistAssessmentStatus: "pending" | "completed";
+        assignedSpecialist?: string;
+      },
+      token: string
+    ) =>
+      request<{
+        success: boolean;
+        message: string;
+        notificationSent?: boolean;
+        valuation: any;
+      }>("/valuations", {
+        method: "POST",
+        body: JSON.stringify(payload),
+        token,
+      }),
+    update: (id: string, payload: any, token: string) =>
+      request<{ success: boolean; message: string; valuation: any }>(
+        `/valuations/${encodeURIComponent(id)}`,
+        {
+          method: "PATCH",
+          body: JSON.stringify(payload),
+          token,
+        }
+      ),
+    getMy: (token: string) =>
+      request<{ success: boolean; count: number; valuations: any[] }>("/valuations/my", {
+        token,
+      }),
+    listAdmin: (params: { page?: number; limit?: number }, token: string) => {
+      const sp = new URLSearchParams();
+      if (params.page) sp.set("page", String(params.page));
+      if (params.limit) sp.set("limit", String(params.limit));
+      const q = sp.toString() ? `?${sp.toString()}` : "";
+      return request<{
+        success: boolean;
+        total: number;
+        page: number;
+        limit: number;
+        count: number;
+        valuations: any[];
+      }>(`/valuations${q}`, { token });
+    },
+    respond: (
+      id: string,
+      payload: {
+        decision: "accepted" | "declined" | "clarification_requested";
+        note?: string;
+      },
+      token: string
+    ) =>
+      request<{
+        success: boolean;
+        message: string;
+        notificationSent?: boolean;
+        valuation: any;
+      }>(`/valuations/${encodeURIComponent(id)}/decision`, {
+        method: "POST",
+        body: JSON.stringify(payload),
+        token,
+      }),
+  },
+
+  // Secure Private Documents (Phase D)
+  documents: {
+    upload: async (
+      file: File,
+      options: { documentType: string; consignmentId?: string },
+      token: string
+    ) => {
+      const baseUrl = getApiBaseUrl();
+      if (!baseUrl) {
+        throw new Error("Backend API is not configured (NEXT_PUBLIC_API_URL).");
+      }
+      const formData = new FormData();
+      formData.append("document", file);
+      formData.append("documentType", options.documentType);
+      if (options.consignmentId) {
+        formData.append("consignmentId", options.consignmentId);
+      }
+      const res = await fetch(`${baseUrl}/documents/upload`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        credentials: "include",
+        body: formData,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || `Document upload failed with status ${res.status}`);
+      }
+      return data as { success: boolean; message: string; document: any };
+    },
+    getMy: (token: string) =>
+      request<{ success: boolean; count: number; documents: any[] }>("/documents/my", {
+        token,
+      }),
+    listAdmin: (params: { consignmentId?: string }, token: string) => {
+      const q = params.consignmentId
+        ? `?consignmentId=${encodeURIComponent(params.consignmentId)}`
+        : "";
+      return request<{ success: boolean; count: number; documents: any[] }>(
+        `/documents/admin${q}`,
+        { token }
+      );
+    },
+    getAccessUrl: (id: string, token: string) =>
+      request<{
+        success: boolean;
+        accessUrl: string;
+        expiresInSeconds: number;
+        document: any;
+      }>(`/documents/${encodeURIComponent(id)}/access`, { token }),
+    remove: (id: string, token: string) =>
+      request<{ success: boolean; message: string }>(`/documents/${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        token,
+      }),
   },
 
   // Private Inquiries
@@ -188,10 +445,17 @@ export const darbaarApi = {
       request<{ success: boolean; enquiries: any[] }>("/enquiries/my", { token }),
     getAll: (token: string) =>
       request<{ success: boolean; enquiries: any[] }>("/enquiries", { token }),
-    updateStatus: (id: string, status: string, token: string) =>
-      request<{ success: boolean; message: string; enquiry: any }>(`/enquiries/${id}`, {
+    updateStatus: (id: string, status: string, token: string, internalNotes?: string) =>
+      request<{
+        success: boolean;
+        message: string;
+        notificationSent?: boolean;
+        enquiry: any;
+      }>(`/enquiries/${id}`, {
         method: "PATCH",
-        body: JSON.stringify({ status }),
+        body: JSON.stringify(
+          internalNotes !== undefined ? { status, internalNotes } : { status }
+        ),
         token,
       }),
   },
@@ -235,8 +499,39 @@ export const darbaarApi = {
       }),
     getUsers: (token: string) =>
       request<{ success: boolean; users: any[] }>("/admin/users", { token }),
-    getAuditLogs: (token: string, limit = 50) =>
-      request<{ success: boolean; total: number; auditLogs: any[] }>(`/admin/audit-logs?limit=${limit}`, { token }),
+    getAuditLogs: (
+      token: string,
+      params?:
+        | number
+        | {
+            limit?: number;
+            page?: number;
+            actor?: string;
+            action?: string;
+            entityType?: string;
+            startDate?: string;
+            endDate?: string;
+          }
+    ) => {
+      const sp = new URLSearchParams();
+      if (typeof params === "number") {
+        sp.set("limit", String(params));
+      } else if (params) {
+        if (params.limit) sp.set("limit", String(params.limit));
+        if (params.page) sp.set("page", String(params.page));
+        if (params.actor) sp.set("actor", params.actor);
+        if (params.action) sp.set("action", params.action);
+        if (params.entityType) sp.set("entityType", params.entityType);
+        if (params.startDate) sp.set("startDate", params.startDate);
+        if (params.endDate) sp.set("endDate", params.endDate);
+      } else {
+        sp.set("limit", "50");
+      }
+      return request<{ success: boolean; total: number; page?: number; auditLogs: any[] }>(
+        `/admin/audit-logs?${sp.toString()}`,
+        { token }
+      );
+    },
     updateUserPermissions: (
       userId: string,
       data: { role?: string; isKycVerified?: boolean },

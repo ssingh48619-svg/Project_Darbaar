@@ -49,6 +49,8 @@ function toSafeUserDto(user: any) {
     role: user.role,
     isKycVerified: Boolean(user.isKycVerified),
     preferredCurrency: user.preferredCurrency,
+    preferredSalon: user.preferredSalon,
+    country: user.country,
     phone: user.phone,
   };
 }
@@ -595,4 +597,50 @@ export async function getMe(req: AuthenticatedRequest, res: Response): Promise<v
     success: true,
     user: toSafeUserDto(req.user),
   });
+}
+
+export async function updateMe(req: AuthenticatedRequest, res: Response): Promise<void> {
+  try {
+    if (!req.user) {
+      res.status(401).json({ success: false, error: "Authentication required." });
+      return;
+    }
+
+    const user = await User.findById(req.user._id);
+    if (!user) {
+      res.status(404).json({ success: false, error: "Account not found." });
+      return;
+    }
+
+    const { fullName, phone, country, preferredCurrency, preferredSalon } = req.body;
+    if (fullName !== undefined) user.fullName = fullName;
+    if (phone !== undefined) user.phone = phone;
+    if (country !== undefined) user.country = country;
+    if (preferredCurrency !== undefined) user.preferredCurrency = preferredCurrency;
+    if (preferredSalon !== undefined) user.preferredSalon = preferredSalon;
+
+    await user.save();
+
+    await logAuditEvent({
+      userId: user._id,
+      action: "USER_PROFILE_UPDATED",
+      entityType: "User",
+      entityId: user._id.toString(),
+      req,
+      changes: {
+        updatedFields: Object.keys(req.body),
+      },
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Profile updated.",
+      user: toSafeUserDto(user),
+    });
+  } catch {
+    res.status(500).json({
+      success: false,
+      error: "Unable to update profile settings.",
+    });
+  }
 }

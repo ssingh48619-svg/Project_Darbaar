@@ -7,8 +7,12 @@ import { logAuditEvent } from "../services/audit.service";
 
 async function calculateTrustedCollectionValuation(assetIds: mongoose.Types.ObjectId[]): Promise<number> {
   if (!assetIds || assetIds.length === 0) return 0;
-  const assets = await Asset.find({ _id: { $in: assetIds } }).select("valuationMinUSD valuationMaxUSD");
+  const assets = await Asset.find({
+    _id: { $in: assetIds },
+    isDemonstration: { $ne: true },
+  }).select("valuationMinUSD valuationMaxUSD isDemonstration");
   return assets.reduce((sum, item) => {
+    if (item.isDemonstration) return sum;
     const min = Number(item.valuationMinUSD) || 0;
     const max = Number(item.valuationMaxUSD) || 0;
     return sum + Math.round((min + max) / 2);
@@ -35,6 +39,7 @@ export async function getMyCollection(req: AuthenticatedRequest, res: Response):
     } else {
       const populatedAssets = Array.isArray(collection.assetIds) ? collection.assetIds : [];
       const computedValue = populatedAssets.reduce((sum: number, item: any) => {
+        if (item?.isDemonstration) return sum;
         const min = Number(item?.valuationMinUSD) || 0;
         const max = Number(item?.valuationMaxUSD) || 0;
         return sum + Math.round((min + max) / 2);

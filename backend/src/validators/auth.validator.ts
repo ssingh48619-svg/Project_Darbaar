@@ -70,3 +70,23 @@ export const UpdatePermissionsSchema = z.object({
       "At least one permission field (role or isKycVerified) must be supplied"
     ),
 });
+
+export const UpdateProfileSchema = z.object({
+  body: z
+    .object({
+      fullName: z.string().trim().min(2, "Full name must have at least 2 characters").max(120).optional(),
+      phone: z.string().trim().max(30).optional(),
+      country: z.string().trim().max(80).optional(),
+      preferredCurrency: z
+        .enum(["USD", "GBP", "EUR", "CHF", "AED", "INR", "SGD", "HKD"])
+        .optional(),
+      preferredSalon: z
+        .enum(["Geneva", "London", "New York", "Singapore", "Mumbai", "Dubai"])
+        .optional(),
+    })
+    .strict()
+    .refine(
+      (data) => Object.keys(data).length > 0,
+      "At least one permitted profile field must be provided"
+    ),
+});

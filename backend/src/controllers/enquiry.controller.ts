@@ -109,7 +109,7 @@ export async function getMyEnquiries(req: AuthenticatedRequest, res: Response): 
     }
 
     const enquiries = await Enquiry.find({
-      $or: [{ userId: req.user._id }, { email: req.user.email.toLowerCase() }],
+      userId: req.user._id,
     })
       .populate("assetId")
       .sort({ createdAt: -1 });
@@ -188,9 +188,22 @@ export async function updateEnquiryStatus(req: AuthenticatedRequest, res: Respon
       changes: updateData,
     });
 
+    let notificationSent = false;
+    if (status !== undefined && enquiry.email) {
+      const refNum = enquiry._id.toString().slice(-8).toUpperCase();
+      notificationSent = await emailService.sendEnquiryStatusUpdated({
+        email: enquiry.email,
+        fullName: enquiry.fullName,
+        assetTitle: enquiry.assetTitle,
+        referenceNumber: refNum,
+        status: enquiry.status,
+      });
+    }
+
     res.status(200).json({
       success: true,
       message: "Enquiry status updated.",
+      notificationSent,
       enquiry,
     });
   } catch (err: any) {

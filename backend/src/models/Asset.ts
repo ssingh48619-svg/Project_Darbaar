@@ -65,6 +65,7 @@ export interface IAsset extends Document {
     availableReports: string[];
   };
   createdBy?: mongoose.Types.ObjectId;
+  consignmentId?: mongoose.Types.ObjectId;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -208,6 +209,11 @@ const AssetSchema = new Schema<IAsset>(
     createdBy: {
       type: Schema.Types.ObjectId,
       ref: "User",
+    },
+    consignmentId: {
+      type: Schema.Types.ObjectId,
+      ref: "Consignment",
+      index: true,
     },
   },
   {

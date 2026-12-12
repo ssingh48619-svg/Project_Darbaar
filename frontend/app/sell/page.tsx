@@ -1,11 +1,10 @@
 "use client";
 
 import React from "react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
 import { ESCROW_SETTLEMENT_DISCLOSURE } from "@/lib/disclosures";
+import { ConsignmentIntakeWizard } from "@/components/sell/ConsignmentIntakeWizard";
 
 export default function SellPage() {
-  const { openInquiryModal } = useDarbaar();
 
   return (
     <div className="w-full bg-white min-h-screen">
@@ -80,14 +79,8 @@ export default function SellPage() {
           </p>
         </details>
 
-        <div className="text-center pt-4 sm:pt-6">
-          <button
-            type="button"
-            onClick={() => openInquiryModal()}
-            className="w-full sm:w-auto min-h-[44px] px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
-          >
-            Submit an Asset for Private Valuation
-          </button>
+        <div className="pt-2">
+          <ConsignmentIntakeWizard />
         </div>
       </section>
     </div>

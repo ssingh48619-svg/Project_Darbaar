@@ -53,8 +53,7 @@ const ConditionReportSchema = new Schema<IConditionReport>(
   { timestamps: true }
 );
 
-export const ConditionReport = mongoose.model<IConditionReport>(
-  "ConditionReport",
-  ConditionReportSchema
-);
+export const ConditionReport =
+  mongoose.models.ConditionReport ||
+  mongoose.model<IConditionReport>("ConditionReport", ConditionReportSchema);
 

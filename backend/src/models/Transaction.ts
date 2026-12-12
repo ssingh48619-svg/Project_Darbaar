@@ -67,5 +67,7 @@ const TransactionSchema = new Schema<ITransaction>(
   { timestamps: true }
 );
 
-export const Transaction = mongoose.model<ITransaction>("Transaction", TransactionSchema);
+export const Transaction =
+  mongoose.models.Transaction ||
+  mongoose.model<ITransaction>("Transaction", TransactionSchema);
 

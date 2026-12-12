@@ -31,6 +31,7 @@ import {
 import { useDarbaar } from "@/features/context/DarbaarContext";
 import { darbaarApi } from "@/lib/api";
 import { CreateAssetModal } from "@/components/admin/CreateAssetModal";
+import { ConsignmentOperationsPanel } from "@/components/admin/ConsignmentOperationsPanel";
 import { resolveVerificationDisplay } from "@/lib/disclosures";
 
 export default function AdminDashboardPage() {
@@ -46,7 +47,7 @@ export default function AdminDashboardPage() {
     logoutUser,
   } = useDarbaar();
   const [activeSection, setActiveSection] = useState<
-    "overview" | "assets" | "permissions" | "enquiries" | "verification" | "audit"
+    "overview" | "consignments" | "assets" | "permissions" | "enquiries" | "verification" | "audit"
   >("overview");
   const [liveStats, setLiveStats] = useState<any>(null);
   const [auditLogsList, setAuditLogsList] = useState<any[]>([]);
@@ -55,6 +56,29 @@ export default function AdminDashboardPage() {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [enquiriesList, setEnquiriesList] = useState<any[]>([]);
   const [updatingEnquiryId, setUpdatingEnquiryId] = useState<string | null>(null);
+  const [enquiryNotesById, setEnquiryNotesById] = useState<Record<string, string>>({});
+
+  // Asset Inline Editor State
+  const [editingAssetId, setEditingAssetId] = useState<string | null>(null);
+  const [editAssetForm, setEditAssetForm] = useState({
+    title: "",
+    conditionSummary: "",
+    provenanceSummary: "",
+    valuationMinUSD: "",
+    valuationMaxUSD: "",
+    verificationStatus: "Seller Documentation",
+  });
+  const [savingAssetEdit, setSavingAssetEdit] = useState(false);
+
+  // Audit Log Filters (Admin Only)
+  const [auditFilters, setAuditFilters] = useState({
+    actor: "",
+    action: "",
+    entityType: "",
+    startDate: "",
+    endDate: "",
+  });
+  const [loadingAuditLogs, setLoadingAuditLogs] = useState(false);
 
   // Curator Permissions State
   const [usersList, setUsersList] = useState<any[]>([]);
@@ -89,6 +113,11 @@ export default function AdminDashboardPage() {
       }
       if (enquiriesRes.success && Array.isArray(enquiriesRes.enquiries)) {
         setEnquiriesList(enquiriesRes.enquiries);
+        const notesInit: Record<string, string> = {};
+        for (const item of enquiriesRes.enquiries) {
+          notesInit[item._id] = item.internalNotes || "";
+        }
+        setEnquiryNotesById(notesInit);
       }
     } catch (err: any) {
       setOverviewError(
@@ -99,19 +128,64 @@ export default function AdminDashboardPage() {
     }
   };
 
-  const handleUpdateEnquiryStatus = async (enquiryId: string, newStatus: string) => {
+  const fetchFilteredAuditLogs = async () => {
+    try {
+      setLoadingAuditLogs(true);
+      const token = localStorage.getItem("darbaar_token") || "";
+      if (!token) return;
+      const res = await darbaarApi.admin.getAuditLogs(token, {
+        limit: 50,
+        actor: auditFilters.actor.trim() || undefined,
+        action: auditFilters.action.trim() || undefined,
+        entityType: auditFilters.entityType || undefined,
+        startDate: auditFilters.startDate || undefined,
+        endDate: auditFilters.endDate || undefined,
+      });
+      if (res.success && Array.isArray(res.auditLogs)) {
+        setAuditLogsList(res.auditLogs);
+      }
+    } catch (err: any) {
+      setActionNotification({
+        type: "error",
+        message: err?.message || "Unable to filter audit logs.",
+      });
+    } finally {
+      setLoadingAuditLogs(false);
+    }
+  };
+
+  const handleUpdateEnquiryStatus = async (
+    enquiryId: string,
+    newStatus: string,
+    internalNotes?: string
+  ) => {
     try {
       setUpdatingEnquiryId(enquiryId);
       setActionNotification(null);
       const token = localStorage.getItem("darbaar_token") || "";
-      const res = await darbaarApi.enquiries.updateStatus(enquiryId, newStatus, token);
+      const res = await darbaarApi.enquiries.updateStatus(
+        enquiryId,
+        newStatus,
+        token,
+        internalNotes
+      );
       if (res.success && res.enquiry) {
         setEnquiriesList((prev) =>
-          prev.map((item) => (item._id === enquiryId ? { ...item, status: res.enquiry.status } : item))
+          prev.map((item) =>
+            item._id === enquiryId
+              ? {
+                  ...item,
+                  status: res.enquiry.status,
+                  internalNotes: res.enquiry.internalNotes,
+                }
+              : item
+          )
         );
         setActionNotification({
           type: "success",
-          message: `Enquiry status updated to ${res.enquiry.status}.`,
+          message: `Enquiry updated to ${res.enquiry.status}. ${
+            res.notificationSent ? "(Client notified)" : ""
+          }`.trim(),
         });
         fetchOverview();
       }
@@ -122,6 +196,50 @@ export default function AdminDashboardPage() {
       });
     } finally {
       setUpdatingEnquiryId(null);
+    }
+  };
+
+  const handleStartEditAsset = (asset: any) => {
+    setEditingAssetId(asset.id);
+    setEditAssetForm({
+      title: asset.title || "",
+      conditionSummary: asset.conditionSummary || "",
+      provenanceSummary: asset.provenanceSummary || "",
+      valuationMinUSD: String(asset.valuationMinUSD ?? 0),
+      valuationMaxUSD: String(asset.valuationMaxUSD ?? 0),
+      verificationStatus: asset.verificationStatus || "Seller Documentation",
+    });
+  };
+
+  const handleSaveAssetEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingAssetId) return;
+    const token = localStorage.getItem("darbaar_token") || "";
+    try {
+      setSavingAssetEdit(true);
+      await darbaarApi.assets.update(
+        editingAssetId,
+        {
+          title: editAssetForm.title.trim(),
+          conditionSummary: editAssetForm.conditionSummary.trim(),
+          provenanceSummary: editAssetForm.provenanceSummary.trim(),
+          valuationMinUSD: Number(editAssetForm.valuationMinUSD),
+          valuationMaxUSD: Number(editAssetForm.valuationMaxUSD),
+          verificationStatus: editAssetForm.verificationStatus,
+        },
+        token
+      );
+      setEditingAssetId(null);
+      await refreshAssets();
+      fetchOverview();
+      setActionNotification({ type: "success", message: "Asset record updated." });
+    } catch (err: any) {
+      setActionNotification({
+        type: "error",
+        message: err?.message || "Unable to update asset.",
+      });
+    } finally {
+      setSavingAssetEdit(false);
     }
   };
 
@@ -143,9 +261,12 @@ export default function AdminDashboardPage() {
   };
 
   useEffect(() => {
+    if (!currentUser) return;
     fetchOverview();
-    fetchUsers();
-  }, []);
+    if (currentUser.role === "admin") {
+      fetchUsers();
+    }
+  }, [currentUser?.role]);
 
   const handleUpdatePermission = async (
     userId: string,
@@ -178,6 +299,8 @@ export default function AdminDashboardPage() {
       }, 5000);
     }
   };
+
+  const genuineAssets = assets.filter((a) => !a.isDemonstration);
 
   const filteredUsers = usersList.filter((u) => {
     const q = userSearchTerm.toLowerCase();
@@ -288,7 +411,7 @@ export default function AdminDashboardPage() {
               DARBAAR Administration & Curatorial Control
             </h1>
             <span className="text-[10px] uppercase tracking-widest text-[#A68A55] border border-[#A68A55]/40 px-2 py-0.5 whitespace-nowrap">
-              Superadmin Mode
+              {currentUser.role === "admin" ? "Superadmin Mode" : "Advisory Operations"}
             </span>
           </div>
           <div className="flex items-center space-x-4">
@@ -315,17 +438,23 @@ export default function AdminDashboardPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center space-x-5 sm:space-x-8 overflow-x-auto text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.16em]">
           {[
             { id: "overview", label: "Executive Overview" },
+            { id: "consignments", label: "Consignments & Valuations" },
             { id: "assets", label: "Asset Management" },
-            { id: "permissions", label: "Curator Permissions & Consignors" },
+            ...(currentUser.role === "admin"
+              ? [{ id: "permissions", label: "Curator Permissions & Consignors" }]
+              : []),
             { id: "enquiries", label: "Enquiries & Advisory" },
             { id: "verification", label: "Specialist Reports" },
-            { id: "audit", label: "Audit Logs & Security" },
+            ...(currentUser.role === "admin"
+              ? [{ id: "audit", label: "Audit Logs & Security" }]
+              : []),
           ].map((tab) => (
             <button
               key={tab.id}
               onClick={() => {
                 setActiveSection(tab.id as any);
-                if (tab.id === "permissions") fetchUsers();
+                if (tab.id === "permissions" && currentUser.role === "admin") fetchUsers();
+                if (tab.id === "audit" && currentUser.role === "admin") fetchFilteredAuditLogs();
               }}
               className={`py-4 border-b-2 font-medium whitespace-nowrap transition-colors ${
                 activeSection === tab.id
@@ -431,6 +560,32 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div className="bg-white p-5 border border-[#E5E5EA] space-y-1">
+                <span className="text-[10px] uppercase text-[#686868]">Consignment Submissions</span>
+                <p className="text-2xl font-serif font-bold text-[#111111]">
+                  {loadingOverview ? "..." : liveStats?.totalConsignments ?? 0}
+                </p>
+                <p className="text-[11px] text-[#745B2D]">
+                  {liveStats ? `${liveStats.pendingConsignments ?? 0} Awaiting Action` : ""}
+                </p>
+              </div>
+              <div className="bg-white p-5 border border-[#E5E5EA] space-y-1">
+                <span className="text-[10px] uppercase text-[#686868]">Valuation Proposals</span>
+                <p className="text-2xl font-serif font-bold text-[#111111]">
+                  {loadingOverview ? "..." : liveStats?.totalValuations ?? 0}
+                </p>
+                <p className="text-[11px] text-[#686868]">Issued Preliminary Ranges</p>
+              </div>
+              <div className="bg-white p-5 border border-[#E5E5EA] space-y-1">
+                <span className="text-[10px] uppercase text-[#686868]">Private Documents</span>
+                <p className="text-2xl font-serif font-bold text-[#111111]">
+                  {loadingOverview ? "..." : liveStats?.totalDocuments ?? 0}
+                </p>
+                <p className="text-[11px] text-[#686868]">Access-Controlled Records</p>
+              </div>
+            </div>
+
             {/* Curated Inventory Table */}
             <div className="bg-white border border-[#E5E5EA] p-4 sm:p-6 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -460,7 +615,7 @@ export default function AdminDashboardPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E5E5EA]">
-                    {assets.length === 0 ? (
+                    {genuineAssets.length === 0 ? (
                       <tr>
                         <td colSpan={6} className="p-8 text-center text-[#686868] bg-[#F7F5F0]">
                           <p className="text-sm font-serif text-[#111111]">No Specimens Inscribed in Active Catalogue</p>
@@ -470,7 +625,7 @@ export default function AdminDashboardPage() {
                         </td>
                       </tr>
                     ) : (
-                      assets.map((asset) => (
+                      genuineAssets.map((asset) => (
                         <tr key={asset.id} className="hover:bg-[#F7F5F0]/50">
                           <td className="p-3 font-mono text-[#111111]">{asset.referenceNumber}</td>
                           <td className="p-3">
@@ -504,6 +659,17 @@ export default function AdminDashboardPage() {
           </div>
         )}
 
+        {/* CONSIGNMENTS & VALUATIONS TAB */}
+        {activeSection === "consignments" && (
+          <ConsignmentOperationsPanel
+            userRole={currentUser.role}
+            onDataChanged={() => {
+              fetchOverview();
+              refreshAssets();
+            }}
+          />
+        )}
+
         {/* ASSET MANAGEMENT TAB */}
         {activeSection === "assets" && (
           <div className="space-y-6">
@@ -524,13 +690,13 @@ export default function AdminDashboardPage() {
               </button>
             </div>
 
-            {assets.length === 0 ? (
+            {genuineAssets.length === 0 ? (
               <div className="bg-white border border-[#E5E5EA] p-12 text-center space-y-4">
                 <Package className="w-10 h-10 text-[#A68A55] mx-auto" />
                 <div className="space-y-1">
                   <h3 className="text-lg font-serif text-[#111111]">Curatorial Specimen Registry is Clear</h3>
                   <p className="text-xs text-[#686868] max-w-md mx-auto leading-relaxed">
-                    No specimen records currently exist in the database. Use the button below to upload genuine high-resolution images, set valuation parameters, and publish real holdings.
+                    No genuine specimen records currently exist in the database. Use the button below to upload genuine high-resolution images, set valuation parameters, and publish real holdings.
                   </p>
                 </div>
                 <button
@@ -543,7 +709,7 @@ export default function AdminDashboardPage() {
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {assets.map((asset) => (
+                {genuineAssets.map((asset) => (
                   <div key={asset.id} className="bg-white border border-[#E5E5EA] overflow-hidden flex flex-col group">
                     <div className="relative h-48 w-full bg-[#EAE5DC]">
                       <img
@@ -572,17 +738,135 @@ export default function AdminDashboardPage() {
                         <span className="font-serif font-semibold text-[#263A31]">
                           {formatRange(asset.valuationMinUSD, asset.valuationMaxUSD)}
                         </span>
-                        <button
-                          onClick={() => openSpecimenModal(asset)}
-                          className="text-[11px] uppercase tracking-wider text-[#A68A55] font-semibold hover:underline"
-                        >
-                          Scorecard →
-                        </button>
+                        <div className="flex items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() => handleStartEditAsset(asset)}
+                            className="text-[11px] uppercase tracking-wider text-[#263A31] font-semibold hover:underline"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            onClick={() => openSpecimenModal(asset)}
+                            className="text-[11px] uppercase tracking-wider text-[#A68A55] font-semibold hover:underline"
+                          >
+                            Scorecard →
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>
                 ))}
               </div>
+            )}
+
+            {editingAssetId && (
+              <form
+                onSubmit={handleSaveAssetEdit}
+                className="bg-white border border-[#A68A55] p-6 space-y-4"
+              >
+                <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-3">
+                  <h3 className="text-lg font-serif text-[#111111]">Edit Permitted Asset Fields</h3>
+                  <button
+                    type="button"
+                    onClick={() => setEditingAssetId(null)}
+                    className="text-xs text-[#686868] hover:text-[#111111]"
+                  >
+                    Cancel
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                  <div className="space-y-1">
+                    <label className="font-medium text-[#111111]">Title</label>
+                    <input
+                      type="text"
+                      required
+                      value={editAssetForm.title}
+                      onChange={(e) =>
+                        setEditAssetForm((f) => ({ ...f, title: e.target.value }))
+                      }
+                      className="w-full min-h-[40px] px-3 py-2 border border-[#E5E5EA]"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="font-medium text-[#111111]">Verification Stage</label>
+                    <select
+                      value={editAssetForm.verificationStatus}
+                      onChange={(e) =>
+                        setEditAssetForm((f) => ({ ...f, verificationStatus: e.target.value }))
+                      }
+                      className="w-full min-h-[40px] px-3 py-2 border border-[#E5E5EA]"
+                    >
+                      {[
+                        "Not Yet Established",
+                        "Pending Verification",
+                        "Seller Documentation",
+                        "Preliminary Review",
+                        "Third-Party Assessment",
+                        "Independent Authentication",
+                        "Verified Provenance",
+                      ].map((vs) => (
+                        <option key={vs} value={vs}>
+                          {vs}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="space-y-1">
+                    <label className="font-medium text-[#111111]">Valuation Min (USD)</label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={editAssetForm.valuationMinUSD}
+                      onChange={(e) =>
+                        setEditAssetForm((f) => ({ ...f, valuationMinUSD: e.target.value }))
+                      }
+                      className="w-full min-h-[40px] px-3 py-2 border border-[#E5E5EA]"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="font-medium text-[#111111]">Valuation Max (USD)</label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={editAssetForm.valuationMaxUSD}
+                      onChange={(e) =>
+                        setEditAssetForm((f) => ({ ...f, valuationMaxUSD: e.target.value }))
+                      }
+                      className="w-full min-h-[40px] px-3 py-2 border border-[#E5E5EA]"
+                    />
+                  </div>
+                  <div className="space-y-1 md:col-span-2">
+                    <label className="font-medium text-[#111111]">Condition Summary</label>
+                    <textarea
+                      rows={2}
+                      value={editAssetForm.conditionSummary}
+                      onChange={(e) =>
+                        setEditAssetForm((f) => ({ ...f, conditionSummary: e.target.value }))
+                      }
+                      className="w-full px-3 py-2 border border-[#E5E5EA]"
+                    />
+                  </div>
+                  <div className="space-y-1 md:col-span-2">
+                    <label className="font-medium text-[#111111]">Provenance Summary</label>
+                    <textarea
+                      rows={2}
+                      value={editAssetForm.provenanceSummary}
+                      onChange={(e) =>
+                        setEditAssetForm((f) => ({ ...f, provenanceSummary: e.target.value }))
+                      }
+                      className="w-full px-3 py-2 border border-[#E5E5EA]"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  disabled={savingAssetEdit}
+                  className="min-h-[42px] px-5 py-2 bg-[#263A31] text-white text-xs uppercase tracking-wider"
+                >
+                  {savingAssetEdit ? "Saving..." : "Save Asset Changes"}
+                </button>
+              </form>
             )}
           </div>
         )}
@@ -813,19 +1097,55 @@ export default function AdminDashboardPage() {
                         <td className="p-3 uppercase text-[10px] text-[#A68A55]">{enq.preferredSalon || "Unspecified"}</td>
                         <td className="p-3 text-[11px] text-[#686868]">{enq.inquiryType}</td>
                         <td className="p-3">
-                          <select
-                            aria-label={`Status for ${enq.fullName}`}
-                            disabled={updatingEnquiryId === enq._id}
-                            value={enq.status || "pending"}
-                            onChange={(e) => handleUpdateEnquiryStatus(enq._id, e.target.value)}
-                            className="px-2 py-1 rounded text-[10px] font-medium uppercase tracking-wider bg-[#EAE5DC] text-[#263A31] border border-[#E5E5EA] disabled:opacity-50"
-                          >
-                            <option value="pending">pending</option>
-                            <option value="under_review">under_review</option>
-                            <option value="contacted">contacted</option>
-                            <option value="scheduled">scheduled</option>
-                            <option value="closed">closed</option>
-                          </select>
+                          <div className="space-y-1.5">
+                            <select
+                              aria-label={`Status for ${enq.fullName}`}
+                              disabled={updatingEnquiryId === enq._id}
+                              value={enq.status || "pending"}
+                              onChange={(e) =>
+                                handleUpdateEnquiryStatus(
+                                  enq._id,
+                                  e.target.value,
+                                  enquiryNotesById[enq._id]
+                                )
+                              }
+                              className="px-2 py-1 rounded text-[10px] font-medium uppercase tracking-wider bg-[#EAE5DC] text-[#263A31] border border-[#E5E5EA] disabled:opacity-50"
+                            >
+                              <option value="pending">pending</option>
+                              <option value="under_review">under_review</option>
+                              <option value="contacted">contacted</option>
+                              <option value="scheduled">scheduled</option>
+                              <option value="closed">closed</option>
+                            </select>
+                            <div className="flex items-center gap-1">
+                              <input
+                                type="text"
+                                placeholder="Internal note..."
+                                value={enquiryNotesById[enq._id] ?? ""}
+                                onChange={(e) =>
+                                  setEnquiryNotesById((prev) => ({
+                                    ...prev,
+                                    [enq._id]: e.target.value,
+                                  }))
+                                }
+                                className="px-2 py-1 text-[10px] bg-[#F7F5F0] border border-[#E5E5EA] w-36"
+                              />
+                              <button
+                                type="button"
+                                disabled={updatingEnquiryId === enq._id}
+                                onClick={() =>
+                                  handleUpdateEnquiryStatus(
+                                    enq._id,
+                                    enq.status || "pending",
+                                    enquiryNotesById[enq._id]
+                                  )
+                                }
+                                className="px-2 py-1 text-[10px] bg-white border border-[#E5E5EA] text-[#263A31]"
+                              >
+                                Save
+                              </button>
+                            </div>
+                          </div>
                         </td>
                         <td className="p-3 text-right">
                           <a
@@ -854,7 +1174,7 @@ export default function AdminDashboardPage() {
               </p>
             </div>
 
-            {assets.length === 0 ? (
+            {genuineAssets.length === 0 ? (
               <div className="bg-[#F7F5F0] border border-[#E5E5EA] p-8 text-center space-y-2">
                 <FileCheck className="w-8 h-8 text-[#A68A55] mx-auto" />
                 <h3 className="text-base font-serif text-[#111111]">No Documentation Records on File</h3>
@@ -864,7 +1184,7 @@ export default function AdminDashboardPage() {
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {assets.map((asset) => {
+                {genuineAssets.map((asset) => {
                   const verification = resolveVerificationDisplay(asset);
                   return (
                     <div key={asset.id} className="p-5 bg-[#F7F5F0] border border-[#E5E5EA] space-y-3">
@@ -889,14 +1209,69 @@ export default function AdminDashboardPage() {
           </div>
         )}
 
-        {/* AUDIT LOGS TAB */}
-        {activeSection === "audit" && (
+        {/* AUDIT LOGS TAB (ADMIN ONLY) */}
+        {activeSection === "audit" && currentUser.role === "admin" && (
           <div className="bg-white border border-[#E5E5EA] p-4 sm:p-6 space-y-6">
-            <div>
-              <h2 className="text-lg sm:text-xl font-serif text-[#111111]">System Audit Logs & Security Telemetry</h2>
-              <p className="text-xs text-[#686868] mt-0.5">
-                Immutable chronological event trail of curatorial actions, admissions, and confidential inquiries.
-              </p>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="text-lg sm:text-xl font-serif text-[#111111]">System Audit Logs &amp; Security Telemetry</h2>
+                <p className="text-xs text-[#686868] mt-0.5">
+                  Immutable chronological event trail of curatorial actions, consignments, documents, and inquiries.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={fetchFilteredAuditLogs}
+                className="min-h-[38px] px-4 py-1.5 bg-[#263A31] text-white text-[11px] uppercase tracking-wider"
+              >
+                Apply Filters
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+              <input
+                type="text"
+                placeholder="Actor email or name..."
+                value={auditFilters.actor}
+                onChange={(e) => setAuditFilters((f) => ({ ...f, actor: e.target.value }))}
+                className="min-h-[38px] px-3 py-1.5 bg-[#F7F5F0] border border-[#E5E5EA]"
+              />
+              <input
+                type="text"
+                placeholder="Action (e.g. CONSIGNMENT)..."
+                value={auditFilters.action}
+                onChange={(e) => setAuditFilters((f) => ({ ...f, action: e.target.value }))}
+                className="min-h-[38px] px-3 py-1.5 bg-[#F7F5F0] border border-[#E5E5EA]"
+              />
+              <select
+                aria-label="Filter audit logs by entity"
+                value={auditFilters.entityType}
+                onChange={(e) => setAuditFilters((f) => ({ ...f, entityType: e.target.value }))}
+                className="min-h-[38px] px-3 py-1.5 bg-[#F7F5F0] border border-[#E5E5EA]"
+              >
+                <option value="">All Entities</option>
+                <option value="Consignment">Consignment</option>
+                <option value="Valuation">Valuation</option>
+                <option value="SecureDocument">SecureDocument</option>
+                <option value="Asset">Asset</option>
+                <option value="Enquiry">Enquiry</option>
+                <option value="Collection">Collection</option>
+                <option value="User">User</option>
+              </select>
+              <input
+                type="date"
+                aria-label="Start date"
+                value={auditFilters.startDate}
+                onChange={(e) => setAuditFilters((f) => ({ ...f, startDate: e.target.value }))}
+                className="min-h-[38px] px-3 py-1.5 bg-[#F7F5F0] border border-[#E5E5EA]"
+              />
+              <input
+                type="date"
+                aria-label="End date"
+                value={auditFilters.endDate}
+                onChange={(e) => setAuditFilters((f) => ({ ...f, endDate: e.target.value }))}
+                className="min-h-[38px] px-3 py-1.5 bg-[#F7F5F0] border border-[#E5E5EA]"
+              />
             </div>
 
             <div className="overflow-x-auto">
@@ -910,7 +1285,7 @@ export default function AdminDashboardPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E5E5EA] font-mono text-[11px]">
-                  {loadingOverview ? (
+                  {loadingOverview || loadingAuditLogs ? (
                     <tr>
                       <td colSpan={4} className="p-6 text-center text-[#686868] font-sans">
                         Loading audit records from database...

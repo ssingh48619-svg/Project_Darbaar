@@ -104,6 +104,19 @@ export async function optionalAuthenticate(
   next();
 }
 
+export function requireRoles(...roles: Array<"client" | "dealer" | "advisor" | "admin">) {
+  return (req: AuthenticatedRequest, res: Response, next: NextFunction): void => {
+    if (!req.user || !roles.includes(req.user.role)) {
+      res.status(403).json({
+        success: false,
+        error: "Access restricted. Insufficient privileges for this action.",
+      });
+      return;
+    }
+    next();
+  };
+}
+
 export function authorize(...roles: Array<"client" | "dealer" | "advisor" | "admin">) {
   return (req: AuthenticatedRequest, res: Response, next: NextFunction): void => {
     if (!req.user || !roles.includes(req.user.role)) {

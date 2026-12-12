@@ -64,7 +64,6 @@ const ProvenanceRecordSchema = new Schema<IProvenanceRecord>(
   { timestamps: true }
 );
 
-export const ProvenanceRecord = mongoose.model<IProvenanceRecord>(
-  "ProvenanceRecord",
-  ProvenanceRecordSchema
-);
+export const ProvenanceRecord =
+  mongoose.models.ProvenanceRecord ||
+  mongoose.model<IProvenanceRecord>("ProvenanceRecord", ProvenanceRecordSchema);

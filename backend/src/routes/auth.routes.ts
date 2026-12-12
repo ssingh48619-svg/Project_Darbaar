@@ -4,6 +4,7 @@ import {
   login,
   logout,
   getMe,
+  updateMe,
   verifyOtp,
   resendOtp,
   forgotPassword,
@@ -22,6 +23,7 @@ import {
   ResendOtpSchema,
   ForgotPasswordSchema,
   ResetPasswordSchema,
+  UpdateProfileSchema,
 } from "../validators/auth.validator";
 
 const router = Router();
@@ -37,5 +39,6 @@ router.post("/forgot-password", authLimiter, validate(ForgotPasswordSchema), for
 router.post("/reset-password", authLimiter, validate(ResetPasswordSchema), resetPassword);
 router.post("/logout", logout);
 router.get("/me", authenticate, getMe);
+router.patch("/me", authenticate, validate(UpdateProfileSchema), updateMe);
 
 export default router;

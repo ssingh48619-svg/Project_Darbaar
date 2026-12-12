@@ -14,6 +14,9 @@ import advisoryRoutes from "./routes/advisory.routes";
 import collectionRoutes from "./routes/collection.routes";
 import adminRoutes from "./routes/admin.routes";
 import uploadRoutes from "./routes/upload.routes";
+import consignmentRoutes from "./routes/consignment.routes";
+import valuationRoutes from "./routes/valuation.routes";
+import documentRoutes from "./routes/document.routes";
 
 export function createApp(): Application {
   validateProductionEnv();
@@ -69,6 +72,9 @@ export function createApp(): Application {
   app.use("/api/collections", collectionRoutes);
   app.use("/api/admin", adminRoutes);
   app.use("/api/upload", uploadRoutes);
+  app.use("/api/consignments", consignmentRoutes);
+  app.use("/api/valuations", valuationRoutes);
+  app.use("/api/documents", documentRoutes);
 
   // 404 Handler
   app.use((_req: Request, res: Response) => {

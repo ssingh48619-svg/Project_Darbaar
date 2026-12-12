@@ -12,7 +12,7 @@
     "seed:demo": "ts-node src/utils/seedDemo.ts",
     "test:credentials": "ts-node src/utils/test-credentials.ts",
     "lint": "eslint . --ext .ts",
-    "test": "node -r ts-node/register/transpile-only --test tests/security.test.ts tests/marketplace.test.ts"
+    "test": "node -r ts-node/register/transpile-only --test tests/security.test.ts tests/marketplace.test.ts tests/phaseD.test.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

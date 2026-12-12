@@ -6,25 +6,48 @@ import { Enquiry } from "../models/Enquiry";
 import { AdvisoryRequest } from "../models/AdvisoryRequest";
 import { User } from "../models/User";
 import { AuditLog } from "../models/AuditLog";
+import { Consignment } from "../models/Consignment";
+import { Valuation } from "../models/Valuation";
+import { SecureDocument } from "../models/SecureDocument";
 import { logAuditEvent } from "../services/audit.service";
 
-export async function getOverviewStats(_req: AuthenticatedRequest, res: Response): Promise<void> {
+export async function getOverviewStats(req: AuthenticatedRequest, res: Response): Promise<void> {
   try {
-    const [totalAssets, totalEnquiries, pendingEnquiries, totalAdvisories, totalUsers, auditLogs] =
-      await Promise.all([
-        Asset.countDocuments(),
-        Enquiry.countDocuments(),
-        Enquiry.countDocuments({ status: "pending" }),
-        AdvisoryRequest.countDocuments(),
-        User.countDocuments(),
-        AuditLog.find()
-          .sort({ timestamp: -1 })
-          .limit(20)
-          .populate("userId", "fullName email role"),
-      ]);
+    const isAdmin = req.user?.role === "admin";
+    const [
+      totalAssets,
+      totalEnquiries,
+      pendingEnquiries,
+      totalAdvisories,
+      totalUsers,
+      totalConsignments,
+      pendingConsignments,
+      totalValuations,
+      totalDocuments,
+      auditLogs,
+    ] = await Promise.all([
+      Asset.countDocuments(),
+      Enquiry.countDocuments(),
+      Enquiry.countDocuments({ status: "pending" }),
+      AdvisoryRequest.countDocuments(),
+      User.countDocuments(),
+      Consignment.countDocuments(),
+      Consignment.countDocuments({
+        status: { $in: ["Submitted", "Under Review", "Documentation Required", "Verification Pending"] },
+      }),
+      Valuation.countDocuments(),
+      SecureDocument.countDocuments({ isDeleted: false }),
+      isAdmin
+        ? AuditLog.find()
+            .sort({ timestamp: -1 })
+            .limit(20)
+            .populate("userId", "fullName email role")
+        : Promise.resolve([]),
+    ]);
 
-    // Aggregate total indicative catalogued asset value directly from valuationMinUSD / valuationMaxUSD
+    // Aggregate total indicative catalogued asset value directly from valuationMinUSD / valuationMaxUSD (excluding demonstration items)
     const valuationAggregation = await Asset.aggregate([
+      { $match: { isDemonstration: { $ne: true } } },
       {
         $group: {
           _id: null,
@@ -48,8 +71,12 @@ export async function getOverviewStats(_req: AuthenticatedRequest, res: Response
         pendingEnquiries,
         totalAdvisories,
         totalUsers,
+        totalConsignments,
+        pendingConsignments,
+        totalValuations,
+        totalDocuments,
         assetsUnderManagementUSD: aum,
-        valuationBasis: "Midpoint of indicative USD valuation ranges across catalogued assets",
+        valuationBasis: "Midpoint of indicative USD valuation ranges across genuine catalogued assets",
       },
       recentAuditLogs: auditLogs,
     });
@@ -80,19 +107,63 @@ export async function getUsers(_req: AuthenticatedRequest, res: Response): Promi
   }
 }
 
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 export async function getAuditLogs(req: AuthenticatedRequest, res: Response): Promise<void> {
   try {
     const limitParam = Math.min(Math.max(Number(req.query.limit) || 50, 1), 100);
     const pageParam = Math.max(Number(req.query.page) || 1, 1);
     const skip = (pageParam - 1) * limitParam;
 
+    const filter: Record<string, unknown> = {};
+    if (typeof req.query.action === "string" && req.query.action.trim()) {
+      filter.action = new RegExp(escapeRegex(req.query.action.trim()), "i");
+    }
+    if (typeof req.query.entityType === "string" && req.query.entityType.trim()) {
+      filter.entityType = req.query.entityType.trim();
+    }
+    if (typeof req.query.actor === "string" && req.query.actor.trim()) {
+      const actorStr = req.query.actor.trim();
+      if (mongoose.Types.ObjectId.isValid(actorStr)) {
+        filter.userId = actorStr;
+      } else {
+        const matchingUsers = await User.find({
+          $or: [
+            { email: new RegExp(escapeRegex(actorStr), "i") },
+            { fullName: new RegExp(escapeRegex(actorStr), "i") },
+          ],
+        }).select("_id");
+        filter.userId = { $in: matchingUsers.map((u) => u._id) };
+      }
+    }
+
+    const startDateRaw = typeof req.query.startDate === "string" ? req.query.startDate.trim() : "";
+    const endDateRaw = typeof req.query.endDate === "string" ? req.query.endDate.trim() : "";
+    if (startDateRaw || endDateRaw) {
+      const tsRange: Record<string, Date> = {};
+      if (startDateRaw) {
+        const sd = new Date(startDateRaw);
+        if (!Number.isNaN(sd.getTime())) tsRange.$gte = sd;
+      }
+      if (endDateRaw) {
+        const ed = new Date(endDateRaw);
+        if (!Number.isNaN(ed.getTime())) {
+          ed.setHours(23, 59, 59, 999);
+          tsRange.$lte = ed;
+        }
+      }
+      if (Object.keys(tsRange).length > 0) filter.timestamp = tsRange;
+    }
+
     const [logs, total] = await Promise.all([
-      AuditLog.find()
+      AuditLog.find(filter)
         .sort({ timestamp: -1 })
         .skip(skip)
         .limit(limitParam)
         .populate("userId", "fullName email role"),
-      AuditLog.countDocuments(),
+      AuditLog.countDocuments(filter),
     ]);
 
     res.status(200).json({
