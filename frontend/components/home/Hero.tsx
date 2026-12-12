@@ -196,7 +196,7 @@ export function Hero() {
           </div>
 
           {/* Right Editorial Visual Composition */}
-          <div className="lg:col-span-6 min-w-0 relative">
+          <div className="lg:col-span-6 min-w-0 relative pb-6 sm:pb-8 lg:pb-6">
             <div className="relative mx-auto max-w-md lg:max-w-none">
               {/* Primary Architectural / Fine Object Image — Aperture + Parallax */}
               <div
@@ -229,8 +229,8 @@ export function Hero() {
                 </Parallax>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
 
-                {/* Overlaid Caption Card */}
-                <div className="absolute bottom-3 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-6 p-3 sm:p-4 bg-white/95 backdrop-blur-md border border-[#E5E5EA] shadow-lg">
+                {/* Overlaid Caption Card (offset right of floating watch inset on sm+) */}
+                <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-[10.5rem] md:left-[10.25rem] xl:left-[10.75rem] sm:right-5 p-3 sm:p-4 bg-white/95 backdrop-blur-md border border-[#E5E5EA] shadow-lg">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                     <div>
                       <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-[#A68A55] font-semibold block">
@@ -253,7 +253,7 @@ export function Hero() {
                 toYPercent={WATCH_PARALLAX_TO_Y}
                 start="top bottom"
                 end="bottom top"
-                className="hidden sm:block absolute -bottom-6 left-2 lg:-left-8 w-44 lg:w-48 h-52 lg:h-56 z-10"
+                className="hidden sm:block absolute -bottom-6 left-2 md:-left-4 xl:-left-8 w-36 md:w-40 xl:w-44 h-44 md:h-48 xl:h-52 z-10"
               >
                 <div data-cursor="inspect" className="w-full h-full bg-white border border-[#E5E5EA] shadow-2xl p-2">
                   <div className="relative w-full h-full overflow-hidden bg-[#F7F5F0]">

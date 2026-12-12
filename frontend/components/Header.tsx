@@ -164,16 +164,16 @@ export function Header() {
             : "bg-white/98 backdrop-blur-xs border-[#E5E5EA]"
         } ${isHidden ? "-translate-y-full" : "translate-y-0"}`}
       >
-        {/* 1. Top Utility Row — Desktop (>=1024px) full controls; Mobile single-line truncated tagline */}
-        <div className="bg-[#263A31] text-[#F7F5F0] text-xs py-1.5 lg:py-2 border-b border-[#1B2A23]">
+        {/* 1. Top Utility Row — Desktop (>=1280px) full controls; Mobile/Tablet single-line truncated tagline */}
+        <div className="bg-[#263A31] text-[#F7F5F0] text-xs py-1.5 xl:py-2 border-b border-[#1B2A23]">
           <div className="darbaar-container flex items-center justify-between gap-4">
-            <div className="flex items-center space-x-2 text-[10px] lg:text-[11px] tracking-[0.2em] uppercase text-[#EAE5DC]/90 font-light min-w-0">
+            <div className="flex items-center space-x-2 text-[10px] xl:text-[11px] tracking-[0.2em] uppercase text-[#EAE5DC]/90 font-light min-w-0">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C4AC79] flex-shrink-0"></span>
               <span className="truncate">Where Heritage Meets Rarity</span>
             </div>
 
-            {/* Desktop Utilities (below 1024px these move into the hamburger drawer) */}
-            <div className="hidden lg:flex items-center space-x-4 xl:space-x-5 text-[11px] tracking-wider flex-shrink-0">
+            {/* Desktop Utilities (below 1280px these move into the hamburger drawer) */}
+            <div className="hidden xl:flex items-center space-x-4 xl:space-x-5 text-[11px] tracking-wider flex-shrink-0">
               {/* Currency Dropdown */}
               <div className="relative">
                 <button
@@ -343,17 +343,17 @@ export function Header() {
 
         {/* 2. Main Editorial Header Bar */}
         <div className="darbaar-container">
-          <div className="flex items-center justify-between h-16 sm:h-20 gap-3 lg:gap-4">
+          <div className="flex items-center justify-between h-16 sm:h-20 gap-3 xl:gap-4">
             {/* Left: Brand Crest & Typography */}
             <Link
               href="/"
-              className="group min-h-[46px] py-1 flex items-center space-x-2.5 sm:space-x-3 min-w-0 flex-shrink"
+              className="group min-h-[46px] py-1 flex items-center space-x-2.5 sm:space-x-3 min-w-0 sm:flex-shrink-0"
             >
               <div className="relative p-0.5 rounded-sm bg-gradient-to-br from-[#C4AC79]/40 via-transparent to-[#A68A55]/20 flex-shrink-0">
                 <DarbaarCrest className="w-9 h-9 sm:w-10 sm:h-10 shadow-sm transition-transform" />
               </div>
               <div className="flex flex-col items-start min-w-0">
-                <span className="text-lg sm:text-2xl font-serif tracking-[0.16em] sm:tracking-[0.22em] text-[#111111] font-normal group-hover:text-[#745B2D] transition-colors uppercase leading-tight truncate">
+                <span className="text-lg sm:text-2xl font-serif tracking-[0.16em] sm:tracking-[0.22em] text-[#111111] font-normal group-hover:text-[#745B2D] transition-colors uppercase leading-tight whitespace-nowrap">
                   DARBAAR
                 </span>
                 <span className="text-[8px] sm:text-[9px] tracking-[0.14em] sm:tracking-[0.26em] text-[#5A5A5A] uppercase font-light -mt-0.5 truncate max-w-full">
@@ -362,10 +362,10 @@ export function Header() {
               </div>
             </Link>
 
-            {/* Center: Desktop Editorial Nav (>=1024px) */}
+            {/* Center: Desktop Editorial Nav (>=1280px) */}
             <nav
               aria-label="Main Navigation"
-              className="hidden lg:flex items-center space-x-3.5 xl:space-x-6 flex-shrink-0"
+              className="hidden xl:flex items-center space-x-4 2xl:space-x-6 flex-shrink-0"
             >
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;
@@ -373,7 +373,7 @@ export function Header() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`darbaar-gold-sweep text-[10px] xl:text-[11px] uppercase tracking-[0.14em] xl:tracking-[0.16em] whitespace-nowrap transition-colors duration-300 py-2 border-b-2 ${
+                    className={`darbaar-gold-sweep text-[11px] uppercase tracking-[0.14em] 2xl:tracking-[0.16em] whitespace-nowrap transition-colors duration-300 py-2 border-b-2 ${
                       isActive
                         ? "text-[#111111] border-[#A68A55] font-semibold"
                         : "text-[#5A5A5A] border-transparent hover:text-[#111111]"
@@ -385,13 +385,13 @@ export function Header() {
               })}
             </nav>
 
-            {/* Right: Desktop CTA (>=1024px) & Mobile Drawer Trigger (<1024px) */}
+            {/* Right: Desktop CTA (>=1280px) & Mobile/Tablet Drawer Trigger (<1280px) */}
             <div className="flex items-center space-x-2 flex-shrink-0">
-              <MagneticButton className="hidden lg:inline-block">
+              <MagneticButton className="hidden xl:inline-block">
                 <button
                   type="button"
                   onClick={() => openInquiryModal()}
-                  className="darbaar-gold-sweep min-h-[44px] inline-flex items-center justify-center px-4 xl:px-5 py-2.5 text-[10px] xl:text-[11px] uppercase tracking-[0.16em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] border border-[#263A31] transition-colors duration-500 shadow-xs whitespace-nowrap"
+                  className="darbaar-gold-sweep min-h-[44px] inline-flex items-center justify-center px-4 2xl:px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] border border-[#263A31] transition-colors duration-500 shadow-xs whitespace-nowrap"
                 >
                   Private Advisory
                 </button>
@@ -401,7 +401,7 @@ export function Header() {
                 ref={menuBtnRef}
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-[#111111] hover:text-[#745B2D] transition-colors"
+                className="xl:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-[#111111] hover:text-[#745B2D] transition-colors"
                 aria-label="Toggle Navigation"
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-nav-drawer"
@@ -413,7 +413,7 @@ export function Header() {
         </div>
       </header>
 
-      {/* Full-Height 100dvh Mobile & Tablet Drawer (<1024px) with Focus Trap */}
+      {/* Full-Height 100dvh Mobile & Tablet Drawer (<1280px) with Focus Trap */}
       {mobileMenuOpen && (
         <div
           id="mobile-nav-drawer"
@@ -421,7 +421,7 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Navigation Menu"
-          className="lg:hidden fixed inset-0 z-50 h-[100dvh] w-full bg-[#F7F5F0] text-[#111111] flex flex-col overflow-y-auto pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+          className="xl:hidden fixed inset-0 z-50 h-[100dvh] w-full bg-[#F7F5F0] text-[#111111] flex flex-col overflow-y-auto pb-[max(1.5rem,env(safe-area-inset-bottom))]"
         >
           {/* Drawer Header Bar */}
           <div className="flex items-center justify-between px-4 sm:px-6 h-16 border-b border-[#E5E5EA] bg-white flex-shrink-0">
