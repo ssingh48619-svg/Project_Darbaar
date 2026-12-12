@@ -192,7 +192,8 @@ html.dark .bg-\[\#FFFFFF\],
 html.dark .bg-white\/98,
 html.dark .bg-white\/95,
 html.dark .bg-white\/90,
-html.dark .bg-white\/60 {
+html.dark .bg-white\/60,
+html.dark .bg-\[\#F8F6F2\] {
   background-color: #141916 !important;
 }
 
@@ -257,8 +258,9 @@ html.dark button.bg-\[\#F7F5F0\] {
 }
 
 /* Interactive States & Hovers (only when hover is supported) */
-@media (hover: hover) {
-  html.dark .hover\:bg-\[\#F7F5F0\]:hover {
+@media (hover:hover) {
+  html.dark .hover\:bg-\[\#F7F5F0\]:hover,
+  html.dark .hover\:bg-\[\#F0ECE3\]:hover {
     background-color: #1A221D !important;
   }
 

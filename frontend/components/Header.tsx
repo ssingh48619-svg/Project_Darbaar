@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Search,
   User,
@@ -14,6 +15,7 @@ import {
   Sun,
   Moon,
   LogOut,
+  ArrowUpRight,
 } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
 import { CURRENCIES, SupportedCurrency } from "@/lib/currency";
@@ -24,6 +26,50 @@ import { useReducedMotion } from "@/lib/motion";
 // Tweakable Header Scroll Motion Constants
 const HEADER_SCROLL_THRESHOLD_PX = 80;
 const HEADER_HIDE_DELTA_PX = 6;
+
+interface NavDropdownItem {
+  label: string;
+  subtitle: string;
+  href: string;
+  isArchiveFooter?: boolean;
+}
+
+const COLLECTIONS_ITEMS: NavDropdownItem[] = [
+  {
+    label: "Fine Art",
+    subtitle: "Court miniatures, modernist & classical works",
+    href: "/fine-art",
+  },
+  {
+    label: "Timepieces",
+    subtitle: "Haute horlogerie & royal complications",
+    href: "/timepieces",
+  },
+  {
+    label: "Rare Collectibles",
+    subtitle: "Objets d'art, manuscripts & rare artifacts",
+    href: "/collectibles",
+  },
+  {
+    label: "View All Archives",
+    subtitle: "Explore the complete curated catalogue",
+    href: "/marketplace",
+    isArchiveFooter: true,
+  },
+];
+
+const ADVISORY_ITEMS: NavDropdownItem[] = [
+  {
+    label: "Private Advisory",
+    subtitle: "Bespoke acquisition & collection mandates",
+    href: "/advisory",
+  },
+  {
+    label: "Provenance & Authentication",
+    subtitle: "Verification stages & documentation review",
+    href: "/provenance",
+  },
+];
 
 export function Header() {
   const pathname = usePathname();
@@ -40,30 +86,102 @@ export function Header() {
   const reducedMotion = useReducedMotion();
   const [currencyDropdownOpen, setCurrencyDropdownOpen] = useState(false);
   const [accountDropdownOpen, setAccountDropdownOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<"collections" | "advisory" | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileCollectionsOpen, setMobileCollectionsOpen] = useState(true);
+  const [mobileAdvisoryOpen, setMobileAdvisoryOpen] = useState(true);
   const [isScrolledPastThreshold, setIsScrolledPastThreshold] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
 
   const lastScrollYRef = useRef(0);
   const drawerRef = useRef<HTMLDivElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const desktopNavRef = useRef<HTMLElement>(null);
+  const utilityBarRef = useRef<HTMLDivElement>(null);
+  const collectionsBtnRef = useRef<HTMLButtonElement>(null);
+  const advisoryBtnRef = useRef<HTMLButtonElement>(null);
+  const collectionsPanelRef = useRef<HTMLDivElement>(null);
+  const advisoryPanelRef = useRef<HTMLDivElement>(null);
+  const hoverCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const navLinks = [
-    { label: "The House", href: "/about" },
-    { label: "Fine Art", href: "/fine-art" },
-    { label: "Timepieces", href: "/timepieces" },
-    { label: "Collectibles", href: "/collectibles" },
-    { label: "Private Sales", href: "/private-sales" },
-    { label: "Advisory", href: "/advisory" },
-    { label: "Provenance", href: "/provenance" },
-  ];
+  const isCollectionsActive =
+    pathname === "/fine-art" ||
+    pathname === "/timepieces" ||
+    pathname === "/collectibles" ||
+    pathname === "/marketplace" ||
+    pathname?.startsWith("/asset/");
+  const isAdvisoryActive = pathname === "/advisory" || pathname === "/provenance";
+
+  const clearHoverTimer = () => {
+    if (hoverCloseTimerRef.current) {
+      clearTimeout(hoverCloseTimerRef.current);
+      hoverCloseTimerRef.current = null;
+    }
+  };
+
+  const openDesktopDropdown = (name: "collections" | "advisory") => {
+    clearHoverTimer();
+    setCurrencyDropdownOpen(false);
+    setAccountDropdownOpen(false);
+    setActiveDropdown(name);
+  };
+
+  const scheduleCloseDesktopDropdown = () => {
+    clearHoverTimer();
+    hoverCloseTimerRef.current = setTimeout(() => {
+      setActiveDropdown(null);
+    }, 120);
+  };
 
   // Close drawer and dropdowns on route change
   useEffect(() => {
     setMobileMenuOpen(false);
+    setActiveDropdown(null);
     setCurrencyDropdownOpen(false);
     setAccountDropdownOpen(false);
   }, [pathname]);
+
+  // Outside-click dismissal & Escape key handling for desktop nav and utility dropdowns
+  useEffect(() => {
+    const handlePointerDown = (e: MouseEvent | TouchEvent) => {
+      const target = e.target as Node;
+      if (activeDropdown && desktopNavRef.current && !desktopNavRef.current.contains(target)) {
+        setActiveDropdown(null);
+      }
+      if (
+        (currencyDropdownOpen || accountDropdownOpen) &&
+        utilityBarRef.current &&
+        !utilityBarRef.current.contains(target)
+      ) {
+        setCurrencyDropdownOpen(false);
+        setAccountDropdownOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (activeDropdown) {
+        e.preventDefault();
+        const triggerToFocus =
+          activeDropdown === "collections" ? collectionsBtnRef.current : advisoryBtnRef.current;
+        setActiveDropdown(null);
+        triggerToFocus?.focus();
+      } else if (currencyDropdownOpen || accountDropdownOpen) {
+        setCurrencyDropdownOpen(false);
+        setAccountDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("touchstart", handlePointerDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      clearHoverTimer();
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("touchstart", handlePointerDown);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeDropdown, currencyDropdownOpen, accountDropdownOpen]);
 
   // Body scroll lock, Lenis stop event, Escape key & focus trap for mobile drawer (<1024px)
   useEffect(() => {
@@ -130,7 +248,13 @@ export function Header() {
       const pastThreshold = currentY > HEADER_SCROLL_THRESHOLD_PX;
       setIsScrolledPastThreshold(pastThreshold);
 
-      if (reducedMotion || mobileMenuOpen || currencyDropdownOpen || accountDropdownOpen) {
+      if (
+        reducedMotion ||
+        mobileMenuOpen ||
+        currencyDropdownOpen ||
+        accountDropdownOpen ||
+        activeDropdown !== null
+      ) {
         setIsHidden(false);
         lastScrollYRef.current = currentY;
         return;
@@ -149,7 +273,7 @@ export function Header() {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [reducedMotion, mobileMenuOpen, currencyDropdownOpen, accountDropdownOpen]);
+  }, [reducedMotion, mobileMenuOpen, currencyDropdownOpen, accountDropdownOpen, activeDropdown]);
 
   return (
     <>
@@ -164,16 +288,16 @@ export function Header() {
             : "bg-white/98 backdrop-blur-xs border-[#E5E5EA]"
         } ${isHidden ? "-translate-y-full" : "translate-y-0"}`}
       >
-        {/* 1. Top Utility Row — Desktop (>=1280px) full controls; Mobile/Tablet single-line truncated tagline */}
-        <div className="bg-[#263A31] text-[#F7F5F0] text-xs py-1.5 xl:py-2 border-b border-[#1B2A23]">
+        {/* 1. Top Utility Row — Desktop (>=1024px) full controls; Mobile/Tablet single-line truncated tagline */}
+        <div className="bg-[#263A31] text-[#F7F5F0] text-xs py-1.5 lg:py-2 border-b border-[#1B2A23]">
           <div className="darbaar-container flex items-center justify-between gap-4">
-            <div className="flex items-center space-x-2 text-[10px] xl:text-[11px] tracking-[0.2em] uppercase text-[#EAE5DC]/90 font-light min-w-0">
+            <div className="flex items-center space-x-2 text-[10px] lg:text-[11px] tracking-[0.2em] uppercase text-[#EAE5DC]/90 font-light min-w-0">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C4AC79] flex-shrink-0"></span>
               <span className="truncate">Where Heritage Meets Rarity</span>
             </div>
 
-            {/* Desktop Utilities (below 1280px these move into the hamburger drawer) */}
-            <div className="hidden xl:flex items-center space-x-4 xl:space-x-5 text-[11px] tracking-wider flex-shrink-0">
+            {/* Desktop Utilities (below 1024px these move into the hamburger drawer) */}
+            <div ref={utilityBarRef} className="hidden lg:flex items-center space-x-4 xl:space-x-5 text-[11px] tracking-wider flex-shrink-0">
               {/* Currency Dropdown */}
               <div className="relative">
                 <button
@@ -343,7 +467,7 @@ export function Header() {
 
         {/* 2. Main Editorial Header Bar */}
         <div className="darbaar-container">
-          <div className="flex items-center justify-between h-16 sm:h-20 gap-3 xl:gap-4">
+          <div className="flex items-center justify-between h-16 sm:h-20 gap-4">
             {/* Left: Brand Crest & Typography */}
             <Link
               href="/"
@@ -362,36 +486,257 @@ export function Header() {
               </div>
             </Link>
 
-            {/* Center: Desktop Editorial Nav (>=1280px) */}
+            {/* Center: Desktop Editorial Nav (4 grouped top-level items >=1024px) */}
             <nav
+              ref={desktopNavRef}
               aria-label="Main Navigation"
-              className="hidden xl:flex items-center space-x-4 2xl:space-x-6 flex-shrink-0"
+              className="hidden lg:flex items-center space-x-6 xl:space-x-9 flex-shrink-0"
             >
-              {navLinks.map((link) => {
-                const isActive = pathname === link.href;
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={`darbaar-gold-sweep text-[11px] uppercase tracking-[0.14em] 2xl:tracking-[0.16em] whitespace-nowrap transition-colors duration-300 py-2 border-b-2 ${
-                      isActive
-                        ? "text-[#111111] border-[#A68A55] font-semibold"
-                        : "text-[#5A5A5A] border-transparent hover:text-[#111111]"
+              {/* 1. THE HOUSE */}
+              <Link
+                href="/about"
+                className={`darbaar-gold-sweep text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-300 py-2 border-b-2 ${
+                  pathname === "/about"
+                    ? "text-[#111111] border-[#A68A55] font-semibold"
+                    : "text-[#5A5A5A] border-transparent hover:text-[#111111]"
+                }`}
+              >
+                The House
+              </Link>
+
+              {/* 2. COLLECTIONS Dropdown */}
+              <div
+                className="relative"
+                onMouseEnter={() => openDesktopDropdown("collections")}
+                onMouseLeave={scheduleCloseDesktopDropdown}
+                onBlur={(e) => {
+                  if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) {
+                    setActiveDropdown((prev) => (prev === "collections" ? null : prev));
+                  }
+                }}
+              >
+                <button
+                  ref={collectionsBtnRef}
+                  type="button"
+                  aria-expanded={activeDropdown === "collections"}
+                  aria-haspopup="true"
+                  aria-controls="nav-collections-menu"
+                  onClick={() =>
+                    setActiveDropdown((prev) => (prev === "collections" ? null : "collections"))
+                  }
+                  onKeyDown={(e) => {
+                    if (e.key === "ArrowDown") {
+                      e.preventDefault();
+                      openDesktopDropdown("collections");
+                      setTimeout(() => {
+                        collectionsPanelRef.current?.querySelector("a")?.focus();
+                      }, 20);
+                    }
+                  }}
+                  className={`darbaar-gold-sweep inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-300 py-2 border-b-2 ${
+                    isCollectionsActive || activeDropdown === "collections"
+                      ? "text-[#111111] border-[#A68A55] font-semibold"
+                      : "text-[#5A5A5A] border-transparent hover:text-[#111111]"
+                  }`}
+                >
+                  <span>Collections</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-[#A68A55] transition-transform duration-300 ${
+                      activeDropdown === "collections" ? "rotate-180" : "rotate-0"
                     }`}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {activeDropdown === "collections" && (
+                    <motion.div
+                      id="nav-collections-menu"
+                      ref={collectionsPanelRef}
+                      initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                      transition={{ duration: reducedMotion ? 0.01 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute left-0 top-full pt-2.5 w-80 z-50"
+                    >
+                      <div className="bg-[#F8F6F2] border border-[#E5E5EA] shadow-xl p-2.5 rounded-xs">
+                        <div className="px-3 py-1.5 border-b border-[#E5E5EA]/80 mb-1.5">
+                          <span className="text-[9px] uppercase tracking-[0.22em] text-[#745B2D] font-semibold">
+                            Curated Disciplines
+                          </span>
+                        </div>
+                        <div className="space-y-0.5">
+                          {COLLECTIONS_ITEMS.map((item) => {
+                            const isItemActive = pathname === item.href;
+                            if (item.isArchiveFooter) {
+                              return (
+                                <div key={item.href} className="pt-1.5 mt-1.5 border-t border-[#E5E5EA]/80">
+                                  <Link
+                                    href={item.href}
+                                    onClick={() => setActiveDropdown(null)}
+                                    className={`flex items-center justify-between px-3 py-2.5 rounded-xs transition-colors group/item ${
+                                      isItemActive
+                                        ? "bg-[#F0ECE3] text-[#263A31]"
+                                        : "hover:bg-[#F0ECE3] text-[#263A31]"
+                                    }`}
+                                  >
+                                    <div>
+                                      <span className="block text-[11px] uppercase tracking-[0.16em] font-semibold">
+                                        {item.label}
+                                      </span>
+                                      <span className="block text-[11px] text-[#5A5A5A] font-light mt-0.5">
+                                        {item.subtitle}
+                                      </span>
+                                    </div>
+                                    <ArrowUpRight className="w-3.5 h-3.5 text-[#A68A55] flex-shrink-0 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 transition-transform" />
+                                  </Link>
+                                </div>
+                              );
+                            }
+                            return (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={() => setActiveDropdown(null)}
+                                className={`block px-3 py-2.5 rounded-xs transition-colors group/item ${
+                                  isItemActive ? "bg-[#F0ECE3]" : "hover:bg-[#F0ECE3]"
+                                }`}
+                              >
+                                <span
+                                  className={`block font-serif text-base leading-snug transition-colors ${
+                                    isItemActive
+                                      ? "text-[#745B2D] font-semibold"
+                                      : "text-[#111111] font-medium group-hover/item:text-[#745B2D]"
+                                  }`}
+                                >
+                                  {item.label}
+                                </span>
+                                <span className="block text-[11px] text-[#5A5A5A] font-light leading-snug mt-0.5">
+                                  {item.subtitle}
+                                </span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* 3. PRIVATE SALES */}
+              <Link
+                href="/private-sales"
+                className={`darbaar-gold-sweep text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-300 py-2 border-b-2 ${
+                  pathname === "/private-sales"
+                    ? "text-[#111111] border-[#A68A55] font-semibold"
+                    : "text-[#5A5A5A] border-transparent hover:text-[#111111]"
+                }`}
+              >
+                Private Sales
+              </Link>
+
+              {/* 4. ADVISORY Dropdown */}
+              <div
+                className="relative"
+                onMouseEnter={() => openDesktopDropdown("advisory")}
+                onMouseLeave={scheduleCloseDesktopDropdown}
+                onBlur={(e) => {
+                  if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) {
+                    setActiveDropdown((prev) => (prev === "advisory" ? null : prev));
+                  }
+                }}
+              >
+                <button
+                  ref={advisoryBtnRef}
+                  type="button"
+                  aria-expanded={activeDropdown === "advisory"}
+                  aria-haspopup="true"
+                  aria-controls="nav-advisory-menu"
+                  onClick={() =>
+                    setActiveDropdown((prev) => (prev === "advisory" ? null : "advisory"))
+                  }
+                  onKeyDown={(e) => {
+                    if (e.key === "ArrowDown") {
+                      e.preventDefault();
+                      openDesktopDropdown("advisory");
+                      setTimeout(() => {
+                        advisoryPanelRef.current?.querySelector("a")?.focus();
+                      }, 20);
+                    }
+                  }}
+                  className={`darbaar-gold-sweep inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-300 py-2 border-b-2 ${
+                    isAdvisoryActive || activeDropdown === "advisory"
+                      ? "text-[#111111] border-[#A68A55] font-semibold"
+                      : "text-[#5A5A5A] border-transparent hover:text-[#111111]"
+                  }`}
+                >
+                  <span>Advisory</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-[#A68A55] transition-transform duration-300 ${
+                      activeDropdown === "advisory" ? "rotate-180" : "rotate-0"
+                    }`}
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {activeDropdown === "advisory" && (
+                    <motion.div
+                      id="nav-advisory-menu"
+                      ref={advisoryPanelRef}
+                      initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                      transition={{ duration: reducedMotion ? 0.01 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute right-0 top-full pt-2.5 w-76 z-50"
+                    >
+                      <div className="bg-[#F8F6F2] border border-[#E5E5EA] shadow-xl p-2.5 rounded-xs">
+                        <div className="px-3 py-1.5 border-b border-[#E5E5EA]/80 mb-1.5">
+                          <span className="text-[9px] uppercase tracking-[0.22em] text-[#745B2D] font-semibold">
+                            Counsel & Stewardship
+                          </span>
+                        </div>
+                        <div className="space-y-0.5">
+                          {ADVISORY_ITEMS.map((item) => {
+                            const isItemActive = pathname === item.href;
+                            return (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={() => setActiveDropdown(null)}
+                                className={`block px-3 py-2.5 rounded-xs transition-colors group/item ${
+                                  isItemActive ? "bg-[#F0ECE3]" : "hover:bg-[#F0ECE3]"
+                                }`}
+                              >
+                                <span
+                                  className={`block font-serif text-base leading-snug transition-colors ${
+                                    isItemActive
+                                      ? "text-[#745B2D] font-semibold"
+                                      : "text-[#111111] font-medium group-hover/item:text-[#745B2D]"
+                                  }`}
+                                >
+                                  {item.label}
+                                </span>
+                                <span className="block text-[11px] text-[#5A5A5A] font-light leading-snug mt-0.5">
+                                  {item.subtitle}
+                                </span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </nav>
 
-            {/* Right: Desktop CTA (>=1280px) & Mobile/Tablet Drawer Trigger (<1280px) */}
+            {/* Right: Desktop CTA (>=1024px) & Mobile Drawer Trigger (<1024px) */}
             <div className="flex items-center space-x-2 flex-shrink-0">
-              <MagneticButton className="hidden xl:inline-block">
+              <MagneticButton className="hidden lg:inline-block">
                 <button
                   type="button"
                   onClick={() => openInquiryModal()}
-                  className="darbaar-gold-sweep min-h-[44px] inline-flex items-center justify-center px-4 2xl:px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] border border-[#263A31] transition-colors duration-500 shadow-xs whitespace-nowrap"
+                  className="darbaar-gold-sweep min-h-[44px] inline-flex items-center justify-center px-4 xl:px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] border border-[#263A31] transition-colors duration-500 shadow-xs whitespace-nowrap"
                 >
                   Private Advisory
                 </button>
@@ -401,7 +746,7 @@ export function Header() {
                 ref={menuBtnRef}
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="xl:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-[#111111] hover:text-[#745B2D] transition-colors"
+                className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-[#111111] hover:text-[#745B2D] transition-colors"
                 aria-label="Toggle Navigation"
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-nav-drawer"
@@ -413,7 +758,7 @@ export function Header() {
         </div>
       </header>
 
-      {/* Full-Height 100dvh Mobile & Tablet Drawer (<1280px) with Focus Trap */}
+      {/* Full-Height 100dvh Mobile & Tablet Drawer (<1024px) with Focus Trap */}
       {mobileMenuOpen && (
         <div
           id="mobile-nav-drawer"
@@ -421,7 +766,7 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Navigation Menu"
-          className="xl:hidden fixed inset-0 z-50 h-[100dvh] w-full bg-[#F7F5F0] text-[#111111] flex flex-col overflow-y-auto pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+          className="lg:hidden fixed inset-0 z-50 h-[100dvh] w-full bg-[#F7F5F0] text-[#111111] flex flex-col overflow-y-auto pb-[max(1.5rem,env(safe-area-inset-bottom))]"
         >
           {/* Drawer Header Bar */}
           <div className="flex items-center justify-between px-4 sm:px-6 h-16 border-b border-[#E5E5EA] bg-white flex-shrink-0">
@@ -458,23 +803,121 @@ export function Header() {
               <span className="truncate">Search catalogue, makers, or references...</span>
             </button>
 
-            {/* Main Nav Links */}
+            {/* Grouped Mobile Navigation matching Desktop Structure */}
             <nav aria-label="Mobile Navigation" className="flex flex-col">
-              {navLinks.map((link) => {
-                const isActive = pathname === link.href;
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`min-h-[44px] flex items-center justify-between text-xs uppercase tracking-[0.16em] py-2.5 border-b border-[#E5E5EA]/70 font-medium transition-colors ${
-                      isActive ? "text-[#263A31] font-semibold" : "text-[#111111] hover:text-[#745B2D]"
+              {/* 1. The House */}
+              <Link
+                href="/about"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`min-h-[44px] flex items-center justify-between text-xs uppercase tracking-[0.16em] py-2.5 border-b border-[#E5E5EA]/70 font-medium transition-colors ${
+                  pathname === "/about" ? "text-[#263A31] font-semibold" : "text-[#111111] hover:text-[#745B2D]"
+                }`}
+              >
+                <span>The House</span>
+              </Link>
+
+              {/* 2. Collections Group */}
+              <div className="border-b border-[#E5E5EA]/70">
+                <button
+                  type="button"
+                  aria-expanded={mobileCollectionsOpen}
+                  aria-controls="drawer-collections-group"
+                  onClick={() => setMobileCollectionsOpen((prev) => !prev)}
+                  className={`w-full min-h-[44px] flex items-center justify-between text-xs uppercase tracking-[0.16em] py-2.5 font-medium transition-colors ${
+                    isCollectionsActive ? "text-[#263A31] font-semibold" : "text-[#111111] hover:text-[#745B2D]"
+                  }`}
+                >
+                  <span>Collections</span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-[#A68A55] transition-transform duration-300 ${
+                      mobileCollectionsOpen ? "rotate-180" : "rotate-0"
                     }`}
-                  >
-                    <span>{link.label}</span>
-                  </Link>
-                );
-              })}
+                  />
+                </button>
+                {mobileCollectionsOpen && (
+                  <div id="drawer-collections-group" className="pb-3 pl-3 space-y-1">
+                    {COLLECTIONS_ITEMS.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`block py-2 px-3 rounded-xs transition-colors ${
+                          pathname === item.href
+                            ? "bg-white text-[#263A31]"
+                            : "text-[#111111] hover:bg-white/60"
+                        }`}
+                      >
+                        <span
+                          className={`block ${
+                            item.isArchiveFooter
+                              ? "text-[11px] uppercase tracking-[0.15em] font-semibold text-[#263A31]"
+                              : "font-serif text-sm font-medium"
+                          }`}
+                        >
+                          {item.label}
+                        </span>
+                        <span className="block text-[11px] text-[#5A5A5A] font-light mt-0.5">
+                          {item.subtitle}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* 3. Private Sales */}
+              <Link
+                href="/private-sales"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`min-h-[44px] flex items-center justify-between text-xs uppercase tracking-[0.16em] py-2.5 border-b border-[#E5E5EA]/70 font-medium transition-colors ${
+                  pathname === "/private-sales"
+                    ? "text-[#263A31] font-semibold"
+                    : "text-[#111111] hover:text-[#745B2D]"
+                }`}
+              >
+                <span>Private Sales</span>
+              </Link>
+
+              {/* 4. Advisory Group */}
+              <div className="border-b border-[#E5E5EA]/70">
+                <button
+                  type="button"
+                  aria-expanded={mobileAdvisoryOpen}
+                  aria-controls="drawer-advisory-group"
+                  onClick={() => setMobileAdvisoryOpen((prev) => !prev)}
+                  className={`w-full min-h-[44px] flex items-center justify-between text-xs uppercase tracking-[0.16em] py-2.5 font-medium transition-colors ${
+                    isAdvisoryActive ? "text-[#263A31] font-semibold" : "text-[#111111] hover:text-[#745B2D]"
+                  }`}
+                >
+                  <span>Advisory</span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-[#A68A55] transition-transform duration-300 ${
+                      mobileAdvisoryOpen ? "rotate-180" : "rotate-0"
+                    }`}
+                  />
+                </button>
+                {mobileAdvisoryOpen && (
+                  <div id="drawer-advisory-group" className="pb-3 pl-3 space-y-1">
+                    {ADVISORY_ITEMS.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`block py-2 px-3 rounded-xs transition-colors ${
+                          pathname === item.href
+                            ? "bg-white text-[#263A31]"
+                            : "text-[#111111] hover:bg-white/60"
+                        }`}
+                      >
+                        <span className="block font-serif text-sm font-medium">{item.label}</span>
+                        <span className="block text-[11px] text-[#5A5A5A] font-light mt-0.5">
+                          {item.subtitle}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             </nav>
 
             {/* Drawer Settings: Theme Toggle + Valuation Currency */}
