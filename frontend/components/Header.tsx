@@ -69,6 +69,11 @@ const ADVISORY_ITEMS: NavDropdownItem[] = [
     subtitle: "Verification stages & documentation review",
     href: "/provenance",
   },
+  {
+    label: "Consign With DARBAAR",
+    subtitle: "Confidential consignment intake & valuation review",
+    href: "/sell",
+  },
 ];
 
 export function Header() {
@@ -110,7 +115,8 @@ export function Header() {
     pathname === "/collectibles" ||
     pathname === "/marketplace" ||
     pathname?.startsWith("/asset/");
-  const isAdvisoryActive = pathname === "/advisory" || pathname === "/provenance";
+  const isAdvisoryActive =
+    pathname === "/advisory" || pathname === "/provenance" || pathname === "/sell";
 
   const clearHoverTimer = () => {
     if (hoverCloseTimerRef.current) {

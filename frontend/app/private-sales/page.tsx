@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Lock } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Lock } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
 import { ESCROW_SETTLEMENT_DISCLOSURE } from "@/lib/disclosures";
 
@@ -52,6 +53,13 @@ export default function PrivateSalesPage() {
             <p className="text-xs text-[#686868] font-light leading-relaxed">
               Private introductions between consignors and prospective buyers under mutual non-disclosure agreements, avoiding public auction exposure.
             </p>
+            <Link
+              href="/sell"
+              className="inline-flex items-center gap-1.5 min-h-[44px] text-[11px] uppercase tracking-[0.18em] font-semibold text-[#263A31] hover:text-[#745B2D] transition-colors"
+            >
+              <span>Open Consignment Intake</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
           <div className="min-w-0 p-6 sm:p-8 bg-[#F7F5F0] border border-[#E5E5EA] space-y-3">
@@ -75,14 +83,23 @@ export default function PrivateSalesPage() {
           <p className="text-xs sm:text-sm text-[#686868] font-light max-w-xl mx-auto">
             Advisory consultations are handled remotely or coordinated by advance appointment in planned expansion markets (Geneva, London, New York, Singapore, Mumbai, and Dubai).
           </p>
-          <button
-            type="button"
-            onClick={() => openInquiryModal()}
-            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center space-x-2 px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
-          >
-            <Lock className="w-3.5 h-3.5 text-[#C4AC79]" />
-            <span>Request Private Sales Consultation</span>
-          </button>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => openInquiryModal()}
+              className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center space-x-2 px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
+            >
+              <Lock className="w-3.5 h-3.5 text-[#C4AC79]" />
+              <span>Request Private Sales Consultation</span>
+            </button>
+            <Link
+              href="/sell"
+              className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center space-x-2 px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-medium text-[#263A31] bg-white border border-[#263A31] hover:bg-[#EAE5DC] transition-colors"
+            >
+              <span>Consign an Asset</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#A68A55]" />
+            </Link>
+          </div>
         </div>
       </section>
     </div>
