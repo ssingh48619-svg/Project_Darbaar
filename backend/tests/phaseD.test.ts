@@ -50,7 +50,7 @@ function makeChainQuery<T>(resolvedValue: T) {
   return query;
 }
 
-describe("DARBAAR Phase D Consignment, Valuation, Documents & Operations Suite", () => {
+describe("RAVO Phase D Consignment, Valuation, Documents & Operations Suite", () => {
   let app: any;
   let ipCounter = 50;
 
@@ -140,7 +140,7 @@ describe("DARBAAR Phase D Consignment, Valuation, Documents & Operations Suite",
     fileBytes: Buffer;
     extraFields?: Record<string, string>;
   }): { body: Buffer; contentType: string } {
-    const boundary = `----DarbaarBoundary${Date.now()}`;
+    const boundary = `----RavoBoundary${Date.now()}`;
     const parts: Buffer[] = [];
 
     if (params.extraFields) {
@@ -193,7 +193,7 @@ describe("DARBAAR Phase D Consignment, Valuation, Documents & Operations Suite",
     [ADVISOR_ID]: {
       _id: new mongoose.Types.ObjectId(ADVISOR_ID),
       fullName: "Senior Advisor",
-      email: "advisor@darbaar.test",
+      email: "advisor@ravo.test",
       role: "advisor",
       isKycVerified: true,
       isEmailVerified: true,
@@ -204,7 +204,7 @@ describe("DARBAAR Phase D Consignment, Valuation, Documents & Operations Suite",
     [ADMIN_ID]: {
       _id: new mongoose.Types.ObjectId(ADMIN_ID),
       fullName: "Master Admin",
-      email: "admin@darbaar.test",
+      email: "admin@ravo.test",
       role: "admin",
       isKycVerified: true,
       isEmailVerified: true,
@@ -279,7 +279,7 @@ describe("DARBAAR Phase D Consignment, Valuation, Documents & Operations Suite",
     assert.equal(res.status, 201);
     assert.equal(res.json.success, true);
     assert.equal(res.json.consignment.status, "Draft");
-    assert.match(res.json.consignment.referenceNumber, /^DAR-CON-[A-F0-9]{8}$/);
+    assert.match(res.json.consignment.referenceNumber, /^RAV-CON-[A-F0-9]{8}$/);
     assert.equal(res.json.consignment.statusHistory.length, 1);
     assert.ok(auditEvents.some((e) => e.action === "CONSIGNMENT_DRAFT_SAVED"));
   });
@@ -330,7 +330,7 @@ describe("DARBAAR Phase D Consignment, Valuation, Documents & Operations Suite",
   it("4. Duplicate submissions via submissionToken and recent identical entry are handled safely", async () => {
     const existingDoc = {
       _id: new mongoose.Types.ObjectId(),
-      referenceNumber: "DAR-CON-DUP00001",
+      referenceNumber: "RAV-CON-DUP00001",
       status: "Submitted",
       sellerId: new mongoose.Types.ObjectId(SELLER_ID),
     };
@@ -364,7 +364,7 @@ describe("DARBAAR Phase D Consignment, Valuation, Documents & Operations Suite",
     const conId = new mongoose.Types.ObjectId();
     let currentRecord: any = {
       _id: conId,
-      referenceNumber: "DAR-CON-11112222",
+      referenceNumber: "RAV-CON-11112222",
       sellerId: new mongoose.Types.ObjectId(SELLER_ID),
       assetTitle: "Mewar Folio",
       category: "fine-art",
@@ -421,7 +421,7 @@ describe("DARBAAR Phase D Consignment, Valuation, Documents & Operations Suite",
 
     const mockConsignment: any = {
       _id: conId,
-      referenceNumber: "DAR-CON-VAL001",
+      referenceNumber: "RAV-CON-VAL001",
       sellerId: new mongoose.Types.ObjectId(SELLER_ID),
       assetTitle: "Patek 2499 Study",
       category: "timepieces",
@@ -725,7 +725,7 @@ describe("DARBAAR Phase D Consignment, Valuation, Documents & Operations Suite",
     usersById[otherAdvisorId] = {
       _id: new mongoose.Types.ObjectId(otherAdvisorId),
       fullName: "Second Advisor",
-      email: "advisor2@darbaar.test",
+      email: "advisor2@ravo.test",
       role: "advisor",
       isKycVerified: true,
       isEmailVerified: true,

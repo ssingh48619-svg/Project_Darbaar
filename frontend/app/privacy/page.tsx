@@ -25,7 +25,7 @@ export default function PrivacyPage() {
             <section className="space-y-2">
               <h2 className="text-base font-serif text-[#111111] font-semibold">1. Commitment to Discretion</h2>
               <p>
-                DARBAAR (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;the Platform&rdquo;) handles client correspondence and asset enquiries under strict confidentiality expectations. We do not sell, rent, or publicly publish client identities, mandate details, or submitted contact records.
+                RAVO (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;the Platform&rdquo;) handles client correspondence and asset enquiries under strict confidentiality expectations. We do not sell, rent, or publicly publish client identities, mandate details, or submitted contact records.
               </p>
             </section>
 
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
             <section className="space-y-2">
               <h2 className="text-base font-serif text-[#111111] font-semibold">4. Third-Party Service Providers &amp; Independent Specialists</h2>
               <p>
-                To deliver the platform and coordinate requested advisory services, relevant information may be processed by trusted technical infrastructure providers (hosting, database, transactional email transport, and image storage) or shared strictly on an as-needed basis with independent authentication specialists, inspection partners, or licensed third-party settlement providers selected for a transaction. Where external specialists evaluate an object, DARBAAR seeks to limit shared client identifiers to reference numbers unless direct contracting is required.
+                To deliver the platform and coordinate requested advisory services, relevant information may be processed by trusted technical infrastructure providers (hosting, database, transactional email transport, and image storage) or shared strictly on an as-needed basis with independent authentication specialists, inspection partners, or licensed third-party settlement providers selected for a transaction. Where external specialists evaluate an object, RAVO seeks to limit shared client identifiers to reference numbers unless direct contracting is required.
               </p>
             </section>
 
@@ -84,7 +84,7 @@ export default function PrivacyPage() {
             <section className="space-y-2">
               <h2 className="text-base font-serif text-[#111111] font-semibold">7. Client Rights &amp; Privacy Contact</h2>
               <p>
-                Depending on your jurisdiction, you may request access to, correction of, or deletion of personal data held by DARBAAR, or withdraw consent where processing relies on consent. Please direct privacy enquiries to{" "}
+                Depending on your jurisdiction, you may request access to, correction of, or deletion of personal data held by RAVO, or withdraw consent where processing relies on consent. Please direct privacy enquiries to{" "}
                 <a href="mailto:darbaar3001@gmail.com" className="text-[#263A31] underline font-medium">
                   darbaar3001@gmail.com
                 </a>

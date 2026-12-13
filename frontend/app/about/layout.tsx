@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-const ABOUT_TITLE = "About DARBAAR | Our Story";
+const ABOUT_TITLE = "About RAVO | Our Story";
 const ABOUT_DESCRIPTION =
-  "Learn why DARBAAR was built, bridging India's royal heritage with independent laboratory verification, transparent grading, and private treaty counsel.";
+  "Learn why RAVO was built, bridging India's royal heritage with independent laboratory verification, transparent grading, and private treaty counsel.";
 
 export const metadata: Metadata = {
   title: { absolute: ABOUT_TITLE },
@@ -12,8 +12,8 @@ export const metadata: Metadata = {
     title: ABOUT_TITLE,
     description: ABOUT_DESCRIPTION,
     url: "/about",
-    siteName: "DARBAAR",
-    images: [{ url: "/og-darbaar.png", width: 1200, height: 630, alt: ABOUT_TITLE }],
+    siteName: "RAVO",
+    images: [{ url: "/og-ravo.png", width: 1200, height: 630, alt: ABOUT_TITLE }],
     locale: "en_US",
     type: "website",
   },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: ABOUT_TITLE,
     description: ABOUT_DESCRIPTION,
-    images: ["/og-darbaar.png"],
+    images: ["/og-ravo.png"],
   },
 };
 

@@ -138,7 +138,7 @@ export async function createValuationProposal(
       valuation,
     });
   } catch (err: any) {
-    console.error("[DARBAAR Create Valuation Error]:", err?.message || err);
+    console.error("[RAVO Create Valuation Error]:", err?.message || err);
     res.status(500).json({
       success: false,
       error: "Unable to create valuation proposal.",

@@ -44,17 +44,17 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "DARBAAR | Private Advisory for Fine Art, Timepieces & Collectibles",
-    template: "%s | DARBAAR",
+    default: "RAVO | Private Advisory for Fine Art, Timepieces & Collectibles",
+    template: "%s | RAVO",
   },
   description:
     "Private acquisition advisory, consignment coordination, and documented provenance review for rare fine art, vintage timepieces, and heritage collectibles.",
-  applicationName: "DARBAAR",
-  authors: [{ name: "DARBAAR Advisory" }],
+  applicationName: "RAVO",
+  authors: [{ name: "RAVO Advisory" }],
   generator: "Next.js",
   referrer: "origin-when-cross-origin",
-  creator: "DARBAAR",
-  publisher: "DARBAAR",
+  creator: "RAVO",
+  publisher: "RAVO",
   formatDetection: {
     email: false,
     address: false,
@@ -68,17 +68,17 @@ export const metadata: Metadata = {
     apple: "/favicon.svg",
   },
   openGraph: {
-    title: "DARBAAR | Private Advisory for Fine Art, Timepieces & Collectibles",
+    title: "RAVO | Private Advisory for Fine Art, Timepieces & Collectibles",
     description:
       "Private acquisition advisory, consignment coordination, and documented provenance review for rare fine art, vintage timepieces, and heritage collectibles.",
     url: BASE_URL,
-    siteName: "DARBAAR",
+    siteName: "RAVO",
     images: [
       {
-        url: "/og-darbaar.png",
+        url: "/og-ravo.png",
         width: 1200,
         height: 630,
-        alt: "DARBAAR — Where Heritage Meets Rarity",
+        alt: "RAVO — Where Heritage Meets Rarity",
       },
     ],
     locale: "en_US",
@@ -86,10 +86,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DARBAAR | Private Advisory for Fine Art, Timepieces & Collectibles",
+    title: "RAVO | Private Advisory for Fine Art, Timepieces & Collectibles",
     description:
       "Private acquisition advisory, consignment coordination, and documented provenance review for rare fine art, vintage timepieces, and heritage collectibles.",
-    images: ["/og-darbaar.png"],
+    images: ["/og-ravo.png"],
   },
   robots: {
     index: true,
@@ -116,8 +116,8 @@ export default function RootLayout({
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "DARBAAR",
-    alternateName: ["House of Darbaar", "DARBAAR Private Advisory"],
+    name: "RAVO",
+    alternateName: ["House of Ravo", "RAVO Private Advisory"],
     url: BASE_URL,
     logo: `${BASE_URL}/favicon.svg`,
     description:
@@ -143,7 +143,7 @@ export default function RootLayout({
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "DARBAAR",
+    name: "RAVO",
     url: BASE_URL,
     potentialAction: {
       "@type": "SearchAction",
@@ -172,7 +172,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                if (localStorage.getItem('darbaar_theme') === 'dark') {
+                if (localStorage.getItem('ravo_theme') === 'dark' || localStorage.getItem('darbaar_theme') === 'dark') {
                   document.documentElement.classList.add('dark');
                 }
               } catch (e) {}

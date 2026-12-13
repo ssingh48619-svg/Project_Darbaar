@@ -82,7 +82,7 @@ export async function createEnquiry(req: AuthenticatedRequest, res: Response): P
 
     res.status(201).json({
       success: true,
-      message: "Confidential inquiry submitted. A DARBAAR Senior Specialist will contact you discreetly.",
+      message: "Confidential inquiry submitted. A RAVO Senior Specialist will contact you discreetly.",
       enquiry: {
         id: newEnquiry._id,
         referenceNumber: refNum,

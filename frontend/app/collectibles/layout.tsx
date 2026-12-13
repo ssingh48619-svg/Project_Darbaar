@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://project-darbaar.vercel.app";
 
-const PAGE_TITLE = "Antique & Heritage Collectibles | DARBAAR";
+const PAGE_TITLE = "Antique & Heritage Collectibles | RAVO";
 const PAGE_DESCRIPTION =
-  "Explore antique & heritage collectibles: imperial court blades, royal enamelled jewels, kundan regalia, and palace toshakhana works curated by DARBAAR.";
+  "Explore antique & heritage collectibles: imperial court blades, royal enamelled jewels, kundan regalia, and palace toshakhana works curated by RAVO.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -16,10 +16,10 @@ export const metadata: Metadata = {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     url: "/collectibles",
-    siteName: "DARBAAR",
+    siteName: "RAVO",
     images: [
       {
-        url: "/og-darbaar.png",
+        url: "/og-ravo.png",
         width: 1200,
         height: 630,
         alt: PAGE_TITLE,
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: ["/og-darbaar.png"],
+    images: ["/og-ravo.png"],
   },
 };
 
@@ -49,7 +49,7 @@ export default function CollectiblesLayout({
     url: `${BASE_URL}/collectibles`,
     isPartOf: {
       "@type": "WebSite",
-      name: "DARBAAR",
+      name: "RAVO",
       url: BASE_URL,
     },
     about: [

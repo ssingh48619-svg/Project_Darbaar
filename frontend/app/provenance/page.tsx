@@ -39,7 +39,7 @@ const SAMPLE_DOSSIER_SPECIMEN: CuratedAsset = {
   image: "/images/museum/mewar-court.jpg",
   galleryImages: ["/images/museum/mewar-court.jpg"],
   summary:
-    "Illustrative sample demonstrating how DARBAAR structures archival dossiers, condition scorecards, and external laboratory references.",
+    "Illustrative sample demonstrating how RAVO structures archival dossiers, condition scorecards, and external laboratory references.",
   historicalContext:
     "This demonstration entry illustrates our standard documentation format before private inspection.",
   specimenDetails: {
@@ -69,7 +69,7 @@ const SAMPLE_DOSSIER_SPECIMEN: CuratedAsset = {
       },
       {
         year: "2026",
-        location: "DARBAAR Sample Verification Dossier",
+        location: "RAVO Sample Verification Dossier",
         description: "Non-invasive Raman pigment check and UV surface map completed for sample preview.",
         documentationType: "Independent Laboratory Report (Sample)",
         isVerified: true,
@@ -77,7 +77,7 @@ const SAMPLE_DOSSIER_SPECIMEN: CuratedAsset = {
     ],
     independentInspector: "External Conservation & Spectrometry Partner (Sample)",
     inspectionDate: "Sample Dossier • 2026",
-    dossierReference: "DARBAAR-DEMO-2026-01",
+    dossierReference: "RAVO-DEMO-2026-01",
     availableReports: [
       "Raman Pigment Spectrometry Summary (Sample)",
       "Raking-Light Surface & Margin Condition Map (Sample)",
@@ -88,16 +88,16 @@ const SAMPLE_DOSSIER_SPECIMEN: CuratedAsset = {
 
 const FAQ_ITEMS = [
   {
-    q: "How much are DARBAAR's fees?",
+    q: "How much are RAVO's fees?",
     a: "We work on a transparent private-treaty commission agreed upfront in writing—typically between 5% and 10% depending on asset value and sourcing scope. There are no hidden buyer premiums, and independent third-party laboratory or archive extract fees are billed transparently at actual cost.",
   },
   {
     q: "How does the NDA and confidentiality process work?",
-    a: "Before sharing high-resolution condition files, ownership ledgers, or private seller identities, both parties sign a mutual Non-Disclosure Agreement. When submitting items to brand archives or scientific labs, client identities remain anonymous behind DARBAAR principal reference numbers.",
+    a: "Before sharing high-resolution condition files, ownership ledgers, or private seller identities, both parties sign a mutual Non-Disclosure Agreement. When submitting items to brand archives or scientific labs, client identities remain anonymous behind RAVO principal reference numbers.",
   },
   {
     q: "Who performs the scientific authentication?",
-    a: "DARBAAR coordinates verification but does not self-certify. Timepieces are sent to manufacturer heritage departments (for Extracts from the Archives) and independent watchmakers; paintings and antiquities are reviewed by external art historians, gemmologists, and conservation laboratories using spectrometry and microscopy.",
+    a: "RAVO coordinates verification but does not self-certify. Timepieces are sent to manufacturer heritage departments (for Extracts from the Archives) and independent watchmakers; paintings and antiquities are reviewed by external art historians, gemmologists, and conservation laboratories using spectrometry and microscopy.",
   },
   {
     q: "Are the sample dossiers and catalogue listings live or demonstration?",
@@ -123,7 +123,7 @@ export default function ProvenancePage() {
               Provenance &amp; Authentication Standards
             </h1>
             <p className="text-sm sm:text-base text-[#5A5A5A] font-light leading-relaxed max-w-[65ch]">
-              In rare art and vintage horology, verifiable history protects both cultural value and capital. Here is exactly how DARBAAR documents every piece.
+              In rare art and vintage horology, verifiable history protects both cultural value and capital. Here is exactly how RAVO documents every piece.
             </p>
           </div>
         </div>
@@ -350,7 +350,7 @@ export default function ProvenancePage() {
         <div className="p-6 bg-[#F7F5F0] border-l-4 border-[#A68A55] text-xs text-[#5A5A5A] space-y-2">
           <p className="font-semibold text-[#111111]">Declaration of Integrity:</p>
           <p className="font-light leading-relaxed max-w-[75ch]">
-            DARBAAR does not fabricate condition scores, ownership timelines, or inspection credentials. Authentication opinions are coordinated with independent, accredited specialists and laboratories. Sample reports above are marked &ldquo;Demo&rdquo; to illustrate our documentation structure honestly.
+            RAVO does not fabricate condition scores, ownership timelines, or inspection credentials. Authentication opinions are coordinated with independent, accredited specialists and laboratories. Sample reports above are marked &ldquo;Demo&rdquo; to illustrate our documentation structure honestly.
           </p>
           <div className="pt-2">
             <button

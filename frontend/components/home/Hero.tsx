@@ -96,7 +96,7 @@ export function Hero() {
               <div className="inline-flex items-center space-x-2.5 px-3.5 py-1.5 bg-[#FFFFFF] border border-[#E5E5EA] rounded-full shadow-xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#263A31] flex-shrink-0"></span>
                 <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#263A31] font-semibold">
-                  DARBAAR • Where Heritage Meets Rarity
+                  RAVO • Where Heritage Meets Rarity
                 </span>
               </div>
             </Reveal>
@@ -241,7 +241,7 @@ export function Hero() {
                       </p>
                     </div>
                     <span className="text-[9px] sm:text-[10px] font-mono text-[#686868]">
-                      DARBAAR ARCHIVE
+                      RAVO ARCHIVE
                     </span>
                   </div>
                 </div>

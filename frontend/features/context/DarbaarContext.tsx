@@ -67,7 +67,7 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       if (typeof window !== "undefined") {
-        const saved = localStorage.getItem("darbaar_currency") as SupportedCurrency;
+        const saved = (localStorage.getItem("ravo_currency") || localStorage.getItem("darbaar_currency")) as SupportedCurrency;
         if (saved && CURRENCIES[saved]) {
           setCurrencyState(saved);
         } else {
@@ -82,7 +82,7 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
     setCurrencyState(c);
     try {
       if (typeof window !== "undefined") {
-        localStorage.setItem("darbaar_currency", c);
+        localStorage.setItem("ravo_currency", c);
       }
     } catch {}
   };
@@ -100,13 +100,13 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
   const refreshCurrentUser = async () => {
     try {
       if (typeof window === "undefined") return;
-      const token = localStorage.getItem("darbaar_token");
+      const token = localStorage.getItem("ravo_token") || localStorage.getItem("darbaar_token");
       if (!token) {
         setCurrentUser(null);
         setLoadingAuth(false);
         return;
       }
-      const cached = localStorage.getItem("darbaar_user");
+      const cached = localStorage.getItem("ravo_user") || localStorage.getItem("darbaar_user");
       if (cached) {
         try {
           setCurrentUser(JSON.parse(cached));
@@ -115,8 +115,10 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
       const res = await darbaarApi.auth.getMe(token);
       if (res.success && res.user) {
         setCurrentUser(res.user);
-        localStorage.setItem("darbaar_user", JSON.stringify(res.user));
+        localStorage.setItem("ravo_user", JSON.stringify(res.user));
       } else {
+        localStorage.removeItem("ravo_token");
+        localStorage.removeItem("ravo_user");
         localStorage.removeItem("darbaar_token");
         localStorage.removeItem("darbaar_user");
         setCurrentUser(null);
@@ -130,8 +132,8 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
 
   const loginUser = (token: string, user: any) => {
     if (typeof window !== "undefined") {
-      localStorage.setItem("darbaar_token", token);
-      localStorage.setItem("darbaar_user", JSON.stringify(user));
+      localStorage.setItem("ravo_token", token);
+      localStorage.setItem("ravo_user", JSON.stringify(user));
     }
     setCurrentUser(user);
   };
@@ -141,6 +143,8 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
       darbaarApi.auth.logout().catch(() => {});
     } catch {}
     if (typeof window !== "undefined") {
+      localStorage.removeItem("ravo_token");
+      localStorage.removeItem("ravo_user");
       localStorage.removeItem("darbaar_token");
       localStorage.removeItem("darbaar_user");
     }
@@ -159,7 +163,7 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
   const refreshCollection = async () => {
     try {
       if (typeof window === "undefined") return;
-      const token = localStorage.getItem("darbaar_token");
+      const token = localStorage.getItem("ravo_token") || localStorage.getItem("darbaar_token");
       if (!token) {
         setSavedAssetIds([]);
         return;
@@ -190,7 +194,7 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
       };
     }
 
-    const token = typeof window !== "undefined" ? localStorage.getItem("darbaar_token") : null;
+    const token = typeof window !== "undefined" ? (localStorage.getItem("ravo_token") || localStorage.getItem("darbaar_token")) : null;
     if (!token) {
       return {
         ok: false,
@@ -258,7 +262,7 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
   // Sync theme with localStorage & document element on mount
   useEffect(() => {
     try {
-      const savedTheme = localStorage.getItem("darbaar_theme") as "light" | "dark" | null;
+      const savedTheme = (localStorage.getItem("ravo_theme") || localStorage.getItem("darbaar_theme")) as "light" | "dark" | null;
       if (savedTheme === "dark") {
         setTheme("dark");
         document.documentElement.classList.add("dark");
@@ -275,7 +279,7 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
     setTheme((prev) => {
       const nextTheme = prev === "light" ? "dark" : "light";
       try {
-        localStorage.setItem("darbaar_theme", nextTheme);
+        localStorage.setItem("ravo_theme", nextTheme);
         if (nextTheme === "dark") {
           document.documentElement.classList.add("dark");
         } else {

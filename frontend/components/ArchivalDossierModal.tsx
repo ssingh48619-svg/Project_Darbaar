@@ -56,7 +56,7 @@ export function ArchivalDossierModal({ asset, isOpen, onClose }: ArchivalDossier
           {/* Subtle Watermark */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03] overflow-hidden">
             <span className="text-5xl sm:text-8xl md:text-9xl font-serif tracking-[0.25em] sm:tracking-[0.3em] uppercase text-black rotate-[-25deg] whitespace-nowrap">
-              DARBAAR
+              RAVO
             </span>
           </div>
 
@@ -65,10 +65,10 @@ export function ArchivalDossierModal({ asset, isOpen, onClose }: ArchivalDossier
             <span className="text-[10px] uppercase tracking-[0.35em] text-[#A68A55] font-semibold block">
               {asset.isDemonstration
                 ? "Demonstration Documentation Format (Sample)"
-                : "DARBAAR Record & Documentation Summary"}
+                : "RAVO Record & Documentation Summary"}
             </span>
             <h1 className="text-3xl sm:text-4xl font-serif tracking-[0.2em] text-[#111111] uppercase">
-              DARBAAR
+              RAVO
             </h1>
             <p className="text-[9px] tracking-[0.3em] uppercase text-[#686868]">
               Where Heritage Meets Rarity • Private Advisory Platform
@@ -185,7 +185,7 @@ export function ArchivalDossierModal({ asset, isOpen, onClose }: ArchivalDossier
             </div>
 
             <div className="w-32 h-32 border-2 border-[#A68A55] rounded-full flex flex-col items-center justify-center text-center p-2 text-[#A68A55]">
-              <span className="text-[8px] uppercase tracking-[0.2em] font-bold">DARBAAR</span>
+              <span className="text-[8px] uppercase tracking-[0.2em] font-bold">RAVO</span>
               <span className="text-[7px] uppercase tracking-wider text-[#263A31] my-0.5 font-semibold">
                 {asset.isDemonstration
                   ? "DEMO FORMAT"
@@ -197,7 +197,7 @@ export function ArchivalDossierModal({ asset, isOpen, onClose }: ArchivalDossier
             </div>
 
             <div className="space-y-1 text-center sm:text-right">
-              <p className="text-xs text-[#111111] font-serif">DARBAAR Advisory Record</p>
+              <p className="text-xs text-[#111111] font-serif">RAVO Advisory Record</p>
               <p className="text-xs text-[#686868] font-light">Informational Documentation Summary</p>
               <p className="text-[10px] text-[#263A31] font-mono">
                 {asset.isDemonstration ? "DEMONSTRATION" : verification.label}

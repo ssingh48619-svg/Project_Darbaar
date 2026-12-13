@@ -39,14 +39,14 @@ export async function generateMetadata({
 
   if (!asset) {
     return {
-      title: "Catalogue Entry | DARBAAR",
+      title: "Catalogue Entry | RAVO",
       description:
-        "Review condition notes, provenance documentation stage, and private advisory details at DARBAAR.",
+        "Review condition notes, provenance documentation stage, and private advisory details at RAVO.",
       alternates: { canonical: `/asset/${encodeURIComponent(id)}` },
     };
   }
 
-  const pageTitle = `${String(asset.title).slice(0, 48)} | DARBAAR`;
+  const pageTitle = `${String(asset.title).slice(0, 48)} | RAVO`;
   const prefix = asset.isDemonstration ? "Demonstration entry (not for sale): " : "";
   const description = `${prefix}${asset.title} by ${asset.makerOrArtist}. ${asset.summary || ""}`.slice(
     0,
@@ -61,15 +61,15 @@ export async function generateMetadata({
       title: pageTitle,
       description,
       url: `/asset/${encodeURIComponent(asset.slug || id)}`,
-      siteName: "DARBAAR",
-      images: [{ url: "/og-darbaar.png", width: 1200, height: 630, alt: asset.title }],
+      siteName: "RAVO",
+      images: [{ url: "/og-ravo.png", width: 1200, height: 630, alt: asset.title }],
       type: "article",
     },
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
       description,
-      images: ["/og-darbaar.png"],
+      images: ["/og-ravo.png"],
     },
   };
 }

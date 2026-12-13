@@ -8,7 +8,7 @@ import { connectDatabase } from "../config/database";
 
 async function runDiagnostic() {
   console.log("\n==================================================================");
-  console.log("       DARBAAR LUXURY PLATFORM — SYSTEM CREDENTIALS AUDIT");
+  console.log("       RAVO LUXURY PLATFORM — SYSTEM CREDENTIALS AUDIT");
   console.log("==================================================================\n");
 
   // -------------------------------------------------------------
@@ -23,7 +23,7 @@ async function runDiagnostic() {
 
     // Test signing & verification
     try {
-      const payload = { userId: "darbaar_collector_01", role: "client" };
+      const payload = { userId: "ravo_collector_01", role: "client" };
       const token = jwt.sign(payload, jwtSecret, { expiresIn: "1h" });
       const decoded = jwt.verify(token, jwtSecret) as any;
       if (decoded.userId === payload.userId && decoded.role === payload.role) {
@@ -35,7 +35,7 @@ async function runDiagnostic() {
 
     // Test Bcrypt password hashing
     try {
-      const samplePass = "ImperialDarbaar#2026";
+      const samplePass = "ImperialRavo#2026";
       const salt = await bcrypt.genSalt(10);
       const hash = await bcrypt.hash(samplePass, salt);
       const isMatch = await bcrypt.compare(samplePass, hash);

@@ -54,7 +54,7 @@ export default function TimepiecesPage() {
           <div className="max-w-4xl space-y-4">
             <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[#C4AC79] font-semibold">
               <Watch className="w-3.5 h-3.5 flex-shrink-0" />
-              <span>Haute Horlogerie • DARBAAR</span>
+              <span>Haute Horlogerie • RAVO</span>
             </div>
             <SplitLines
               as="h1"
@@ -63,7 +63,7 @@ export default function TimepiecesPage() {
               className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif font-normal leading-tight darbaar-balance"
             />
             <p className="text-sm sm:text-base text-[#EAE5DC]/80 font-light leading-relaxed max-w-[65ch]">
-              Curated advisory for the world&apos;s most discerning collectors. Every horological specimen evaluated by DARBAAR is examined in person by independent specialists before it is offered, prioritizing untouched original condition and unquestioned provenance.
+              Curated advisory for the world&apos;s most discerning collectors. Every horological specimen evaluated by RAVO is examined in person by independent specialists before it is offered, prioritizing untouched original condition and unquestioned provenance.
             </p>
           </div>
         </div>
@@ -103,7 +103,7 @@ export default function TimepiecesPage() {
                       >
                         <LuxuryImage
                           src={c.image}
-                          alt={`${c.title} - Rare Timepieces | DARBAAR`}
+                          alt={`${c.title} - Rare Timepieces | RAVO`}
                           fallbackTitle={c.title}
                           categoryLabel={c.maisons}
                           fill
@@ -171,7 +171,7 @@ export default function TimepiecesPage() {
                     <div data-cursor="inspect" className="relative h-56 sm:h-72 w-full bg-[#1B2A23] overflow-hidden">
                     <LuxuryImage
                       src={asset.image}
-                      alt={`${asset.title} - Rare Timepieces | DARBAAR`}
+                      alt={`${asset.title} - Rare Timepieces | RAVO`}
                       fallbackTitle={asset.title}
                       categoryLabel={asset.categoryLabel}
                       fill

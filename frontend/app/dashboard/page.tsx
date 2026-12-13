@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
 import { LuxuryImage } from "@/components/LuxuryImage";
-import { darbaarApi } from "@/lib/api";
+import { darbaarApi, getStoredToken } from "@/lib/api";
 import { resolveVerificationDisplay } from "@/lib/disclosures";
 
 type DashboardTab =
@@ -101,7 +101,7 @@ export default function ClientDashboardPage() {
   }, [currentUser]);
 
   const loadDashboardData = useCallback(async () => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("darbaar_token") || "" : "";
+    const token = getStoredToken();
     if (!token || !currentUser) {
       setLoadingData(false);
       return;
@@ -162,7 +162,7 @@ export default function ClientDashboardPage() {
   );
 
   const handleRemoveSaved = async (assetId: string) => {
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     if (!token) return;
     try {
       setBusyId(assetId);
@@ -178,7 +178,7 @@ export default function ClientDashboardPage() {
   };
 
   const handleSubmitDraft = async (consignmentId: string) => {
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     if (!token) return;
     try {
       setBusyId(consignmentId);
@@ -197,7 +197,7 @@ export default function ClientDashboardPage() {
   };
 
   const handleResubmitForReview = async (consignmentId: string) => {
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     if (!token) return;
     try {
       setBusyId(consignmentId);
@@ -220,7 +220,7 @@ export default function ClientDashboardPage() {
   };
 
   const handleWithdrawConsignment = async (consignmentId: string) => {
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     if (!token) return;
     try {
       setBusyId(consignmentId);
@@ -250,7 +250,7 @@ export default function ClientDashboardPage() {
     e.target.value = "";
     if (!file) return;
 
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     if (!token) return;
 
     try {
@@ -277,7 +277,7 @@ export default function ClientDashboardPage() {
     valuationId: string,
     decision: "accepted" | "declined" | "clarification_requested"
   ) => {
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     if (!token) return;
     try {
       setBusyId(valuationId);
@@ -303,7 +303,7 @@ export default function ClientDashboardPage() {
   };
 
   const handleOpenDocument = async (docId: string) => {
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     if (!token) return;
     try {
       setBusyId(docId);
@@ -320,7 +320,7 @@ export default function ClientDashboardPage() {
   };
 
   const handleDeleteDocument = async (docId: string) => {
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     if (!token) return;
     try {
       setBusyId(docId);
@@ -337,7 +337,7 @@ export default function ClientDashboardPage() {
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     if (!token) return;
     try {
       setSavingProfile(true);
@@ -366,7 +366,7 @@ export default function ClientDashboardPage() {
       <div className="w-full bg-[#F7F5F0] min-h-screen flex items-center justify-center p-6">
         <div className="bg-white p-8 border border-[#E5E5EA] text-center space-y-3 max-w-md">
           <RefreshCw className="w-7 h-7 text-[#A68A55] animate-spin mx-auto" />
-          <p className="text-sm font-serif text-[#111111]">Opening DARBAAR Client Vault...</p>
+          <p className="text-sm font-serif text-[#111111]">Opening RAVO Client Vault...</p>
         </div>
       </div>
     );
@@ -409,8 +409,8 @@ export default function ClientDashboardPage() {
   }
 
   const accountRef = currentUser.id
-    ? `DARBAAR-PVT-${String(currentUser.id).slice(-4).toUpperCase()}`
-    : "DARBAAR-PVT";
+    ? `RAVO-PVT-${String(currentUser.id).slice(-4).toUpperCase()}`
+    : "RAVO-PVT";
 
   return (
     <div className="w-full bg-[#F7F5F0] min-h-screen pb-24">
@@ -420,7 +420,7 @@ export default function ClientDashboardPage() {
           <div className="space-y-1">
             <div className="flex items-center space-x-2 text-[10px] uppercase tracking-[0.2em] text-[#C4AC79]">
               <Shield className="w-3.5 h-3.5 flex-shrink-0" />
-              <span>DARBAAR Private Client Vault</span>
+              <span>RAVO Private Client Vault</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-serif text-white">
               Client Portfolio, Consignments &amp; Documents
@@ -1232,7 +1232,7 @@ export default function ClientDashboardPage() {
                   <div>
                     <h2 className="text-xl font-serif text-[#111111]">Account Profile</h2>
                     <p className="text-xs text-[#686868]">
-                      Role and KYC accreditation are governed strictly by DARBAAR administration.
+                      Role and KYC accreditation are governed strictly by RAVO administration.
                     </p>
                   </div>
                 </div>

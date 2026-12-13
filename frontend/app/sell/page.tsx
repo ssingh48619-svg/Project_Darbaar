@@ -15,7 +15,7 @@ export default function SellPage() {
               Consignment &amp; Private Treaty
             </span>
             <h1 className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif font-normal leading-tight darbaar-balance">
-              Consign With DARBAAR
+              Consign With RAVO
             </h1>
             <p className="text-sm sm:text-base text-[#EAE5DC]/80 font-light leading-relaxed max-w-[65ch]">
               Confidential private consignment coordination connecting collectors and family estates directly with vetted buyers outside public auction channels.
@@ -48,7 +48,7 @@ export default function SellPage() {
             </div>
             <h2 className="text-lg font-serif text-[#111111]">Independent Assessment</h2>
             <p className="text-xs text-[#686868] font-light leading-relaxed">
-              Where required, DARBAAR coordinates third-party physical inspection, specialist authentication, and condition reporting through external specialists. Document upload alone does not establish verification.
+              Where required, RAVO coordinates third-party physical inspection, specialist authentication, and condition reporting through external specialists. Document upload alone does not establish verification.
             </p>
           </div>
 
@@ -71,7 +71,7 @@ export default function SellPage() {
             Consignment Terms &amp; Settlement Responsibility Summary
           </summary>
           <p className="mt-3 font-light leading-relaxed">
-            DARBAAR acts strictly as a consignment and advisory intermediary and does not hold client funds, operate banking or custodial accounts, or provide regulated escrow services. Commission structures, consignment duration, and withdrawal terms are established in each written consignment agreement prior to placement. See our{" "}
+            RAVO acts strictly as a consignment and advisory intermediary and does not hold client funds, operate banking or custodial accounts, or provide regulated escrow services. Commission structures, consignment duration, and withdrawal terms are established in each written consignment agreement prior to placement. See our{" "}
             <a href="/terms" className="text-[#263A31] underline font-medium">
               Terms &amp; Consignment Agreement
             </a>{" "}

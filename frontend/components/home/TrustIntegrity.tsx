@@ -310,7 +310,7 @@ export function TrustIntegrity() {
               Verification Transparency Disclosure:
             </p>
             <p className="font-light leading-relaxed">
-              DARBAAR coordinates documentation review and third-party specialist introductions, and does not issue unilateral guarantees of authenticity, value, or future return. Seller uploads and preliminary checks do not establish verified provenance unless supported by an authorized external assessment record.
+              RAVO coordinates documentation review and third-party specialist introductions, and does not issue unilateral guarantees of authenticity, value, or future return. Seller uploads and preliminary checks do not establish verified provenance unless supported by an authorized external assessment record.
             </p>
           </div>
         </Reveal>

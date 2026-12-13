@@ -29,7 +29,7 @@ export default function NotFound() {
             className="darbaar-gold-sweep w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center space-x-2 px-7 py-3 text-xs uppercase tracking-[0.2em] font-medium text-[#111111] bg-[#F7F5F0] hover:bg-white transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-[#263A31]" />
-            <span>Return to DARBAAR</span>
+            <span>Return to RAVO</span>
           </Link>
 
           <Link

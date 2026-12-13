@@ -146,14 +146,14 @@ export default function AssetDetailPage() {
         </span>
         <h1 className="text-3xl font-serif text-[#111111]">This Entry Was Not Found</h1>
         <p className="text-xs text-[#686868] leading-relaxed">
-          The requested reference may have been removed, is not publicly listed, or does not exist in the DARBAAR catalogue.
+          The requested reference may have been removed, is not publicly listed, or does not exist in the RAVO catalogue.
         </p>
         <div className="pt-2">
           <Link
             href="/marketplace"
             className="min-h-[44px] inline-flex items-center px-6 py-2.5 text-xs uppercase tracking-wider text-white bg-[#263A31] hover:bg-[#1B2A23]"
           >
-            Return to DARBAAR Catalogue
+            Return to RAVO Catalogue
           </Link>
         </div>
       </div>
@@ -221,7 +221,7 @@ export default function AssetDetailPage() {
               >
                 <LuxuryImage
                   src={currentImage}
-                  alt={`${asset.title} — ${asset.makerOrArtist} | DARBAAR`}
+                  alt={`${asset.title} — ${asset.makerOrArtist} | RAVO`}
                   fallbackTitle={asset.title}
                   categoryLabel={asset.categoryLabel}
                   fill
@@ -521,7 +521,7 @@ export default function AssetDetailPage() {
                     <div className="relative h-52 w-full bg-[#1B2A23] overflow-hidden">
                       <LuxuryImage
                         src={rel.image}
-                        alt={`${rel.title} — ${rel.makerOrArtist} | DARBAAR`}
+                        alt={`${rel.title} — ${rel.makerOrArtist} | RAVO`}
                         fallbackTitle={rel.title}
                         categoryLabel={rel.categoryLabel}
                         fill

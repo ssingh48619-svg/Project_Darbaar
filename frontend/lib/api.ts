@@ -48,6 +48,11 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
   return response.json();
 }
 
+export function getStoredToken(): string {
+  if (typeof window === "undefined") return "";
+  return localStorage.getItem("ravo_token") || localStorage.getItem("darbaar_token") || "";
+}
+
 export const darbaarApi = {
   // Authentication
   auth: {

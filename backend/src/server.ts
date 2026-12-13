@@ -15,12 +15,12 @@ async function bootstrap() {
   if (process.env.MONGODB_URI) {
     await connectDatabase(process.env.MONGODB_URI);
   } else {
-    console.warn("[DARBAAR] MONGODB_URI not set. Running without active database connection.");
+    console.warn("[RAVO] MONGODB_URI not set. Running without active database connection.");
   }
 
   app.listen(PORT, () => {
-    console.log(`[DARBAAR] Core API Service listening on port ${PORT}`);
-    console.log(`[DARBAAR] Brand: DARBAAR — Where Heritage Meets Rarity`);
+    console.log(`[RAVO] Core API Service listening on port ${PORT}`);
+    console.log(`[RAVO] Brand: RAVO — Where Heritage Meets Rarity`);
   });
 }
 

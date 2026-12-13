@@ -127,7 +127,7 @@ export function InquiryModal() {
           <div className="flex items-center space-x-2 text-[#263A31] min-w-0">
             <Shield className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
             <span className="text-[11px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] font-medium truncate">
-              DARBAAR Private Appointment
+              RAVO Private Appointment
             </span>
           </div>
           <button
@@ -199,7 +199,7 @@ export function InquiryModal() {
                   onClick={handleReset}
                   className="min-h-[44px] px-7 py-3 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
                 >
-                  Return to DARBAAR
+                  Return to RAVO
                 </button>
               </div>
             </div>
@@ -454,7 +454,7 @@ export function InquiryModal() {
                       className="mt-1 accent-[#263A31]"
                     />
                     <label htmlFor="ndaCheckbox" className="text-[11px] text-[#5A5A5A] font-light leading-snug">
-                      I understand that DARBAAR treats all client correspondence under mutual non-disclosure and never shares data with third parties.
+                      I understand that RAVO treats all client correspondence under mutual non-disclosure and never shares data with third parties.
                     </label>
                   </div>
 

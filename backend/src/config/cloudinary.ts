@@ -7,7 +7,7 @@ export function configureCloudinary(): boolean {
 
   if (!cloudName || !apiKey || !apiSecret) {
     console.warn(
-      "[DARBAAR Media Vault] Cloudinary credentials missing in .env. Artwork image upload will require active configuration."
+      "[RAVO Media Vault] Cloudinary credentials missing in .env. Artwork image upload will require active configuration."
     );
     return false;
   }
@@ -19,7 +19,7 @@ export function configureCloudinary(): boolean {
     secure: true,
   });
 
-  console.log(`[DARBAAR Media Vault] Cloudinary configured securely for cloud: ${cloudName}`);
+  console.log(`[RAVO Media Vault] Cloudinary configured securely for cloud: ${cloudName}`);
   return true;
 }
 

@@ -29,7 +29,7 @@ import {
   LogOut,
 } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
-import { darbaarApi } from "@/lib/api";
+import { darbaarApi, getStoredToken } from "@/lib/api";
 import { CreateAssetModal } from "@/components/admin/CreateAssetModal";
 import { ConsignmentOperationsPanel } from "@/components/admin/ConsignmentOperationsPanel";
 import { resolveVerificationDisplay } from "@/lib/disclosures";
@@ -94,7 +94,7 @@ export default function AdminDashboardPage() {
     try {
       setLoadingOverview(true);
       setOverviewError("");
-      const token = localStorage.getItem("darbaar_token") || "";
+      const token = getStoredToken();
       if (!token) {
         setOverviewError("Authentication token unavailable. Please sign in again.");
         return;
@@ -131,7 +131,7 @@ export default function AdminDashboardPage() {
   const fetchFilteredAuditLogs = async () => {
     try {
       setLoadingAuditLogs(true);
-      const token = localStorage.getItem("darbaar_token") || "";
+      const token = getStoredToken();
       if (!token) return;
       const res = await darbaarApi.admin.getAuditLogs(token, {
         limit: 50,
@@ -162,7 +162,7 @@ export default function AdminDashboardPage() {
     try {
       setUpdatingEnquiryId(enquiryId);
       setActionNotification(null);
-      const token = localStorage.getItem("darbaar_token") || "";
+      const token = getStoredToken();
       const res = await darbaarApi.enquiries.updateStatus(
         enquiryId,
         newStatus,
@@ -214,7 +214,7 @@ export default function AdminDashboardPage() {
   const handleSaveAssetEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingAssetId) return;
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     try {
       setSavingAssetEdit(true);
       await darbaarApi.assets.update(
@@ -246,7 +246,7 @@ export default function AdminDashboardPage() {
   const fetchUsers = async () => {
     try {
       setLoadingUsers(true);
-      const token = localStorage.getItem("darbaar_token") || "";
+      const token = getStoredToken();
       if (token) {
         const res = await darbaarApi.admin.getUsers(token);
         if (res.success && Array.isArray(res.users)) {
@@ -276,7 +276,7 @@ export default function AdminDashboardPage() {
     try {
       setUpdatingUserId(userId);
       setActionNotification(null);
-      const token = localStorage.getItem("darbaar_token") || "";
+      const token = getStoredToken();
       const res = await darbaarApi.admin.updateUserPermissions(userId, { role, isKycVerified }, token);
 
       if (res.success) {
@@ -317,7 +317,7 @@ export default function AdminDashboardPage() {
         <div className="bg-white p-8 border border-[#E5E5EA] text-center space-y-4 max-w-md shadow-xs">
           <RefreshCw className="w-8 h-8 text-[#A68A55] animate-spin mx-auto" />
           <h2 className="text-lg font-serif text-[#111111]">Verifying Curatorial Credentials...</h2>
-          <p className="text-xs text-[#686868]">Connecting to DARBAAR Administrative Console</p>
+          <p className="text-xs text-[#686868]">Connecting to RAVO Administrative Console</p>
         </div>
       </div>
     );
@@ -408,7 +408,7 @@ export default function AdminDashboardPage() {
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0"></span>
             <h1 className="text-base sm:text-xl font-serif tracking-wider uppercase text-white">
-              DARBAAR Administration & Curatorial Control
+              RAVO Administration & Curatorial Control
             </h1>
             <span className="text-[10px] uppercase tracking-widest text-[#A68A55] border border-[#A68A55]/40 px-2 py-0.5 whitespace-nowrap">
               {currentUser.role === "admin" ? "Superadmin Mode" : "Advisory Operations"}
@@ -1048,7 +1048,7 @@ export default function AdminDashboardPage() {
               <div>
                 <h2 className="text-lg sm:text-xl font-serif text-[#111111]">Private Inquiries & Advisory Intakes</h2>
                 <p className="text-xs text-[#686868] mt-0.5">
-                  Direct client enquiries submitted through DARBAAR advisory forms.
+                  Direct client enquiries submitted through RAVO advisory forms.
                 </p>
               </div>
               <span className="text-xs font-mono text-[#A68A55] font-semibold">
@@ -1149,7 +1149,7 @@ export default function AdminDashboardPage() {
                         </td>
                         <td className="p-3 text-right">
                           <a
-                            href={`mailto:${enq.email}?subject=DARBAAR Curatorial Follow-Up&body=Dear ${enq.fullName},%0D%0A%0D%0AThank you for contacting DARBAAR Private Advisory.`}
+                            href={`mailto:${enq.email}?subject=RAVO Curatorial Follow-Up&body=Dear ${enq.fullName},%0D%0A%0D%0AThank you for contacting RAVO Private Advisory.`}
                             className="px-2.5 py-1 text-[10px] uppercase tracking-wider font-semibold bg-[#263A31] text-[#C4AC79] hover:bg-[#1B2A23] transition-colors rounded-xs inline-block"
                           >
                             Reply Email

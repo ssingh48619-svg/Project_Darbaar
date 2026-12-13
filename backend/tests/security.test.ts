@@ -27,7 +27,7 @@ const { Collection } = require("../src/models/Collection");
 const { AuditLog } = require("../src/models/AuditLog");
 const { emailService } = require("../src/services/email.service");
 
-const STRONG_PASS = "Darbaar!Vault2026";
+const STRONG_PASS = "Ravo!Vault2026";
 const VALID_OBJECT_ID = new mongoose.Types.ObjectId().toString();
 const VALID_ASSET_ID = new mongoose.Types.ObjectId().toString();
 const VALID_ADMIN_ID = new mongoose.Types.ObjectId().toString();
@@ -50,7 +50,7 @@ function makeChainQuery<T>(resolvedValue: T) {
   return query;
 }
 
-describe("DARBAAR Phase A Security & Data Integrity Suite", () => {
+describe("RAVO Phase A Security & Data Integrity Suite", () => {
   let app: any;
   let ipCounter = 10;
 
@@ -505,8 +505,8 @@ describe("DARBAAR Phase A Security & Data Integrity Suite", () => {
   it("14. Invalid asset updates are rejected", async () => {
     const adminUser = {
       _id: VALID_ADMIN_ID,
-      email: "admin@darbaar.luxury",
-      fullName: "DARBAAR Admin",
+      email: "admin@ravo.luxury",
+      fullName: "RAVO Admin",
       role: "admin",
       isEmailVerified: true,
     };
@@ -597,7 +597,7 @@ describe("DARBAAR Phase A Security & Data Integrity Suite", () => {
     const adminUser: any = {
       _id: new mongoose.Types.ObjectId(VALID_ADMIN_ID),
       fullName: "Master Curator",
-      email: "curator@darbaar.luxury",
+      email: "curator@ravo.luxury",
       passwordHash,
       emailVerificationOtpHash: "secret-otp-hash",
       passwordResetTokenHash: "secret-reset-hash",

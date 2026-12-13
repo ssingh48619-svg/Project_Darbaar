@@ -32,7 +32,7 @@ export function AdvisoryPillars() {
       subtitle: "Archival Lineage & Historical Tracing",
       icon: BookOpen,
       tier: "Currently Operational",
-      scope: "Currently Operational • Conducted by DARBAAR Advisory",
+      scope: "Currently Operational • Conducted by RAVO Advisory",
       description:
         "Preliminary review of seller-provided ownership records, export manifests, exhibition catalogues raisonnés, and estate inventories before independent specialist escalation.",
       details: [
@@ -48,7 +48,7 @@ export function AdvisoryPillars() {
       subtitle: "Confidential Client Advisory",
       icon: KeyRound,
       tier: "Currently Operational",
-      scope: "Currently Operational • Coordinated by DARBAAR",
+      scope: "Currently Operational • Coordinated by RAVO",
       description:
         "Private sourcing mandates and consignment introductions conducted away from public auction exposure, with transparent scope and independent settlement options.",
       details: [
@@ -66,7 +66,7 @@ export function AdvisoryPillars() {
       tier: "Partner-Enabled",
       scope: "Partner-Enabled • External Specialists & Maisons",
       description:
-        "DARBAAR does not self-certify authenticity. Where requested or applicable, we coordinate external reviews with manufacturer heritage departments, horologists, and conservation specialists.",
+        "RAVO does not self-certify authenticity. Where requested or applicable, we coordinate external reviews with manufacturer heritage departments, horologists, and conservation specialists.",
       details: [
         "Manufacturer heritage archive extract applications",
         "Third-party pigment, metallurgical, or horological examination",

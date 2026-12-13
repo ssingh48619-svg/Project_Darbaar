@@ -186,7 +186,7 @@ function makeSingleQuery(doc: any) {
   return query;
 }
 
-describe("DARBAAR Phase C Marketplace, Demonstration Catalogue & Asset Detail Suite", () => {
+describe("RAVO Phase C Marketplace, Demonstration Catalogue & Asset Detail Suite", () => {
   let app: any;
 
   async function apiRequest(

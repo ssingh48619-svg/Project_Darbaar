@@ -20,7 +20,7 @@ export default function TermsPage() {
           <div className="p-4 bg-[#F7F5F0] border-l-4 border-[#A68A55] text-xs text-[#5A5A5A] leading-relaxed space-y-1">
             <strong className="text-[#111111] block">Working Legal Draft — Qualified Counsel Review Required</strong>
             <p>
-              This document summarizes DARBAAR&apos;s intended operating framework across private advisory, buyer terms, seller consignment terms, and cancellation disclosures. Bracketed items and governing law provisions require review and finalization by qualified legal counsel before binding commercial execution.
+              This document summarizes RAVO&apos;s intended operating framework across private advisory, buyer terms, seller consignment terms, and cancellation disclosures. Bracketed items and governing law provisions require review and finalization by qualified legal counsel before binding commercial execution.
             </p>
           </div>
 
@@ -30,7 +30,7 @@ export default function TermsPage() {
               <span className="text-[10px] uppercase tracking-wider text-[#A68A55] font-semibold">Platform Role</span>
               <p className="text-[#111111] font-medium">Advisory &amp; Coordination Only</p>
               <p className="text-[#686868] font-light">
-                DARBAAR is not a bank, custodian, escrow agent, or self-certifying authentication authority.
+                RAVO is not a bank, custodian, escrow agent, or self-certifying authentication authority.
               </p>
             </div>
             <div className="p-4 bg-[#F7F5F0] border border-[#E5E5EA] space-y-1">
@@ -52,7 +52,7 @@ export default function TermsPage() {
             <section className="p-5 border border-[#E5E5EA] bg-white space-y-2">
               <h2 className="text-base font-serif text-[#111111] font-semibold">1. Scope of Services &amp; Demonstration Disclosures</h2>
               <p>
-                DARBAAR operates as a private luxury asset advisory and intermediary platform facilitating confidential buyer enquiries, consignment intake discussions, preliminary documentation review, and referrals to independent third-party specialists. DARBAAR does not operate a banking, deposit-taking, investment management, vault custody, or regulated escrow service.
+                RAVO operates as a private luxury asset advisory and intermediary platform facilitating confidential buyer enquiries, consignment intake discussions, preliminary documentation review, and referrals to independent third-party specialists. RAVO does not operate a banking, deposit-taking, investment management, vault custody, or regulated escrow service.
               </p>
               <p>
                 Entries badged &ldquo;Demonstration&rdquo; or &ldquo;Sample&rdquo; are illustrative presentations showing documentation structure and do not represent live available inventory. Unless an item displays an explicit, authorized verification record, its verification status is &ldquo;Not yet established.&rdquo;
@@ -68,7 +68,7 @@ export default function TermsPage() {
                   <strong className="text-[#111111]">a. Enquiries &amp; Non-Binding Previews:</strong> Submitting an enquiry or requesting documentation is non-binding. Indicative valuation ranges are preliminary estimates for orientation, not firm offers or financial guarantees.
                 </p>
                 <p>
-                  <strong className="text-[#111111]">b. Asset Representations &amp; Verification Status:</strong> Seller-provided descriptions and photographs are clearly labeled as seller submissions. DARBAAR distinguishes seller records, preliminary document review, and external expert opinions. Buyers should review all independent reports prior to entering a contract.
+                  <strong className="text-[#111111]">b. Asset Representations &amp; Verification Status:</strong> Seller-provided descriptions and photographs are clearly labeled as seller submissions. RAVO distinguishes seller records, preliminary document review, and external expert opinions. Buyers should review all independent reports prior to entering a contract.
                 </p>
                 <p>
                   <strong className="text-[#111111]">c. Inspection Arrangements:</strong> Physical viewings in listed expansion markets (Geneva, London, New York, Singapore, Mumbai, Dubai) are partner-coordinated by advance appointment following mutual KYC and scheduling confirmation.
@@ -125,7 +125,7 @@ export default function TermsPage() {
             <section className="p-5 border border-[#E5E5EA] bg-white space-y-2">
               <h2 className="text-base font-serif text-[#111111] font-semibold">5. Independent Opinions &amp; Disclaimer of Guarantees</h2>
               <p>
-                External authentication opinions, condition notes, and archive extracts represent professional assessments as of their date of issue based on available materials and specialist examination. DARBAAR makes no guarantee of future investment appreciation, liquidity, or risk-free acquisition.
+                External authentication opinions, condition notes, and archive extracts represent professional assessments as of their date of issue based on available materials and specialist examination. RAVO makes no guarantee of future investment appreciation, liquidity, or risk-free acquisition.
               </p>
             </section>
 

@@ -11,19 +11,19 @@ async function upsertMaster() {
 
   if (!masterEmail || !masterPassword) {
     console.error(
-      "[DARBAAR] Missing MASTER_ADMIN_EMAIL or MASTER_ADMIN_PASSWORD environment variables. Refusing default credentials."
+      "[RAVO] Missing MASTER_ADMIN_EMAIL or MASTER_ADMIN_PASSWORD environment variables. Refusing default credentials."
     );
     process.exit(1);
   }
 
   if (masterPassword.length < 12) {
-    console.error("[DARBAAR] MASTER_ADMIN_PASSWORD must be at least 12 characters.");
+    console.error("[RAVO] MASTER_ADMIN_PASSWORD must be at least 12 characters.");
     process.exit(1);
   }
 
   const isConnected = await connectDatabase();
   if (!isConnected) {
-    console.error("[DARBAAR] Cannot connect to MongoDB Atlas.");
+    console.error("[RAVO] Cannot connect to MongoDB Atlas.");
     process.exit(1);
   }
 
@@ -40,10 +40,10 @@ async function upsertMaster() {
       user.isEmailVerified = true;
       user.passwordChangedAt = new Date();
       await user.save();
-      console.log(`[DARBAAR] Existing master account updated cleanly for ${masterEmail}.`);
+      console.log(`[RAVO] Existing master account updated cleanly for ${masterEmail}.`);
     } else {
       await User.create({
-        fullName: process.env.MASTER_ADMIN_NAME?.trim() || "DARBAAR Administrator",
+        fullName: process.env.MASTER_ADMIN_NAME?.trim() || "RAVO Administrator",
         email: masterEmail,
         passwordHash,
         role: "admin",
@@ -53,12 +53,12 @@ async function upsertMaster() {
         preferredCurrency: "INR",
         preferredSalon: "Mumbai",
       });
-      console.log(`[DARBAAR] Master administrator provisioned for ${masterEmail}.`);
+      console.log(`[RAVO] Master administrator provisioned for ${masterEmail}.`);
     }
 
     process.exit(0);
   } catch (err: any) {
-    console.error("[DARBAAR] Upsert failed:", err.message);
+    console.error("[RAVO] Upsert failed:", err.message);
     process.exit(1);
   }
 }

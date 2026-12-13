@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://project-darbaar.vercel.app";
 
-const PAGE_TITLE = "Rare Timepieces & Haute Horlogerie | DARBAAR";
+const PAGE_TITLE = "Rare Timepieces & Haute Horlogerie | RAVO";
 const PAGE_DESCRIPTION =
-  "Explore rare timepieces, high complications, calendar chronographs, and independent contemporary haute horlogerie independently reviewed by DARBAAR.";
+  "Explore rare timepieces, high complications, calendar chronographs, and independent contemporary haute horlogerie independently reviewed by RAVO.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -16,10 +16,10 @@ export const metadata: Metadata = {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     url: "/timepieces",
-    siteName: "DARBAAR",
+    siteName: "RAVO",
     images: [
       {
-        url: "/og-darbaar.png",
+        url: "/og-ravo.png",
         width: 1200,
         height: 630,
         alt: PAGE_TITLE,
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: ["/og-darbaar.png"],
+    images: ["/og-ravo.png"],
   },
 };
 
@@ -49,7 +49,7 @@ export default function TimepiecesLayout({
     url: `${BASE_URL}/timepieces`,
     isPartOf: {
       "@type": "WebSite",
-      name: "DARBAAR",
+      name: "RAVO",
       url: BASE_URL,
     },
     about: [

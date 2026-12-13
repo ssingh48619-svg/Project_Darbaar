@@ -17,7 +17,7 @@ import { DEMONSTRATION_ASSETS } from "../data/demonstrationCatalog";
 async function seedDemonstrationCatalog() {
   if (process.env.ALLOW_DEMO_SEED !== "true") {
     console.error(
-      "[DARBAAR Demo Seed] Refused: set ALLOW_DEMO_SEED=true to explicitly authorize demonstration catalogue seeding."
+      "[RAVO Demo Seed] Refused: set ALLOW_DEMO_SEED=true to explicitly authorize demonstration catalogue seeding."
     );
     process.exit(1);
   }
@@ -27,14 +27,14 @@ async function seedDemonstrationCatalog() {
     process.env.ALLOW_DEMO_SEED_IN_PRODUCTION !== "true"
   ) {
     console.error(
-      "[DARBAAR Demo Seed] Refused in production: set ALLOW_DEMO_SEED_IN_PRODUCTION=true only if intentionally configuring a demonstration environment."
+      "[RAVO Demo Seed] Refused in production: set ALLOW_DEMO_SEED_IN_PRODUCTION=true only if intentionally configuring a demonstration environment."
     );
     process.exit(1);
   }
 
   const connected = await connectDatabase();
   if (!connected) {
-    console.error("[DARBAAR Demo Seed] Database connection failed. Check MONGODB_URI.");
+    console.error("[RAVO Demo Seed] Database connection failed. Check MONGODB_URI.");
     process.exit(1);
   }
 
@@ -47,7 +47,7 @@ async function seedDemonstrationCatalog() {
       if (existing) {
         if (!existing.isDemonstration) {
           console.warn(
-            `[DARBAAR Demo Seed] Skipping '${demo.slug}': genuine asset exists with same slug.`
+            `[RAVO Demo Seed] Skipping '${demo.slug}': genuine asset exists with same slug.`
           );
         }
         skipped += 1;
@@ -63,11 +63,11 @@ async function seedDemonstrationCatalog() {
     }
 
     console.log(
-      `[DARBAAR Demo Seed] Completed safely. Inserted: ${inserted}, Skipped existing: ${skipped}.`
+      `[RAVO Demo Seed] Completed safely. Inserted: ${inserted}, Skipped existing: ${skipped}.`
     );
     process.exit(0);
   } catch (err: any) {
-    console.error("[DARBAAR Demo Seed] Error:", err?.message || err);
+    console.error("[RAVO Demo Seed] Error:", err?.message || err);
     process.exit(1);
   }
 }

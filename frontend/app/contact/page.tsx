@@ -239,7 +239,7 @@ export default function ContactPage() {
                 Planned Expansion Markets
               </h2>
               <p className="text-xs text-[#686868] font-light leading-relaxed">
-                Geneva, London, New York, Singapore, Mumbai, and Dubai represent planned markets and partner-coordinated viewing locations rather than permanent DARBAAR-operated facilities. Exact third-party viewing details are confirmed only after mutual KYC and scheduling.
+                Geneva, London, New York, Singapore, Mumbai, and Dubai represent planned markets and partner-coordinated viewing locations rather than permanent RAVO-operated facilities. Exact third-party viewing details are confirmed only after mutual KYC and scheduling.
               </p>
             </div>
 

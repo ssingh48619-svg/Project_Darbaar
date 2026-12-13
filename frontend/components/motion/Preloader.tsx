@@ -6,7 +6,7 @@ import { DarbaarCrest } from "@/components/DarbaarCrest";
 import { DARBAAR_EASE, useReducedMotion } from "@/lib/motion";
 
 // Tweakable Preloader constants (total ~1.5s on first visit only)
-const PRELOADER_SESSION_KEY = "darbaar_preloader_seen";
+const PRELOADER_SESSION_KEY = "ravo_preloader_seen";
 const LINE_DRAW_DURATION = 0.75;
 const HOLD_DELAY_SEC = 0.35;
 const EXIT_DURATION = 0.55;
@@ -77,7 +77,7 @@ export function Preloader() {
       <div ref={crestRef} className="flex flex-col items-center space-y-4">
         <DarbaarCrest className="w-14 h-14 shadow-xl" />
         <span className="text-2xl sm:text-3xl font-serif tracking-[0.28em] uppercase text-[#F7F5F0]">
-          DARBAAR
+          RAVO
         </span>
         <div className="w-36 h-[1px] bg-[#344D42] overflow-hidden">
           <div

@@ -196,7 +196,7 @@ export default function MarketplacePage() {
         setCatalogueMeta(res.catalogueMeta);
       }
     } catch (err: any) {
-      setErrorMessage(err?.message || "Unable to reach the DARBAAR catalogue service.");
+      setErrorMessage(err?.message || "Unable to reach the RAVO catalogue service.");
       setItems([]);
       setTotal(0);
       setTotalPages(0);
@@ -270,7 +270,7 @@ export default function MarketplacePage() {
           <SplitLines
             as="h1"
             triggerOnScroll={false}
-            lines={[{ text: "The DARBAAR Catalogue" }]}
+            lines={[{ text: "The RAVO Catalogue" }]}
             className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif font-normal leading-tight darbaar-balance"
           />
           <p className="text-xs sm:text-sm text-[#EAE5DC]/80 font-light max-w-2xl leading-relaxed">
@@ -679,7 +679,7 @@ export default function MarketplacePage() {
                       >
                         <LuxuryImage
                           src={asset.image}
-                          alt={`${asset.title} — ${asset.makerOrArtist} | DARBAAR`}
+                          alt={`${asset.title} — ${asset.makerOrArtist} | RAVO`}
                           fallbackTitle={asset.title}
                           categoryLabel={asset.categoryLabel}
                           fill

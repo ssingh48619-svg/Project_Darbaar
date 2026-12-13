@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://project-darbaar.vercel.app";
 
-const PAGE_TITLE = "Fine Art & Miniatures | DARBAAR";
+const PAGE_TITLE = "Fine Art & Miniatures | RAVO";
 const PAGE_DESCRIPTION =
-  "Discover curated fine art & miniatures, Mughal miniature paintings, Rajasthani miniature paintings, and traditional Indian art curated by DARBAAR.";
+  "Discover curated fine art & miniatures, Mughal miniature paintings, Rajasthani miniature paintings, and traditional Indian art curated by RAVO.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -16,10 +16,10 @@ export const metadata: Metadata = {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     url: "/fine-art",
-    siteName: "DARBAAR",
+    siteName: "RAVO",
     images: [
       {
-        url: "/og-darbaar.png",
+        url: "/og-ravo.png",
         width: 1200,
         height: 630,
         alt: PAGE_TITLE,
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: ["/og-darbaar.png"],
+    images: ["/og-ravo.png"],
   },
 };
 
@@ -49,7 +49,7 @@ export default function FineArtLayout({
     url: `${BASE_URL}/fine-art`,
     isPartOf: {
       "@type": "WebSite",
-      name: "DARBAAR",
+      name: "RAVO",
       url: BASE_URL,
     },
     about: [

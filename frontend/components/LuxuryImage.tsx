@@ -38,7 +38,7 @@ export function LuxuryImage({
             <Sparkles className="w-5 h-5 text-[#C4AC79]" />
           </div>
           <p className="text-[10px] uppercase tracking-[0.3em] text-[#C4AC79] font-medium">
-            DARBAAR ARCHIVE
+            RAVO ARCHIVE
           </p>
           <p className="text-sm font-serif text-[#F7F5F0] font-normal leading-snug line-clamp-2">
             {fallbackTitle || alt || "Curated Asset Specimen"}

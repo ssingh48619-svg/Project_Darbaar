@@ -22,7 +22,7 @@ function signToken(userId: string, role: string): string {
 }
 
 function setAuthCookie(res: Response, token: string): void {
-  res.cookie("darbaar_token", token, {
+  res.cookie("ravo_token", token, {
     httpOnly: true,
     secure: isProductionEnv(),
     sameSite: "lax",
@@ -286,7 +286,7 @@ export async function verifyOtp(req: Request, res: Response): Promise<void> {
 
     res.status(200).json({
       success: true,
-      message: "Email verified successfully. Welcome to DARBAAR.",
+      message: "Email verified successfully. Welcome to RAVO.",
       token,
       user: toSafeUserDto(user),
     });
@@ -558,6 +558,7 @@ export async function resetPassword(req: Request, res: Response): Promise<void> 
     user.passwordChangedAt = new Date();
     await user.save();
 
+    res.clearCookie("ravo_token");
     res.clearCookie("darbaar_token");
 
     await logAuditEvent({
@@ -581,6 +582,7 @@ export async function resetPassword(req: Request, res: Response): Promise<void> 
 }
 
 export async function logout(_req: Request, res: Response): Promise<void> {
+  res.clearCookie("ravo_token");
   res.clearCookie("darbaar_token");
   res.status(200).json({
     success: true,

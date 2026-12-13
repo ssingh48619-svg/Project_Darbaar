@@ -16,7 +16,7 @@ import {
   Send,
 } from "lucide-react";
 import { useDarbaar } from "@/features/context/DarbaarContext";
-import { darbaarApi } from "@/lib/api";
+import { darbaarApi, getStoredToken } from "@/lib/api";
 
 interface UploadedDocItem {
   id: string;
@@ -177,7 +177,7 @@ export function ConsignmentIntakeWizard() {
       return;
     }
 
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     if (!token) {
       setError("Authentication required to upload confidential documents.");
       return;
@@ -202,7 +202,7 @@ export function ConsignmentIntakeWizard() {
   };
 
   const handleRemoveUploadedDoc = async (id: string, kind: "photograph" | "supporting") => {
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     if (!token) return;
     try {
       await darbaarApi.documents.remove(id, token);
@@ -233,7 +233,7 @@ export function ConsignmentIntakeWizard() {
       return;
     }
 
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     if (!token) {
       setError("Please sign in to submit or save a consignment.");
       return;
@@ -286,7 +286,7 @@ export function ConsignmentIntakeWizard() {
   if (loadingAuth) {
     return (
       <div className="bg-[#F7F5F0] border border-[#E5E5EA] p-8 text-center text-xs text-[#686868]">
-        Verifying your DARBAAR Vault session...
+        Verifying your RAVO Vault session...
       </div>
     );
   }
@@ -305,7 +305,7 @@ export function ConsignmentIntakeWizard() {
             Sign In to Submit or Save a Consignment
           </h2>
           <p className="text-xs sm:text-sm text-[#5A5A5A] font-light leading-relaxed">
-            To protect ownership documentation, confidential valuation proposals, and status tracking, consignment submissions require an authenticated DARBAAR account.
+            To protect ownership documentation, confidential valuation proposals, and status tracking, consignment submissions require an authenticated RAVO account.
           </p>
         </div>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
@@ -552,7 +552,7 @@ export function ConsignmentIntakeWizard() {
             <strong className="text-[#111111]">Important Valuation Notice:</strong> Your estimated
             value below is recorded solely as your seller expectation. It is{" "}
             <strong>not</strong> a professional valuation, formal appraisal, or guaranteed selling
-            price. Any formal preliminary range must be separately issued by an authorized DARBAAR
+            price. Any formal preliminary range must be separately issued by an authorized RAVO
             advisor.
           </div>
 

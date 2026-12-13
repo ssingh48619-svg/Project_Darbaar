@@ -203,7 +203,7 @@ export async function uploadPrivateDocument(
       document: toSafeDocumentDto(record),
     });
   } catch (err: any) {
-    console.error("[DARBAAR Private Document Upload Error]:", err?.message || err);
+    console.error("[RAVO Private Document Upload Error]:", err?.message || err);
     res.status(500).json({
       success: false,
       error: "Unable to securely upload confidential document.",
@@ -427,7 +427,7 @@ export async function deletePrivateDocument(
     await deletePrivateDocumentAsset({
       publicId: doc.storagePublicId,
       resourceType: doc.resourceType,
-    }).catch((e) => console.warn("[DARBAAR Private Doc Delete Warning]:", e?.message));
+    }).catch((e) => console.warn("[RAVO Private Doc Delete Warning]:", e?.message));
 
     doc.isDeleted = true;
     await doc.save();

@@ -198,7 +198,7 @@ export async function updateUserPermissions(req: AuthenticatedRequest, res: Resp
     if (!user) {
       res.status(404).json({
         success: false,
-        error: "Collector or curator profile not found in DARBAAR registry.",
+        error: "Collector or curator profile not found in RAVO registry.",
       });
       return;
     }

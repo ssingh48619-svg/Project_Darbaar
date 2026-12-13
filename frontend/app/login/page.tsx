@@ -269,7 +269,7 @@ export default function LoginPage() {
               <DarbaarCrest className="w-12 h-12 shadow-md group-hover:scale-105 transition-transform" />
             </div>
             <span className="text-3xl font-serif tracking-[0.25em] text-[#111111] uppercase font-normal">
-              DARBAAR
+              RAVO
             </span>
             <p className="text-[9px] tracking-[0.35em] text-[#A68A55] uppercase mt-0.5">
               Where Heritage Meets Rarity
@@ -339,7 +339,7 @@ export default function LoginPage() {
                 required
                 value={resetEmail}
                 onChange={(e) => setResetEmail(e.target.value)}
-                placeholder="collector@darbaar.luxury"
+                placeholder="collector@ravo.luxury"
                 className="w-full min-h-[44px] px-3 py-2 text-base sm:text-sm border border-[#E5E5EA] bg-white text-[#111111] rounded-xs focus:outline-none focus:border-[#A68A55]"
               />
             </div>
@@ -514,7 +514,7 @@ export default function LoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="e.g. collector@darbaar.luxury"
+                  placeholder="e.g. collector@ravo.luxury"
                   className="w-full min-h-[44px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
                 />
               </div>
@@ -570,7 +570,7 @@ export default function LoginPage() {
                 disabled={loading || success}
                 className="w-full min-h-[46px] py-3.5 bg-[#263A31] text-white hover:bg-[#1B2A23] font-medium text-xs uppercase tracking-[0.2em] transition-all shadow-md flex items-center justify-center space-x-2 disabled:opacity-50"
               >
-                <span>{loading ? "Verifying Credentials..." : "Sign In to DARBAAR"}</span>
+                <span>{loading ? "Verifying Credentials..." : "Sign In to RAVO"}</span>
                 <ArrowRight className="w-4 h-4 text-[#C4AC79]" />
               </button>
             </div>
@@ -581,7 +581,7 @@ export default function LoginPage() {
         {step === "login" && (
           <div className="p-4 bg-[#F7F5F0] border border-[#E5E5EA] text-center space-y-2 rounded-xs">
             <p className="text-xs text-[#111111] font-medium">
-              First time visiting DARBAAR?
+              First time visiting RAVO?
             </p>
             <p className="text-[11px] text-[#686868] leading-tight">
               Create an account to view restricted valuations, participate in private acquisitions, and access archival scorecards.

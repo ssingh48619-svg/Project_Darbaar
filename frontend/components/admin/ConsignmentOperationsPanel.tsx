@@ -13,7 +13,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { darbaarApi } from "@/lib/api";
+import { darbaarApi, getStoredToken } from "@/lib/api";
 
 interface Props {
   userRole: string;
@@ -97,7 +97,7 @@ export function ConsignmentOperationsPanel({ userRole, onDataChanged }: Props) {
   const [valNotes, setValNotes] = useState("");
 
   const loadConsignmentsAndValuations = useCallback(async () => {
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     if (!token) return;
     try {
       setLoading(true);
@@ -179,7 +179,7 @@ export function ConsignmentOperationsPanel({ userRole, onDataChanged }: Props) {
   const handleTransition = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedConsignment || !transitionTarget) return;
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     try {
       setBusyAction(true);
       setNotice(null);
@@ -213,7 +213,7 @@ export function ConsignmentOperationsPanel({ userRole, onDataChanged }: Props) {
   const handleRequestDocumentation = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedConsignment || !docReqMessage.trim()) return;
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     try {
       setBusyAction(true);
       setNotice(null);
@@ -241,7 +241,7 @@ export function ConsignmentOperationsPanel({ userRole, onDataChanged }: Props) {
   const handleSaveValuationProposal = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedConsignment) return;
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     const min = Number(valMin);
     const max = Number(valMax);
     if (Number.isNaN(min) || Number.isNaN(max) || max < min) {
@@ -298,7 +298,7 @@ export function ConsignmentOperationsPanel({ userRole, onDataChanged }: Props) {
   };
 
   const handleOpenAuthorizedDoc = async (docId: string) => {
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     try {
       const res = await darbaarApi.documents.getAccessUrl(docId, token);
       if (res.accessUrl) {
@@ -313,7 +313,7 @@ export function ConsignmentOperationsPanel({ userRole, onDataChanged }: Props) {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file || !selectedConsignment) return;
-    const token = localStorage.getItem("darbaar_token") || "";
+    const token = getStoredToken();
     try {
       setBusyAction(true);
       setNotice(null);

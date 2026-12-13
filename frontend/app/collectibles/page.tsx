@@ -57,7 +57,7 @@ export default function CollectiblesPage() {
           <div className="max-w-4xl space-y-4">
             <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[#C4AC79] font-semibold">
               <Gem className="w-3.5 h-3.5 flex-shrink-0" />
-              <span>Palace Heritage • DARBAAR</span>
+              <span>Palace Heritage • RAVO</span>
             </div>
             <SplitLines
               as="h1"
@@ -106,7 +106,7 @@ export default function CollectiblesPage() {
                       >
                         <LuxuryImage
                           src={t.image}
-                          alt={`${t.title} - Antique & Heritage Collectibles | DARBAAR`}
+                          alt={`${t.title} - Antique & Heritage Collectibles | RAVO`}
                           fallbackTitle={t.title}
                           categoryLabel={t.period}
                           fill
@@ -178,7 +178,7 @@ export default function CollectiblesPage() {
                     <div data-cursor="inspect" className="relative h-56 sm:h-72 w-full bg-[#1B2A23] overflow-hidden">
                     <LuxuryImage
                       src={asset.image}
-                      alt={`${asset.title} - Antique & Heritage Collectibles | DARBAAR`}
+                      alt={`${asset.title} - Antique & Heritage Collectibles | RAVO`}
                       fallbackTitle={asset.title}
                       categoryLabel={asset.categoryLabel}
                       fill

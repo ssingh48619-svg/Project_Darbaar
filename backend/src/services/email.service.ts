@@ -54,7 +54,7 @@ export const emailService = {
     const transporter = getTransporter();
     const directorate = getDirectorateEmail();
     if (!transporter || !directorate) {
-      console.warn("[DARBAAR Email] SMTP not configured; enquiry alert skipped.");
+      console.warn("[RAVO Email] SMTP not configured; enquiry alert skipped.");
       return false;
     }
 
@@ -67,12 +67,12 @@ export const emailService = {
     const safeMessage = escapeHtml(data.message || "No additional notes provided.");
     const safeRef = escapeHtml(data.referenceNumber || "N/A");
 
-    const subject = `[DARBAAR INQUIRY] Ref #${safeRef} — ${safeName}`;
+    const subject = `[RAVO INQUIRY] Ref #${safeRef} — ${safeName}`;
     const html = `
       <div style="font-family: Georgia, serif; background-color: #F7F5F0; padding: 30px; color: #111111;">
         <div style="max-width: 600px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E5E5EA; padding: 30px;">
           <div style="border-bottom: 2px solid #263A31; padding-bottom: 15px; margin-bottom: 20px; text-align: center;">
-            <h1 style="letter-spacing: 0.25em; font-size: 24px; margin: 0; color: #111111; text-transform: uppercase;">DARBAAR</h1>
+            <h1 style="letter-spacing: 0.25em; font-size: 24px; margin: 0; color: #111111; text-transform: uppercase;">RAVO</h1>
             <p style="letter-spacing: 0.2em; font-size: 10px; color: #745B2D; margin: 5px 0 0 0; text-transform: uppercase;">Where Heritage Meets Rarity • Advisory Desk Notification</p>
           </div>
           <p style="font-size: 12px; color: #555555;">Reference: <strong>#${safeRef}</strong></p>
@@ -88,7 +88,7 @@ export const emailService = {
             ${safeMessage}
           </div>
           <p style="margin-top: 20px; font-size: 11px; color: #686868; border-top: 1px solid #E5E5EA; padding-top: 12px;">
-            DARBAAR acts as an advisory intermediary. Settlement may be coordinated through independently selected and appropriately licensed third-party providers, subject to their terms, availability, and applicable regulations.
+            RAVO acts as an advisory intermediary. Settlement may be coordinated through independently selected and appropriately licensed third-party providers, subject to their terms, availability, and applicable regulations.
           </p>
         </div>
       </div>
@@ -96,14 +96,14 @@ export const emailService = {
 
     try {
       await transporter.sendMail({
-        from: `"DARBAAR Private Advisory" <${process.env.SMTP_USER}>`,
+        from: `"RAVO Private Advisory" <${process.env.SMTP_USER}>`,
         to: directorate,
         subject,
         html,
       });
       return true;
     } catch (err: any) {
-      console.warn(`[DARBAAR Email] Advisory alert failed: ${err.message}`);
+      console.warn(`[RAVO Email] Advisory alert failed: ${err.message}`);
       return false;
     }
   },
@@ -125,18 +125,18 @@ export const emailService = {
     const safeRef = escapeHtml(data.referenceNumber || "INQ");
     const safeSalon = escapeHtml(data.preferredSalon || "Not specified");
 
-    const subject = `[DARBAAR] Inquiry Confirmation — Ref #${safeRef}`;
+    const subject = `[RAVO] Inquiry Confirmation — Ref #${safeRef}`;
     const html = `
       <div style="font-family: Georgia, serif; background-color: #F7F5F0; padding: 35px 20px; color: #111111;">
         <div style="max-width: 580px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E5E5EA; padding: 35px;">
           <div style="border-bottom: 2px solid #263A31; padding-bottom: 20px; margin-bottom: 25px; text-align: center;">
-            <h1 style="letter-spacing: 0.3em; font-size: 26px; margin: 0; color: #111111; text-transform: uppercase;">DARBAAR</h1>
+            <h1 style="letter-spacing: 0.3em; font-size: 26px; margin: 0; color: #111111; text-transform: uppercase;">RAVO</h1>
             <p style="letter-spacing: 0.25em; font-size: 10px; color: #745B2D; margin: 6px 0 0 0; text-transform: uppercase;">Where Heritage Meets Rarity</p>
           </div>
           <div style="font-size: 14px; line-height: 1.8; color: #333333;">
             <p>Dear <strong>${safeName}</strong>,</p>
             <p style="color: #555555;">
-              Thank you for contacting DARBAAR. Your inquiry regarding <strong>${safeAsset}</strong> has been logged with our advisory desk.
+              Thank you for contacting RAVO. Your inquiry regarding <strong>${safeAsset}</strong> has been logged with our advisory desk.
             </p>
             <div style="text-align: center; margin: 25px 0; padding: 15px; background-color: #F7F5F0; border: 1px solid #E5E5EA;">
               <span style="display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.25em; color: #686868; margin-bottom: 6px;">Reference ID</span>
@@ -165,14 +165,14 @@ export const emailService = {
 
     try {
       await transporter.sendMail({
-        from: `"DARBAAR Private Advisory" <${process.env.SMTP_USER}>`,
+        from: `"RAVO Private Advisory" <${process.env.SMTP_USER}>`,
         to: data.email,
         subject,
         html,
       });
       return true;
     } catch (err: any) {
-      console.warn(`[DARBAAR Email] Customer confirmation failed: ${err.message}`);
+      console.warn(`[RAVO Email] Customer confirmation failed: ${err.message}`);
       return false;
     }
   },
@@ -196,12 +196,12 @@ export const emailService = {
     const safeSalon = escapeHtml(data.preferredSalon || "Not specified");
     const safeDesc = escapeHtml(data.description || "No additional specifications.");
 
-    const subject = `[DARBAAR ADVISORY] New Mandate from ${safeName}`;
+    const subject = `[RAVO ADVISORY] New Mandate from ${safeName}`;
     const html = `
       <div style="font-family: Georgia, serif; background-color: #F7F5F0; padding: 30px; color: #111111;">
         <div style="max-width: 600px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E5E5EA; padding: 30px;">
           <div style="border-bottom: 2px solid #263A31; padding-bottom: 15px; margin-bottom: 20px; text-align: center;">
-            <h1 style="letter-spacing: 0.25em; font-size: 22px; margin: 0; color: #111111; text-transform: uppercase;">DARBAAR</h1>
+            <h1 style="letter-spacing: 0.25em; font-size: 22px; margin: 0; color: #111111; text-transform: uppercase;">RAVO</h1>
             <p style="letter-spacing: 0.2em; font-size: 10px; color: #745B2D; margin: 5px 0 0 0; text-transform: uppercase;">Where Heritage Meets Rarity • New Advisory Request</p>
           </div>
           <p><strong>Client:</strong> ${safeName} (${safeEmail} / ${safePhone})</p>
@@ -218,14 +218,14 @@ export const emailService = {
 
     try {
       await transporter.sendMail({
-        from: `"DARBAAR Private Advisory" <${process.env.SMTP_USER}>`,
+        from: `"RAVO Private Advisory" <${process.env.SMTP_USER}>`,
         to: directorate,
         subject,
         html,
       });
       return true;
     } catch (err: any) {
-      console.warn(`[DARBAAR Email] Advisory alert failed: ${err.message}`);
+      console.warn(`[RAVO Email] Advisory alert failed: ${err.message}`);
       return false;
     }
   },
@@ -237,24 +237,24 @@ export const emailService = {
   }): Promise<boolean> {
     const transporter = getTransporter();
     if (!transporter) {
-      console.warn("[DARBAAR Email] SMTP not configured; OTP email skipped.");
+      console.warn("[RAVO Email] SMTP not configured; OTP email skipped.");
       return false;
     }
 
     const safeName = escapeHtml(data.fullName);
     const safeOtp = escapeHtml(data.otp);
-    const subject = `[DARBAAR] Your Email Verification Code`;
+    const subject = `[RAVO] Your Email Verification Code`;
     const html = `
       <div style="font-family: Georgia, serif; background-color: #F7F5F0; padding: 35px 20px; color: #111111;">
         <div style="max-width: 580px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E5E5EA; padding: 35px;">
           <div style="border-bottom: 2px solid #263A31; padding-bottom: 20px; margin-bottom: 25px; text-align: center;">
-            <h1 style="letter-spacing: 0.3em; font-size: 26px; margin: 0; color: #111111; text-transform: uppercase;">DARBAAR</h1>
+            <h1 style="letter-spacing: 0.3em; font-size: 26px; margin: 0; color: #111111; text-transform: uppercase;">RAVO</h1>
             <p style="letter-spacing: 0.25em; font-size: 10px; color: #745B2D; margin: 6px 0 0 0; text-transform: uppercase;">Where Heritage Meets Rarity</p>
           </div>
           <div style="font-size: 14px; line-height: 1.8; color: #333333;">
             <p>Dear <strong>${safeName}</strong>,</p>
             <p style="color: #555555;">
-              Use the verification code below to verify your email address for DARBAAR:
+              Use the verification code below to verify your email address for RAVO:
             </p>
             <div style="text-align: center; margin: 30px 0; padding: 20px; background-color: #F7F5F0; border: 1px solid #E5E5EA;">
               <span style="display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.25em; color: #686868; margin-bottom: 10px;">One-Time Security Code</span>
@@ -273,14 +273,14 @@ export const emailService = {
 
     try {
       await transporter.sendMail({
-        from: `"DARBAAR Private Advisory" <${process.env.SMTP_USER}>`,
+        from: `"RAVO Private Advisory" <${process.env.SMTP_USER}>`,
         to: data.email,
         subject,
         html,
       });
       return true;
     } catch (err: any) {
-      console.error("[DARBAAR OTP Dispatch Error]:", err.message);
+      console.error("[RAVO OTP Dispatch Error]:", err.message);
       return false;
     }
   },
@@ -292,24 +292,24 @@ export const emailService = {
   }): Promise<boolean> {
     const transporter = getTransporter();
     if (!transporter) {
-      console.warn("[DARBAAR Email] SMTP not configured; password reset email skipped.");
+      console.warn("[RAVO Email] SMTP not configured; password reset email skipped.");
       return false;
     }
 
     const safeName = escapeHtml(data.fullName);
     const safeUrl = escapeHtml(data.resetUrl);
-    const subject = `[DARBAAR] Password Reset Instructions`;
+    const subject = `[RAVO] Password Reset Instructions`;
     const html = `
       <div style="font-family: Georgia, serif; background-color: #F7F5F0; padding: 35px 20px; color: #111111;">
         <div style="max-width: 580px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E5E5EA; padding: 35px;">
           <div style="border-bottom: 2px solid #263A31; padding-bottom: 20px; margin-bottom: 25px; text-align: center;">
-            <h1 style="letter-spacing: 0.3em; font-size: 26px; margin: 0; color: #111111; text-transform: uppercase;">DARBAAR</h1>
+            <h1 style="letter-spacing: 0.3em; font-size: 26px; margin: 0; color: #111111; text-transform: uppercase;">RAVO</h1>
             <p style="letter-spacing: 0.25em; font-size: 10px; color: #745B2D; margin: 6px 0 0 0; text-transform: uppercase;">Where Heritage Meets Rarity</p>
           </div>
           <div style="font-size: 14px; line-height: 1.8; color: #333333;">
             <p>Dear <strong>${safeName}</strong>,</p>
             <p style="color: #555555;">
-              We received a request to reset the password for your DARBAAR account. Use the single-use link below within 15 minutes:
+              We received a request to reset the password for your RAVO account. Use the single-use link below within 15 minutes:
             </p>
             <div style="text-align: center; margin: 28px 0;">
               <a href="${safeUrl}" style="display: inline-block; padding: 14px 28px; background-color: #263A31; color: #F7F5F0; text-decoration: none; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;">
@@ -326,14 +326,14 @@ export const emailService = {
 
     try {
       await transporter.sendMail({
-        from: `"DARBAAR Private Advisory" <${process.env.SMTP_USER}>`,
+        from: `"RAVO Private Advisory" <${process.env.SMTP_USER}>`,
         to: data.email,
         subject,
         html,
       });
       return true;
     } catch (err: any) {
-      console.error("[DARBAAR Password Reset Email Error]:", err.message);
+      console.error("[RAVO Password Reset Email Error]:", err.message);
       return false;
     }
   },
@@ -349,7 +349,7 @@ export const emailService = {
     const transporter = getTransporter();
     const directorate = getDirectorateEmail();
     if (!transporter) {
-      console.warn("[DARBAAR Email] SMTP not configured; consignment submission notice skipped.");
+      console.warn("[RAVO Email] SMTP not configured; consignment submission notice skipped.");
       return false;
     }
 
@@ -363,7 +363,7 @@ export const emailService = {
       <div style="font-family: Georgia, serif; background-color: #F7F5F0; padding: 35px 20px; color: #111111;">
         <div style="max-width: 580px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E5E5EA; padding: 35px;">
           <div style="border-bottom: 2px solid #263A31; padding-bottom: 18px; margin-bottom: 22px; text-align: center;">
-            <h1 style="letter-spacing: 0.3em; font-size: 24px; margin: 0; color: #111111; text-transform: uppercase;">DARBAAR</h1>
+            <h1 style="letter-spacing: 0.3em; font-size: 24px; margin: 0; color: #111111; text-transform: uppercase;">RAVO</h1>
             <p style="letter-spacing: 0.22em; font-size: 10px; color: #745B2D; margin: 6px 0 0 0; text-transform: uppercase;">Consignment Submission Recorded</p>
           </div>
           <p>Dear <strong>${safeName}</strong>,</p>
@@ -386,22 +386,22 @@ export const emailService = {
 
     try {
       await transporter.sendMail({
-        from: `"DARBAAR Consignment Desk" <${process.env.SMTP_USER}>`,
+        from: `"RAVO Consignment Desk" <${process.env.SMTP_USER}>`,
         to: data.email,
-        subject: `[DARBAAR] Consignment Received — ${safeRef}`,
+        subject: `[RAVO] Consignment Received — ${safeRef}`,
         html,
       });
       if (directorate) {
         await transporter.sendMail({
-          from: `"DARBAAR Consignment Desk" <${process.env.SMTP_USER}>`,
+          from: `"RAVO Consignment Desk" <${process.env.SMTP_USER}>`,
           to: directorate,
-          subject: `[DARBAAR ADMIN] New Consignment ${safeRef} — ${safeTitle}`,
+          subject: `[RAVO ADMIN] New Consignment ${safeRef} — ${safeTitle}`,
           html,
         });
       }
       return true;
     } catch (err: any) {
-      console.error("[DARBAAR Email] Consignment submission notice failed:", err.message);
+      console.error("[RAVO Email] Consignment submission notice failed:", err.message);
       return false;
     }
   },
@@ -415,7 +415,7 @@ export const emailService = {
   }): Promise<boolean> {
     const transporter = getTransporter();
     if (!transporter) {
-      console.warn("[DARBAAR Email] SMTP not configured; documentation request notice skipped.");
+      console.warn("[RAVO Email] SMTP not configured; documentation request notice skipped.");
       return false;
     }
 
@@ -428,7 +428,7 @@ export const emailService = {
       <div style="font-family: Georgia, serif; background-color: #F7F5F0; padding: 35px 20px; color: #111111;">
         <div style="max-width: 580px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E5E5EA; padding: 35px;">
           <div style="border-bottom: 2px solid #263A31; padding-bottom: 18px; margin-bottom: 22px; text-align: center;">
-            <h1 style="letter-spacing: 0.3em; font-size: 24px; margin: 0; color: #111111; text-transform: uppercase;">DARBAAR</h1>
+            <h1 style="letter-spacing: 0.3em; font-size: 24px; margin: 0; color: #111111; text-transform: uppercase;">RAVO</h1>
             <p style="letter-spacing: 0.22em; font-size: 10px; color: #745B2D; margin: 6px 0 0 0; text-transform: uppercase;">Additional Documentation Requested</p>
           </div>
           <p>Dear <strong>${safeName}</strong>,</p>
@@ -439,7 +439,7 @@ export const emailService = {
             ${safeMsg}
           </div>
           <p style="font-size: 12px; color: #686868;">
-            Please sign in to your DARBAAR Client Vault (/dashboard) to upload supporting files securely. Do not reply with sensitive documents over unencrypted email.
+            Please sign in to your RAVO Client Vault (/dashboard) to upload supporting files securely. Do not reply with sensitive documents over unencrypted email.
           </p>
         </div>
       </div>
@@ -447,14 +447,14 @@ export const emailService = {
 
     try {
       await transporter.sendMail({
-        from: `"DARBAAR Consignment Desk" <${process.env.SMTP_USER}>`,
+        from: `"RAVO Consignment Desk" <${process.env.SMTP_USER}>`,
         to: data.email,
-        subject: `[DARBAAR] Documentation Required — ${safeRef}`,
+        subject: `[RAVO] Documentation Required — ${safeRef}`,
         html,
       });
       return true;
     } catch (err: any) {
-      console.error("[DARBAAR Email] Documentation request email failed:", err.message);
+      console.error("[RAVO Email] Documentation request email failed:", err.message);
       return false;
     }
   },
@@ -470,7 +470,7 @@ export const emailService = {
   }): Promise<boolean> {
     const transporter = getTransporter();
     if (!transporter) {
-      console.warn("[DARBAAR Email] SMTP not configured; consignment status update skipped.");
+      console.warn("[RAVO Email] SMTP not configured; consignment status update skipped.");
       return false;
     }
 
@@ -485,7 +485,7 @@ export const emailService = {
       <div style="font-family: Georgia, serif; background-color: #F7F5F0; padding: 35px 20px; color: #111111;">
         <div style="max-width: 580px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E5E5EA; padding: 35px;">
           <div style="border-bottom: 2px solid #263A31; padding-bottom: 18px; margin-bottom: 22px; text-align: center;">
-            <h1 style="letter-spacing: 0.3em; font-size: 24px; margin: 0; color: #111111; text-transform: uppercase;">DARBAAR</h1>
+            <h1 style="letter-spacing: 0.3em; font-size: 24px; margin: 0; color: #111111; text-transform: uppercase;">RAVO</h1>
             <p style="letter-spacing: 0.22em; font-size: 10px; color: #745B2D; margin: 6px 0 0 0; text-transform: uppercase;">Consignment Status Update</p>
           </div>
           <p>Dear <strong>${safeName}</strong>,</p>
@@ -498,7 +498,7 @@ export const emailService = {
               : ""
           }
           <p style="font-size: 12px; color: #686868;">
-            View full status history inside your DARBAAR Client Vault (/dashboard).
+            View full status history inside your RAVO Client Vault (/dashboard).
           </p>
         </div>
       </div>
@@ -506,14 +506,14 @@ export const emailService = {
 
     try {
       await transporter.sendMail({
-        from: `"DARBAAR Consignment Desk" <${process.env.SMTP_USER}>`,
+        from: `"RAVO Consignment Desk" <${process.env.SMTP_USER}>`,
         to: data.email,
-        subject: `[DARBAAR] Consignment ${safeRef}: ${safeNext}`,
+        subject: `[RAVO] Consignment ${safeRef}: ${safeNext}`,
         html,
       });
       return true;
     } catch (err: any) {
-      console.error("[DARBAAR Email] Consignment status update failed:", err.message);
+      console.error("[RAVO Email] Consignment status update failed:", err.message);
       return false;
     }
   },
@@ -530,7 +530,7 @@ export const emailService = {
   }): Promise<boolean> {
     const transporter = getTransporter();
     if (!transporter) {
-      console.warn("[DARBAAR Email] SMTP not configured; valuation proposal notice skipped.");
+      console.warn("[RAVO Email] SMTP not configured; valuation proposal notice skipped.");
       return false;
     }
 
@@ -546,7 +546,7 @@ export const emailService = {
       <div style="font-family: Georgia, serif; background-color: #F7F5F0; padding: 35px 20px; color: #111111;">
         <div style="max-width: 580px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E5E5EA; padding: 35px;">
           <div style="border-bottom: 2px solid #263A31; padding-bottom: 18px; margin-bottom: 22px; text-align: center;">
-            <h1 style="letter-spacing: 0.3em; font-size: 24px; margin: 0; color: #111111; text-transform: uppercase;">DARBAAR</h1>
+            <h1 style="letter-spacing: 0.3em; font-size: 24px; margin: 0; color: #111111; text-transform: uppercase;">RAVO</h1>
             <p style="letter-spacing: 0.22em; font-size: 10px; color: #745B2D; margin: 6px 0 0 0; text-transform: uppercase;">Preliminary Valuation Proposal</p>
           </div>
           <p>Dear <strong>${safeName}</strong>,</p>
@@ -558,7 +558,7 @@ export const emailService = {
             <p style="margin: 0; font-size: 12px; color: #555555;"><strong>Methodology:</strong> ${safeMethod}</p>
           </div>
           <p style="font-size: 12px; color: #686868;">
-            This preliminary range is illustrative and does not represent a guaranteed selling price. Sign in to your DARBAAR Client Vault (/dashboard) to accept, decline, or request clarification.
+            This preliminary range is illustrative and does not represent a guaranteed selling price. Sign in to your RAVO Client Vault (/dashboard) to accept, decline, or request clarification.
           </p>
         </div>
       </div>
@@ -566,14 +566,14 @@ export const emailService = {
 
     try {
       await transporter.sendMail({
-        from: `"DARBAAR Valuation Desk" <${process.env.SMTP_USER}>`,
+        from: `"RAVO Valuation Desk" <${process.env.SMTP_USER}>`,
         to: data.email,
-        subject: `[DARBAAR] Preliminary Valuation Proposal — ${safeRef}`,
+        subject: `[RAVO] Preliminary Valuation Proposal — ${safeRef}`,
         html,
       });
       return true;
     } catch (err: any) {
-      console.error("[DARBAAR Email] Valuation proposal notice failed:", err.message);
+      console.error("[RAVO Email] Valuation proposal notice failed:", err.message);
       return false;
     }
   },
@@ -589,7 +589,7 @@ export const emailService = {
     const transporter = getTransporter();
     const directorate = getDirectorateEmail();
     if (!transporter || !directorate) {
-      console.warn("[DARBAAR Email] SMTP not configured; valuation decision notice skipped.");
+      console.warn("[RAVO Email] SMTP not configured; valuation decision notice skipped.");
       return false;
     }
 
@@ -614,14 +614,14 @@ export const emailService = {
 
     try {
       await transporter.sendMail({
-        from: `"DARBAAR Valuation Desk" <${process.env.SMTP_USER}>`,
+        from: `"RAVO Valuation Desk" <${process.env.SMTP_USER}>`,
         to: directorate,
-        subject: `[DARBAAR] Seller Valuation Decision (${safeDecision}) — ${safeRef}`,
+        subject: `[RAVO] Seller Valuation Decision (${safeDecision}) — ${safeRef}`,
         html,
       });
       return true;
     } catch (err: any) {
-      console.error("[DARBAAR Email] Valuation decision notice failed:", err.message);
+      console.error("[RAVO Email] Valuation decision notice failed:", err.message);
       return false;
     }
   },
@@ -635,7 +635,7 @@ export const emailService = {
   }): Promise<boolean> {
     const transporter = getTransporter();
     if (!transporter) {
-      console.warn("[DARBAAR Email] SMTP not configured; enquiry status notice skipped.");
+      console.warn("[RAVO Email] SMTP not configured; enquiry status notice skipped.");
       return false;
     }
 
@@ -648,15 +648,15 @@ export const emailService = {
       <div style="font-family: Georgia, serif; background-color: #F7F5F0; padding: 35px 20px; color: #111111;">
         <div style="max-width: 580px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E5E5EA; padding: 35px;">
           <div style="border-bottom: 2px solid #263A31; padding-bottom: 18px; margin-bottom: 22px; text-align: center;">
-            <h1 style="letter-spacing: 0.3em; font-size: 24px; margin: 0; color: #111111; text-transform: uppercase;">DARBAAR</h1>
+            <h1 style="letter-spacing: 0.3em; font-size: 24px; margin: 0; color: #111111; text-transform: uppercase;">RAVO</h1>
             <p style="letter-spacing: 0.22em; font-size: 10px; color: #745B2D; margin: 6px 0 0 0; text-transform: uppercase;">Inquiry Status Update</p>
           </div>
           <p>Dear <strong>${safeName}</strong>,</p>
           <p style="color: #555555;">
-            Your DARBAAR inquiry <strong>#${safeRef}</strong> regarding <strong>${safeAsset}</strong> is now marked as: <strong>${safeStatus}</strong>.
+            Your RAVO inquiry <strong>#${safeRef}</strong> regarding <strong>${safeAsset}</strong> is now marked as: <strong>${safeStatus}</strong>.
           </p>
           <p style="font-size: 12px; color: #686868;">
-            You can view your enquiry status history inside your DARBAAR Client Vault (/dashboard).
+            You can view your enquiry status history inside your RAVO Client Vault (/dashboard).
           </p>
         </div>
       </div>
@@ -664,14 +664,14 @@ export const emailService = {
 
     try {
       await transporter.sendMail({
-        from: `"DARBAAR Private Advisory" <${process.env.SMTP_USER}>`,
+        from: `"RAVO Private Advisory" <${process.env.SMTP_USER}>`,
         to: data.email,
-        subject: `[DARBAAR] Inquiry #${safeRef} Updated: ${safeStatus}`,
+        subject: `[RAVO] Inquiry #${safeRef} Updated: ${safeStatus}`,
         html,
       });
       return true;
     } catch (err: any) {
-      console.error("[DARBAAR Email] Enquiry status update failed:", err.message);
+      console.error("[RAVO Email] Enquiry status update failed:", err.message);
       return false;
     }
   },

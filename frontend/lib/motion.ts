@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-// Tweakable global DARBAAR motion constants
+// Tweakable global RAVO motion constants
 export const DARBAAR_EASE = "power3.out";
 export const DARBAAR_MASK_EASE = "power4.out";
 export const DARBAAR_BEZIER = "cubic-bezier(0.22, 1, 0.36, 1)";

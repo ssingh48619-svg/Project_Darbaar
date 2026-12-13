@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-const PAGE_TITLE = "Client Vault Sign In | DARBAAR";
+const PAGE_TITLE = "Client Vault Sign In | RAVO";
 const PAGE_DESCRIPTION =
-  "Sign in securely to your DARBAAR private client vault to review saved holdings, active sourcing mandates, and confidential advisory correspondence.";
+  "Sign in securely to your RAVO private client vault to review saved holdings, active sourcing mandates, and confidential advisory correspondence.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -13,8 +13,8 @@ export const metadata: Metadata = {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     url: "/login",
-    siteName: "DARBAAR",
-    images: [{ url: "/og-darbaar.png", width: 1200, height: 630, alt: PAGE_TITLE }],
+    siteName: "RAVO",
+    images: [{ url: "/og-ravo.png", width: 1200, height: 630, alt: PAGE_TITLE }],
     locale: "en_US",
     type: "website",
   },
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: ["/og-darbaar.png"],
+    images: ["/og-ravo.png"],
   },
 };
 

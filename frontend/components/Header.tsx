@@ -70,7 +70,7 @@ const ADVISORY_ITEMS: NavDropdownItem[] = [
     href: "/provenance",
   },
   {
-    label: "Consign With DARBAAR",
+    label: "Consign With RAVO",
     subtitle: "Confidential consignment intake & valuation review",
     href: "/sell",
   },
@@ -484,7 +484,7 @@ export function Header() {
               </div>
               <div className="flex flex-col items-start min-w-0">
                 <span className="text-lg sm:text-2xl font-serif tracking-[0.16em] sm:tracking-[0.22em] text-[#111111] font-normal group-hover:text-[#745B2D] transition-colors uppercase leading-tight whitespace-nowrap">
-                  DARBAAR
+                  RAVO
                 </span>
                 <span className="text-[8px] sm:text-[9px] tracking-[0.14em] sm:tracking-[0.26em] text-[#5A5A5A] uppercase font-light -mt-0.5 truncate max-w-full">
                   Where Heritage Meets Rarity
@@ -779,7 +779,7 @@ export function Header() {
             <div className="flex items-center space-x-2.5">
               <DarbaarCrest className="w-8 h-8" />
               <span className="text-lg font-serif tracking-[0.18em] uppercase text-[#111111]">
-                DARBAAR
+                RAVO
               </span>
             </div>
             <button

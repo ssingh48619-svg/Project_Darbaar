@@ -103,7 +103,7 @@ export function SearchModal() {
                 No matching curated records found for &ldquo;{query}&rdquo;
               </p>
               <p className="text-xs text-[#686868] max-w-sm mx-auto">
-                DARBAAR maintains private sourcing relationships. Our advisory desk can locate specific pieces through private acquisition channels.
+                RAVO maintains private sourcing relationships. Our advisory desk can locate specific pieces through private acquisition channels.
               </p>
               <button
                 onClick={() => {

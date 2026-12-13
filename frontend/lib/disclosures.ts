@@ -25,7 +25,7 @@ export const SERVICE_CLASSIFICATIONS: ServiceClassificationItem[] = [
     name: "Private Acquisition Advisory & Sourcing Enquiries",
     tier: "Currently Operational",
     summary:
-      "Direct advisory consultations, confidential client enquiries, and bespoke acquisition search requests handled by DARBAAR.",
+      "Direct advisory consultations, confidential client enquiries, and bespoke acquisition search requests handled by RAVO.",
   },
   {
     id: "consignment-intake",
@@ -74,7 +74,7 @@ export const VERIFICATION_STAGE_DEFINITIONS = [
   {
     stage: "Preliminary Document Review",
     description:
-      "Internal screening by DARBAAR for completeness of submission fields and consistency before external referral.",
+      "Internal screening by RAVO for completeness of submission fields and consistency before external referral.",
   },
   {
     stage: "Third-Party Expert Assessment",
@@ -110,6 +110,7 @@ const INSPECTOR_PLACEHOLDER_PATTERNS = [
   "pending",
   "tbd",
   "darbaar curatorial directorate",
+  "ravo curatorial directorate",
 ];
 
 /**

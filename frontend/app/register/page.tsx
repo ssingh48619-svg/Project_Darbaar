@@ -210,7 +210,7 @@ export default function RegisterPage() {
               <DarbaarCrest className="w-12 h-12 shadow-md group-hover:scale-105 transition-transform" />
             </div>
             <span className="text-3xl font-serif tracking-[0.25em] text-[#111111] uppercase font-normal">
-              DARBAAR
+              RAVO
             </span>
             <p className="text-[9px] tracking-[0.35em] text-[#A68A55] uppercase mt-0.5">
               Where Heritage Meets Rarity
@@ -236,7 +236,7 @@ export default function RegisterPage() {
               Account Activated & Verified
             </h2>
             <p className="text-xs text-emerald-800 leading-relaxed max-w-sm mx-auto">
-              Welcome, <strong>{fullName || "Collector"}</strong>. Your email has been authenticated and your collector profile has been inscribed into the DARBAAR vault.
+              Welcome, <strong>{fullName || "Collector"}</strong>. Your email has been authenticated and your collector profile has been inscribed into the RAVO vault.
               Redirecting to your portfolio...
             </p>
             <div className="pt-2">
@@ -401,7 +401,7 @@ export default function RegisterPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="e.g. collector@darbaar.luxury"
+                  placeholder="e.g. collector@ravo.luxury"
                   className="w-full min-h-[44px] bg-transparent text-base sm:text-sm text-[#111111] focus:outline-none placeholder:text-[#686868]/60 border-0 p-0 m-0"
                 />
               </div>

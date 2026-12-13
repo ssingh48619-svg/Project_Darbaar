@@ -305,7 +305,7 @@ export async function getAssetById(req: Request, res: Response): Promise<void> {
 
     res.status(404).json({
       success: false,
-      error: "Asset not found in DARBAAR catalogue.",
+      error: "Asset not found in RAVO catalogue.",
     });
   } catch (err: any) {
     res.status(500).json({

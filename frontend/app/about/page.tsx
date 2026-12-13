@@ -18,13 +18,13 @@ export default function AboutPage() {
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.25em] text-[#8C7243] font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>The House of DARBAAR</span>
+              <span>The House of RAVO</span>
             </div>
             <h1 className="text-[clamp(2.25rem,5vw,4.25rem)] font-serif text-[#111111] font-normal leading-tight">
               Where Heritage Meets Rarity
             </h1>
             <p className="text-sm sm:text-base text-[#5A5A5A] font-light leading-relaxed max-w-[65ch]">
-              DARBAAR bridges India&apos;s royal patronage traditions, rare gems, court miniatures, and mechanical curiosities, with the quiet rigor of private international auction houses.
+              RAVO bridges India&apos;s royal patronage traditions, rare gems, court miniatures, and mechanical curiosities, with the quiet rigor of private international auction houses.
             </p>
           </div>
         </div>
@@ -38,10 +38,10 @@ export default function AboutPage() {
               A Vision Rooted in Timeless Value
             </h2>
             <p className="text-xs sm:text-sm text-[#5A5A5A] font-light leading-relaxed max-w-[65ch]">
-              In centuries past, a royal <em>Darbaar</em> was where master painters, jewelers, and scholars presented works built to endure across generations. Objects were not treated as seasonal merchandise; they were documented and preserved.
+              In centuries past, a royal court was where master painters, jewelers, and scholars presented works built to endure across generations. Objects were not treated as seasonal merchandise; they were documented and preserved.
             </p>
             <p className="text-xs sm:text-sm text-[#5A5A5A] font-light leading-relaxed max-w-[65ch]">
-              Today, DARBAAR operates as a private advisory house for Fine Art, Haute Horlogerie, and Heritage Collectibles, putting archival evidence and honest condition grading ahead of volume.
+              Today, RAVO operates as a private advisory house for Fine Art, Haute Horlogerie, and Heritage Collectibles, putting archival evidence and honest condition grading ahead of volume.
             </p>
           </Reveal>
 
@@ -93,7 +93,7 @@ export default function AboutPage() {
 
           <Reveal direction="up" className="lg:col-span-7 space-y-5">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#8C7243] font-semibold block">
-              Why We Built DARBAAR
+              Why We Built RAVO
             </span>
             <h2 className="text-2xl sm:text-3xl font-serif text-[#111111] font-normal">
               &ldquo;Collectors deserve facts on paper, not salesmanship.&rdquo;
@@ -102,7 +102,7 @@ export default function AboutPage() {
               Indian miniature art, historic palace arms, and rare vintage watches often trade through opaque networks where buyers struggle to verify provenance or true physical condition before committing serious capital.
             </p>
             <p className="text-xs sm:text-sm text-[#5A5A5A] font-light leading-relaxed max-w-[65ch]">
-              We started DARBAAR to bring transparent, documented due diligence to private sales, pairing direct advisory counsel with independent laboratory testing, factory archive extracts, and clear digital condition records.
+              We started RAVO to bring transparent, documented due diligence to private sales, pairing direct advisory counsel with independent laboratory testing, factory archive extracts, and clear digital condition records.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <MagneticButton>
@@ -157,7 +157,7 @@ export default function AboutPage() {
         <div className="p-6 bg-[#F7F5F0] border border-[#E5E5EA] text-xs text-[#5A5A5A] space-y-2">
           <p className="font-semibold text-[#111111]">Platform Stage &amp; Transparency Notice:</p>
           <p className="font-light leading-relaxed max-w-[75ch]">
-            DARBAAR is actively building its private advisory network across India and international partner hubs. Catalogue items carrying a &ldquo;Demonstration&rdquo; badge and sample reports on this site illustrate how our documentation works; real private sourcing requests and inquiries submitted via our forms go directly to our team.
+            RAVO is actively building its private advisory network across India and international partner hubs. Catalogue items carrying a &ldquo;Demonstration&rdquo; badge and sample reports on this site illustrate how our documentation works; real private sourcing requests and inquiries submitted via our forms go directly to our team.
           </p>
         </div>
       </section>

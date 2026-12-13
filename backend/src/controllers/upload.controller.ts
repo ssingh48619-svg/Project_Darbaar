@@ -26,7 +26,7 @@ export async function uploadArtwork(req: AuthenticatedRequest, res: Response): P
 
     res.status(201).json({
       success: true,
-      message: "Artwork photograph successfully secured in DARBAAR Media Vault.",
+      message: "Artwork photograph successfully secured in RAVO Media Vault.",
       media: {
         publicId: result.publicId,
         url: result.secureUrl, // Always deliver secure HTTPS url to clients
@@ -37,7 +37,7 @@ export async function uploadArtwork(req: AuthenticatedRequest, res: Response): P
       },
     });
   } catch (err: any) {
-    console.error("[DARBAAR Upload Error]:", err);
+    console.error("[RAVO Upload Error]:", err);
     res.status(500).json({
       success: false,
       error: "Failed to upload artwork photograph.",
@@ -71,12 +71,12 @@ export async function deleteArtwork(req: AuthenticatedRequest, res: Response): P
     res.status(200).json({
       success: result.success,
       message: result.success
-        ? "Artwork plate purged from DARBAAR Media Vault."
+        ? "Artwork plate purged from RAVO Media Vault."
         : "Purge petition processed.",
       result: result.result,
     });
   } catch (err: any) {
-    console.error("[DARBAAR Purge Error]:", err);
+    console.error("[RAVO Purge Error]:", err);
     res.status(500).json({
       success: false,
       error: "Unable to remove image from media vault.",

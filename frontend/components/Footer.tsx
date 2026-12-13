@@ -143,7 +143,7 @@ export function Footer() {
               </div>
               <div>
                 <span className="text-2xl font-serif tracking-[0.2em] text-white font-normal uppercase leading-tight block">
-                  DARBAAR
+                  RAVO
                 </span>
                 <p className="text-[9px] tracking-[0.22em] text-[#C4AC79] uppercase mt-0.5">
                   Where Heritage Meets Rarity
@@ -187,7 +187,7 @@ export function Footer() {
               </li>
               <li data-footer-link="">
                 <Link href="/sell" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
-                  Consign With DARBAAR
+                  Consign With RAVO
                 </Link>
               </li>
             </ul>
@@ -235,7 +235,7 @@ export function Footer() {
             <ul className="space-y-1 text-xs text-[#EAE5DC]/85 font-light">
               <li data-footer-link="">
                 <Link href="/about" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
-                  About DARBAAR
+                  About RAVO
                 </Link>
               </li>
               <li data-footer-link="">
@@ -286,14 +286,14 @@ export function Footer() {
           {/* Essential Regulatory, Settlement & Demonstration Notice */}
           <div className="bg-[#1B2A23]/50 p-4 rounded border border-[#263A31] text-[10px] text-[#EAE5DC]/80 space-y-1.5">
             <p>
-              <strong className="text-[#C4AC79]">Regulatory &amp; Demonstration Notice:</strong> DARBAAR operates as a private luxury advisory and intermediary platform. DARBAAR does not operate a banking, custodial, deposit-taking, or regulated escrow service.{" "}
+              <strong className="text-[#C4AC79]">Regulatory &amp; Demonstration Notice:</strong> RAVO operates as a private luxury advisory and intermediary platform. RAVO does not operate a banking, custodial, deposit-taking, or regulated escrow service.{" "}
               {ESCROW_SETTLEMENT_DISCLOSURE}{" "}
-              Records labeled &ldquo;Demonstration&rdquo; or &ldquo;Sample&rdquo; are illustrative presentations only and not inventory for sale. Listed international cities denote planned expansion markets where in-person viewings are partner-coordinated by prior confirmation, not permanent DARBAAR-operated facilities. Independent assessments are performed by external specialists when engaged.
+              Records labeled &ldquo;Demonstration&rdquo; or &ldquo;Sample&rdquo; are illustrative presentations only and not inventory for sale. Listed international cities denote planned expansion markets where in-person viewings are partner-coordinated by prior confirmation, not permanent RAVO-operated facilities. Independent assessments are performed by external specialists when engaged.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 text-[10px] text-[#EAE5DC]/65 text-center sm:text-left">
-            <p>© 2026 DARBAAR. All rights reserved.</p>
+            <p>© 2026 RAVO. All rights reserved.</p>
             <p className="tracking-wider uppercase">Where Heritage Meets Rarity</p>
           </div>
         </div>

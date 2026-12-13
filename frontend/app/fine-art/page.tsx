@@ -24,8 +24,8 @@ export default function FineArtPage() {
       title: "Mewar & Udaipur Court Ateliers",
       period: "17th & 18th Century",
       description:
-        "Monumental court scenes depicting royal Darbaar audiences, elephant processions, and festival spectacles. Characterized by deep red cinnabar borders, lapis lazuli pigments, and burnished gold leaf on multi-layered wasli paper.",
-      focus: "Royal Darbaar audiences, sovereign portraiture, and court ceremonial documents.",
+        "Monumental court scenes depicting royal court audiences, elephant processions, and festival spectacles. Characterized by deep red cinnabar borders, lapis lazuli pigments, and burnished gold leaf on multi-layered wasli paper.",
+      focus: "Royal court audiences, sovereign portraiture, and court ceremonial documents.",
       standards: "Devanagari colophon translation, court treasury seals, and pigment spectrometry.",
       image: "/images/museum/mewar-court.jpg",
     },
@@ -57,7 +57,7 @@ export default function FineArtPage() {
           <div className="max-w-4xl space-y-4">
             <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[#C4AC79] font-semibold">
               <Sparkles className="w-3.5 h-3.5 flex-shrink-0" />
-              <span>Curatorial Discipline • DARBAAR</span>
+              <span>Curatorial Discipline • RAVO</span>
             </div>
             <SplitLines
               as="h1"
@@ -66,7 +66,7 @@ export default function FineArtPage() {
               className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif font-normal leading-tight darbaar-balance"
             />
             <p className="text-sm sm:text-base text-[#EAE5DC]/80 font-light leading-relaxed max-w-[65ch]">
-              Private acquisition advisory for Indian miniature paintings, Mughal miniature paintings, and Rajasthani miniature paintings alongside traditional Indian art and modernist masterworks. DARBAAR coordinates confidential enquiries, provenance documentation review, and third-party condition assessments.
+              Private acquisition advisory for Indian miniature paintings, Mughal miniature paintings, and Rajasthani miniature paintings alongside traditional Indian art and modernist masterworks. RAVO coordinates confidential enquiries, provenance documentation review, and third-party condition assessments.
             </p>
           </div>
         </div>
@@ -107,7 +107,7 @@ export default function FineArtPage() {
                       >
                         <LuxuryImage
                           src={t.image}
-                          alt={`${t.title} - Traditional Indian Art | DARBAAR`}
+                          alt={`${t.title} - Traditional Indian Art | RAVO`}
                           fallbackTitle={t.title}
                           categoryLabel={t.period}
                           fill
@@ -179,7 +179,7 @@ export default function FineArtPage() {
                     <div data-cursor="inspect" className="relative h-56 sm:h-72 w-full bg-[#1B2A23] overflow-hidden">
                     <LuxuryImage
                       src={asset.image}
-                      alt={`${asset.title} - Traditional Indian Paintings & Fine Art | DARBAAR`}
+                      alt={`${asset.title} - Traditional Indian Paintings & Fine Art | RAVO`}
                       fallbackTitle={asset.title}
                       categoryLabel={asset.categoryLabel}
                       fill

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-const PAGE_TITLE = "Curated Catalogue & Registry | DARBAAR";
+const PAGE_TITLE = "Curated Catalogue & Registry | RAVO";
 const PAGE_DESCRIPTION =
-  "Explore catalogued fine art, vintage timepieces, and heritage collectibles prepared with transparent condition notes and verification status at DARBAAR.";
+  "Explore catalogued fine art, vintage timepieces, and heritage collectibles prepared with transparent condition notes and verification status at RAVO.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -12,8 +12,8 @@ export const metadata: Metadata = {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     url: "/marketplace",
-    siteName: "DARBAAR",
-    images: [{ url: "/og-darbaar.png", width: 1200, height: 630, alt: PAGE_TITLE }],
+    siteName: "RAVO",
+    images: [{ url: "/og-ravo.png", width: 1200, height: 630, alt: PAGE_TITLE }],
     locale: "en_US",
     type: "website",
   },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: ["/og-darbaar.png"],
+    images: ["/og-ravo.png"],
   },
 };
 

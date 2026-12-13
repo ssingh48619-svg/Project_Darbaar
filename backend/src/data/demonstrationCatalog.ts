@@ -1,5 +1,5 @@
 /**
- * Controlled Demonstration Catalogue for DARBAAR Phase C.
+ * Controlled Demonstration Catalogue for RAVO Phase C.
  *
  * Strictly illustrative entries used solely to demonstrate documentation structure
  * and browsing workflows when demonstration mode is enabled.
@@ -89,7 +89,7 @@ export const DEMONSTRATION_ASSETS: DemoAssetRecord[] = [
     image: "/images/museum/mewar-court.jpg",
     galleryImages: ["/images/museum/mewar-court.jpg", "/images/museum/pahari-nurpur.jpg"],
     summary:
-      "Demonstration Asset — Not available for purchase. Illustrates DARBAAR's catalogue presentation format for historic Indian court miniature paintings.",
+      "Demonstration Asset — Not available for purchase. Illustrates RAVO's catalogue presentation format for historic Indian court miniature paintings.",
     historicalContext:
       "Illustrative overview: Court procession folios from Western India document ceremonial architecture and natural mineral pigments. In live transactions, works undergo independent specialist review before verification status is assigned.",
     specimenDetails: {
@@ -265,7 +265,7 @@ export const DEMONSTRATION_ASSETS: DemoAssetRecord[] = [
     image: "/images/museum/khanjar-dagger.jpg",
     galleryImages: ["/images/museum/khanjar-dagger.jpg", "/images/museum/kundan-enamel.jpg"],
     summary:
-      "Demonstration Asset — Not available for purchase. Presents DARBAAR's catalogue layout for historical court arms and decorative collectibles.",
+      "Demonstration Asset — Not available for purchase. Presents RAVO's catalogue layout for historical court arms and decorative collectibles.",
     historicalContext:
       "Illustrative overview: Crucible wootz blades and carved hilts require careful metallurgical and cultural-property export screening before private placement.",
     specimenDetails: {

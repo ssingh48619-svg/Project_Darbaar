@@ -5,7 +5,7 @@ interface DarbaarCrestProps {
   size?: number;
 }
 
-export function DarbaarCrest({ className = "w-8 h-8", size }: DarbaarCrestProps) {
+export function RavoCrest({ className = "w-8 h-8", size }: DarbaarCrestProps) {
   const sizeStyle = size ? { width: `${size}px`, height: `${size}px` } : undefined;
 
   return (
@@ -15,7 +15,7 @@ export function DarbaarCrest({ className = "w-8 h-8", size }: DarbaarCrestProps)
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       style={sizeStyle}
-      aria-label="DARBAAR Royal Crest"
+      aria-label="RAVO Royal Crest"
     >
       <defs>
         <linearGradient id="crestGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -72,7 +72,7 @@ export function DarbaarCrest({ className = "w-8 h-8", size }: DarbaarCrestProps)
       <circle cx="16" cy="104" r="1.5" fill="#C4AC79" />
       <circle cx="104" cy="104" r="1.5" fill="#C4AC79" />
 
-      {/* Royal Chhatri / Sovereign Crown */}
+      {/* Royal Chhatri / Crown */}
       <path
         d="M41 35 L45 25 L53 30 L60 19 L67 30 L75 25 L79 35 Z"
         fill="url(#crestGoldGrad)"
@@ -91,45 +91,61 @@ export function DarbaarCrest({ className = "w-8 h-8", size }: DarbaarCrestProps)
       <circle cx="67.5" cy="37" r="1" fill="#1B2A23" />
       <circle cx="75" cy="37" r="1" fill="#1B2A23" />
 
-      {/* Imperial Court Monogram "D" */}
+      {/* Imperial Court Monogram "R" */}
       <path
-        d="M47 46 L47 84"
+        d="M46 46 L46 84"
         stroke="url(#crestGoldGrad)"
         strokeWidth="5.5"
         strokeLinecap="square"
       />
       <line
-        x1="41"
+        x1="40"
         y1="46"
-        x2="53"
+        x2="52"
         y2="46"
         stroke="url(#crestGoldGrad)"
         strokeWidth="3"
         strokeLinecap="round"
       />
       <line
-        x1="41"
+        x1="40"
         y1="84"
-        x2="53"
+        x2="52"
         y2="84"
         stroke="url(#crestGoldGrad)"
         strokeWidth="3"
         strokeLinecap="round"
       />
-
+      {/* Upper Bowl of R */}
       <path
-        d="M47 46 L64 46 C75.5 46 83 53.5 83 65 C83 76.5 75.5 84 64 84 L47 84"
+        d="M46 46 L65 46 C73.5 46 79 50.2 79 56 C79 61.8 73.5 66 65 66 L46 66"
         stroke="url(#crestGoldGrad)"
         strokeWidth="5.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-
+      {/* Inner Counter of R */}
       <path
-        d="M54.5 54.5 L62.5 54.5 C69.5 54.5 74 58.5 74 65 C74 71.5 69.5 75.5 62.5 75.5 L54.5 75.5 Z"
+        d="M52.5 52 L64 52 C69.2 52 72 53.7 72 56 C72 58.3 69.2 60 64 60 L52.5 60 Z"
         fill="#1B2A23"
         stroke="url(#crestGoldGrad)"
-        strokeWidth="1.5"
+        strokeWidth="1.2"
+      />
+      {/* Diagonal Leg & Foot of R */}
+      <path
+        d="M61 66 L77 84"
+        stroke="url(#crestGoldGrad)"
+        strokeWidth="5.5"
+        strokeLinecap="round"
+      />
+      <line
+        x1="71"
+        y1="84"
+        x2="82"
+        y2="84"
+        stroke="url(#crestGoldGrad)"
+        strokeWidth="3"
+        strokeLinecap="round"
       />
 
       {/* Lower Heritage Garland */}
@@ -163,3 +179,4 @@ export function DarbaarCrest({ className = "w-8 h-8", size }: DarbaarCrestProps)
   );
 }
 
+export const DarbaarCrest = RavoCrest;

@@ -15,7 +15,7 @@ const DARK_SHIFT_MAX_OPACITY = 0.65;
 const CTA_REVEAL_PROGRESS = 0.95;
 
 const TREATY_PARAGRAPH =
-  "The world's most extraordinary objects seldom cross public auction podiums. DARBAAR provides discreet brokerage, private treaty mediation, and bespoke acquisition advisory for high-net-worth patrons, family offices, and institutions.";
+  "The world's most extraordinary objects seldom cross public auction podiums. RAVO provides discreet brokerage, private treaty mediation, and bespoke acquisition advisory for high-net-worth patrons, family offices, and institutions.";
 
 export function PrivateSales() {
   const { openInquiryModal } = useDarbaar();
@@ -30,7 +30,7 @@ export function PrivateSales() {
   const services = [
     {
       title: "Private Sourcing Mandates",
-      desc: "Retain DARBAAR for curated asset discovery across rare vintage watches, Indian miniature paintings, and heritage collectibles outside public auction channels.",
+      desc: "Retain RAVO for curated asset discovery across rare vintage watches, Indian miniature paintings, and heritage collectibles outside public auction channels.",
       icon: FileSearch,
     },
     {
@@ -210,7 +210,7 @@ export function PrivateSales() {
             {/* Legal Notice */}
             <div className="p-4 bg-[#1B2A23]/60 border border-[#344D42] text-[10px] text-[#EAE5DC]/75 font-light leading-relaxed">
               <p>
-                <strong className="text-[#C4AC79]">Operational &amp; Settlement Disclosure:</strong> DARBAAR acts strictly as a private luxury advisory and intermediary platform. DARBAAR does not operate a banking, custodial, deposit-taking, or regulated escrow service.{" "}
+                <strong className="text-[#C4AC79]">Operational &amp; Settlement Disclosure:</strong> RAVO acts strictly as a private luxury advisory and intermediary platform. RAVO does not operate a banking, custodial, deposit-taking, or regulated escrow service.{" "}
                 {ESCROW_SETTLEMENT_DISCLOSURE}
               </p>
             </div>

@@ -12,19 +12,19 @@ async function runSeed() {
 
   if (!masterEmail || !masterPassword) {
     console.error(
-      "[DARBAAR] Missing MASTER_ADMIN_EMAIL or MASTER_ADMIN_PASSWORD in environment. Refusing hardcoded admin passwords."
+      "[RAVO] Missing MASTER_ADMIN_EMAIL or MASTER_ADMIN_PASSWORD in environment. Refusing hardcoded admin passwords."
     );
     process.exit(1);
   }
 
   if (masterPassword.length < 12) {
-    console.error("[DARBAAR] MASTER_ADMIN_PASSWORD must be at least 12 characters.");
+    console.error("[RAVO] MASTER_ADMIN_PASSWORD must be at least 12 characters.");
     process.exit(1);
   }
 
   const isConnected = await connectDatabase();
   if (!isConnected) {
-    console.error("[DARBAAR] Cannot seed: Database not connected. Check MONGODB_URI.");
+    console.error("[RAVO] Cannot seed: Database not connected. Check MONGODB_URI.");
     process.exit(1);
   }
 
@@ -44,7 +44,7 @@ async function runSeed() {
       await existingAdmin.save();
     } else {
       await User.create({
-        fullName: process.env.MASTER_ADMIN_NAME?.trim() || "DARBAAR Administrator",
+        fullName: process.env.MASTER_ADMIN_NAME?.trim() || "RAVO Administrator",
         email: masterEmail,
         passwordHash,
         role: "admin",
@@ -60,10 +60,10 @@ async function runSeed() {
       User.countDocuments(),
       Asset.countDocuments(),
     ]);
-    console.log(`[DARBAAR] Bootstrap complete. Users: ${totalUsers}, Assets: ${totalAssets}.`);
+    console.log(`[RAVO] Bootstrap complete. Users: ${totalUsers}, Assets: ${totalAssets}.`);
     process.exit(0);
   } catch (err: any) {
-    console.error("[DARBAAR] Seed failed:", err.message);
+    console.error("[RAVO] Seed failed:", err.message);
     process.exit(1);
   }
 }

@@ -49,7 +49,7 @@ export function normalizeAssetRecord(item: any): CuratedAsset {
       provenanceTimeline: [],
       independentInspector: "Not yet assigned",
       inspectionDate: "Pending",
-      dossierReference: `DARBAAR-REF-${String(item._id || item.id || "").slice(-4) || "01"}`,
+      dossierReference: `RAVO-REF-${String(item._id || item.id || "").slice(-4) || "01"}`,
       availableReports: [],
     },
   };

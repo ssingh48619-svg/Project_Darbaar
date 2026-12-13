@@ -24,7 +24,7 @@ export default function CookiesPage() {
             <section className="space-y-2">
               <h2 className="text-base font-serif text-[#111111] font-semibold">1. Overview</h2>
               <p>
-                DARBAAR uses strictly necessary session cookies and limited browser storage mechanisms to keep authentication secure and remember display preferences such as currency and theme mode.
+                RAVO uses strictly necessary session cookies and limited browser storage mechanisms to keep authentication secure and remember display preferences such as currency and theme mode.
               </p>
             </section>
 
@@ -32,10 +32,10 @@ export default function CookiesPage() {
               <h2 className="text-base font-serif text-[#111111] font-semibold">2. Essential Cookies &amp; Local Storage Currently Used</h2>
               <ul className="list-disc pl-5 space-y-1.5">
                 <li>
-                  <strong className="text-[#111111]">Authentication Cookie (<code>darbaar_token</code>):</strong> HTTP-only session credential issued upon verified sign-in to maintain authenticated access and protect against unauthorized API requests.
+                  <strong className="text-[#111111]">Authentication Cookie (<code>ravo_token</code>):</strong> HTTP-only session credential issued upon verified sign-in to maintain authenticated access and protect against unauthorized API requests.
                 </li>
                 <li>
-                  <strong className="text-[#111111]">Interface Preferences (<code>darbaar_currency</code>, <code>darbaar_theme</code>):</strong> Stored locally in your browser so currency conversion and light/dark reading mode persist across visits.
+                  <strong className="text-[#111111]">Interface Preferences (<code>ravo_currency</code>, <code>ravo_theme</code>):</strong> Stored locally in your browser so currency conversion and light/dark reading mode persist across visits.
                 </li>
                 <li>
                   <strong className="text-[#111111]">Introductory Session Flag (<code>sessionStorage</code>):</strong> Prevents the opening visual preloader from replaying repeatedly during the same browser session.
@@ -46,7 +46,7 @@ export default function CookiesPage() {
             <section className="space-y-2">
               <h2 className="text-base font-serif text-[#111111] font-semibold">3. Analytics &amp; Marketing Cookies</h2>
               <p>
-                DARBAAR does not currently deploy third-party advertising trackers or behavioral retargeting cookies.{" "}
+                RAVO does not currently deploy third-party advertising trackers or behavioral retargeting cookies.{" "}
                 <span className="italic text-[#8C7243]">
                   [Requires Legal Counsel Review: Prior to enabling any optional analytics or performance cookies in EEA, UK, or other consent-regulated jurisdictions, a compliant prior-consent banner and preference manager must be activated.]
                 </span>

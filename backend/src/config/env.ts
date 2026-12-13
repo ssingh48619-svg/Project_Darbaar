@@ -42,7 +42,7 @@ export function validateProductionEnv(): void {
 
   if (missingOrWeak.length > 0) {
     throw new Error(
-      `[DARBAAR Security Startup Failure] Missing or weak required production environment variables: ${missingOrWeak.join(", ")}`
+      `[RAVO Security Startup Failure] Missing or weak required production environment variables: ${missingOrWeak.join(", ")}`
     );
   }
 }
@@ -52,7 +52,7 @@ export function getJwtSecret(): string {
   if (isProductionEnv()) {
     if (!isValidSecret(configured, 32)) {
       throw new Error(
-        "[DARBAAR Security] Invalid or missing JWT_SECRET in production environment."
+        "[RAVO Security] Invalid or missing JWT_SECRET in production environment."
       );
     }
     return configured!;
@@ -68,7 +68,7 @@ export function getCookieSecret(): string {
   if (isProductionEnv()) {
     if (!isValidSecret(configured, 16)) {
       throw new Error(
-        "[DARBAAR Security] Invalid or missing COOKIE_SECRET in production environment."
+        "[RAVO Security] Invalid or missing COOKIE_SECRET in production environment."
       );
     }
     return configured!;

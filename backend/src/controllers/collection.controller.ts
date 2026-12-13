@@ -84,7 +84,7 @@ export async function addToCollection(req: AuthenticatedRequest, res: Response):
     if (!asset) {
       res.status(404).json({
         success: false,
-        error: "Asset not found in DARBAAR catalogue.",
+        error: "Asset not found in RAVO catalogue.",
       });
       return;
     }

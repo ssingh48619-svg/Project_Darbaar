@@ -193,12 +193,12 @@ export function CuratedAssetsGrid() {
               </Reveal>
               <SplitLines
                 as="h2"
-                lines={[{ text: "Three Curatorial Disciplines of DARBAAR" }]}
+                lines={[{ text: "Three Curatorial Disciplines of RAVO" }]}
                 className="text-[clamp(1.85rem,3.6vw,3.15rem)] font-serif text-[#111111] font-normal leading-tight"
               />
               <Reveal direction="up" delay={0.12} duration={0.95}>
                 <p className="text-xs sm:text-sm text-[#5A5A5A] font-light max-w-[65ch] leading-relaxed">
-                  DARBAAR operates as a private advisory house, handling confidential due diligence and off-market sourcing across three historical disciplines.
+                  RAVO operates as a private advisory house, handling confidential due diligence and off-market sourcing across three historical disciplines.
                 </p>
               </Reveal>
             </div>
@@ -322,7 +322,7 @@ export function CuratedAssetsGrid() {
                     {/* Standards Checklist */}
                     <div className="space-y-2.5 pt-3 border-t border-[#344D42]">
                       <p className="text-[11px] uppercase tracking-wider text-[#C4AC79] font-medium">
-                        DARBAAR Acquisition & Stewardship Protocols:
+                        RAVO Acquisition & Stewardship Protocols:
                       </p>
                       <div className="space-y-2 text-xs text-[#EAE5DC]/90">
                         {item.standards.map((std, sIdx) => (
@@ -367,7 +367,7 @@ export function CuratedAssetsGrid() {
                 Seeking Specific Archival Heirlooms or Sourcing Mandates?
               </h3>
               <p className="text-xs text-[#686868] font-light max-w-xl">
-                DARBAAR does not publicly display private client inventory. All transactions and sourcing requests are conducted discreetly under mutual non-disclosure agreements.
+                RAVO does not publicly display private client inventory. All transactions and sourcing requests are conducted discreetly under mutual non-disclosure agreements.
               </p>
             </div>
             <MagneticButton className="w-full md:w-auto flex-shrink-0">

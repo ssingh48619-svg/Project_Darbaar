@@ -38,7 +38,7 @@ export async function logAuditEvent(payload: AuditEventPayload): Promise<boolean
     });
     return true;
   } catch (err: any) {
-    console.error("[DARBAAR AuditLog Write Failure]:", {
+    console.error("[RAVO AuditLog Write Failure]:", {
       action: payload.action,
       entityType: payload.entityType,
       entityId: payload.entityId,

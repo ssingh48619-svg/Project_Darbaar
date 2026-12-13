@@ -16,7 +16,7 @@ import {
   RefreshCw,
   LogOut,
 } from "lucide-react";
-import { darbaarApi } from "@/lib/api";
+import { darbaarApi, getStoredToken } from "@/lib/api";
 import { useDarbaar } from "@/features/context/DarbaarContext";
 
 interface CreateAssetModalProps {
@@ -64,7 +64,7 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
     setError("");
 
     try {
-      const token = localStorage.getItem("darbaar_token") || "";
+      const token = getStoredToken();
       if (!token) {
         setIsAuthorized(false);
         setAuthReason("UNAUTHENTICATED");
@@ -118,7 +118,7 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
     try {
       setUploadingImage(true);
       setError("");
-      const token = localStorage.getItem("darbaar_token") || "";
+      const token = getStoredToken();
       const res = await darbaarApi.media.uploadArtwork(file, token);
       if (res.success && res.media?.url) {
         setImageUrl(res.media.url);
@@ -142,7 +142,7 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
 
     try {
       setLoading(true);
-      const token = localStorage.getItem("darbaar_token") || "";
+      const token = getStoredToken();
 
       const categoryLabels: Record<string, string> = {
         "fine-art": "Fine Art & Paintings",
@@ -194,7 +194,7 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
           ],
           independentInspector: "Not yet assigned",
           inspectionDate: "Pending",
-          dossierReference: `DARBAAR-REF-${referenceNumber}`,
+          dossierReference: `RAVO-REF-${referenceNumber}`,
           availableReports: ["Seller Submission Summary (Preliminary — Unverified)"],
         },
       };
@@ -224,7 +224,7 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
           <div className="flex items-center space-x-2 min-w-0">
             <ShieldCheck className="w-4 h-4 text-[#A68A55] flex-shrink-0" />
             <h2 className="text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.22em] font-semibold text-[#111111] truncate">
-              Inscribe New Specimen to DARBAAR Catalogue
+              Inscribe New Specimen to RAVO Catalogue
             </h2>
           </div>
           <button
@@ -259,7 +259,7 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
                     Curatorial Directorate Authorization Required
                   </h3>
                   <p className="text-xs text-[#686868] mt-1.5 max-w-lg mx-auto leading-relaxed">
-                    Specimen inscription into the DARBAAR permanent catalogue is strictly reserved for
+                    Specimen inscription into the RAVO permanent catalogue is strictly reserved for
                     accredited Curators, Advisors, and Consignors explicitly authorized by the Curatorial Directorate.
                   </p>
                 </div>
@@ -316,12 +316,12 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
                       </span>
                     </div>
                     <p className="text-[10px] text-[#686868]">
-                      Authorized by DARBAAR Curatorial Directorate to inscribe museum specimens into MongoDB Atlas.
+                      Authorized by RAVO Curatorial Directorate to inscribe museum specimens into MongoDB Atlas.
                     </p>
                   </div>
                 </div>
                 <span className="text-[10px] font-mono text-[#A68A55] uppercase tracking-wider sm:text-right">
-                  Dossier Ref: #DARBAAR-2026
+                  Dossier Ref: #RAVO-2026
                 </span>
               </div>
 
@@ -335,7 +335,7 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
               {success && (
                 <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center space-x-2">
                   <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
-                  <span>Specimen successfully inscribed into DARBAAR catalogue and MongoDB Atlas!</span>
+                  <span>Specimen successfully inscribed into RAVO catalogue and MongoDB Atlas!</span>
                 </div>
               )}
 
@@ -407,7 +407,7 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
                       required
                       value={referenceNumber}
                       onChange={(e) => setReferenceNumber(e.target.value)}
-                      placeholder="e.g. DARBAAR-TIM-3970"
+                      placeholder="e.g. RAVO-TIM-3970"
                       className="w-full px-3 py-2 text-xs border border-[#E5E5EA] focus:border-[#A68A55] focus:outline-none bg-white text-[#111111]"
                     />
                   </div>

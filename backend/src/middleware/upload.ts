@@ -26,7 +26,7 @@ export const uploadArtworkMiddleware = multer({
     } else {
       callback(
         new Error(
-          `Unsupported file format: ${file.mimetype}. DARBAAR accepts only JPEG, PNG, and WebP artwork plates.`
+          `Unsupported file format: ${file.mimetype}. RAVO accepts only JPEG, PNG, and WebP artwork plates.`
         )
       );
     }

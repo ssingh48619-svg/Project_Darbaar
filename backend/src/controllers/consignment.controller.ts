@@ -18,7 +18,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 function generateConsignmentReference(): string {
-  return `DAR-CON-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+  return `RAV-CON-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
 }
 
 function escapeRegex(value: string): string {
@@ -190,7 +190,7 @@ export async function createConsignment(req: AuthenticatedRequest, res: Response
       consignment,
     });
   } catch (err: any) {
-    console.error("[DARBAAR Create Consignment Error]:", err?.message || err);
+    console.error("[RAVO Create Consignment Error]:", err?.message || err);
     res.status(500).json({
       success: false,
       error: "Unable to create consignment record.",
@@ -743,7 +743,7 @@ export async function transitionConsignmentStatus(
       consignment: updated,
     });
   } catch (err: any) {
-    console.error("[DARBAAR Status Transition Error]:", err?.message || err);
+    console.error("[RAVO Status Transition Error]:", err?.message || err);
     res.status(500).json({
       success: false,
       error: "Unable to transition consignment status.",

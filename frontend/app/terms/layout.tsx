@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-const PAGE_TITLE = "Terms, Buyer & Seller Policies | DARBAAR";
+const PAGE_TITLE = "Terms, Buyer & Seller Policies | RAVO";
 const PAGE_DESCRIPTION =
-  "Review DARBAAR's terms of advisory, buyer terms, consignment agreement, cancellation policy, and third-party settlement disclosures.";
+  "Review RAVO's terms of advisory, buyer terms, consignment agreement, cancellation policy, and third-party settlement disclosures.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -12,8 +12,8 @@ export const metadata: Metadata = {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     url: "/terms",
-    siteName: "DARBAAR",
-    images: [{ url: "/og-darbaar.png", width: 1200, height: 630, alt: PAGE_TITLE }],
+    siteName: "RAVO",
+    images: [{ url: "/og-ravo.png", width: 1200, height: 630, alt: PAGE_TITLE }],
     locale: "en_US",
     type: "website",
   },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: ["/og-darbaar.png"],
+    images: ["/og-ravo.png"],
   },
 };
 

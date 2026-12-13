@@ -58,7 +58,7 @@ export function createApp(): Application {
   app.get("/api/health", (_req: Request, res: Response) => {
     res.status(200).json({
       status: "operational",
-      house: "DARBAAR",
+      house: "RAVO",
       tagline: "Where Heritage Meets Rarity",
       timestamp: new Date().toISOString(),
     });
@@ -95,7 +95,7 @@ export function createApp(): Application {
     }
 
     if (process.env.NODE_ENV !== "test") {
-      console.error("[DARBAAR API Error]:", err.message);
+      console.error("[RAVO API Error]:", err.message);
     }
     res.status(500).json({
       success: false,
