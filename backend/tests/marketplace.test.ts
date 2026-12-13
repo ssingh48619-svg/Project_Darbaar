@@ -6,7 +6,7 @@ import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
 
 process.env.NODE_ENV = "test";
-process.env.JWT_SECRET = "test-suite-strong-jwt-secret-min-32-chars-2026-darbaar";
+process.env.JWT_SECRET = "test-suite-strong-jwt-secret-min-32-chars-2026-ravo";
 process.env.COOKIE_SECRET = "test-suite-strong-cookie-secret-2026";
 process.env.ENABLE_DEMO_CATALOGUE = "true";
 
@@ -75,8 +75,8 @@ const GENUINE_ASSETS = [
   },
   {
     _id: GENUINE_ID_2,
-    title: "Udaipur Court Darbaar Painting",
-    slug: "udaipur-court-darbaar-painting",
+    title: "Udaipur Court Miniature Painting",
+    slug: "udaipur-court-miniature-painting",
     makerOrArtist: "Mewar School",
     year: "Circa 1740",
     category: "fine-art",
@@ -374,7 +374,7 @@ describe("RAVO Phase C Marketplace, Demonstration Catalogue & Asset Detail Suite
     assert.equal(byId.json.asset.title, "Patek Philippe Ref. 2499 First Series");
     assert.equal(byId.text.includes("createdBy"), false);
 
-    const bySlug = await apiRequest("/api/assets/udaipur-court-darbaar-painting");
+    const bySlug = await apiRequest("/api/assets/udaipur-court-miniature-painting");
     assert.equal(bySlug.status, 200);
     assert.equal(bySlug.json.asset.verificationStatus, "Seller Documentation");
     assert.equal(bySlug.text.includes("createdBy"), false);

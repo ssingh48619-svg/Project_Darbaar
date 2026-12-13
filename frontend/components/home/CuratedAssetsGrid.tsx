@@ -6,11 +6,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ShieldCheck, ArrowRight, ArrowUpRight } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
+import { useRavo } from "@/features/context/RavoContext";
 import { LuxuryImage } from "@/components/LuxuryImage";
 import { HairlineRule, MagneticButton, Reveal, SplitLines } from "@/components/motion";
 import {
-  DARBAAR_EASE,
+  RAVO_EASE,
   ensureGsapPlugins,
   useReducedMotion,
 } from "@/lib/motion";
@@ -21,7 +21,7 @@ const WIPE_DURATION = 0.95;
 const PIN_TOP_OFFSET_PX = 108;
 
 export function CuratedAssetsGrid() {
-  const { openInquiryModal } = useDarbaar();
+  const { openInquiryModal } = useRavo();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isDesktop, setIsDesktop] = useState(false);
   const reducedMotion = useReducedMotion();
@@ -167,7 +167,7 @@ export function CuratedAssetsGrid() {
           clipPath: "inset(0% 0% 0% 0%)",
           opacity: 1,
           duration: WIPE_DURATION,
-          ease: DARBAAR_EASE,
+          ease: RAVO_EASE,
           overwrite: "auto",
         }
       );
@@ -181,7 +181,7 @@ export function CuratedAssetsGrid() {
       data-chamber="III"
       className="py-20 sm:py-32 lg:py-36 bg-[#F7F5F0] border-b border-[#E5E5EA] overflow-x-hidden"
     >
-      <div className="darbaar-container space-y-12 sm:space-y-16">
+      <div className="ravo-container space-y-12 sm:space-y-16">
         {/* Section Heading */}
         <div className="space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
@@ -207,9 +207,9 @@ export function CuratedAssetsGrid() {
               <button
                 type="button"
                 onClick={() => openInquiryModal()}
-                className="darbaar-gold-sweep w-full md:w-auto min-h-[44px] inline-flex items-center justify-center space-x-2 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] px-6 py-3 transition-colors duration-500"
+                className="ravo-gold-sweep w-full md:w-auto min-h-[44px] inline-flex items-center justify-center space-x-2 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] px-6 py-3 transition-colors duration-500"
               >
-                <span className="darbaar-text-roll" data-roll="Retain Advisory Desk">
+                <span className="ravo-text-roll" data-roll="Retain Advisory Desk">
                   <span>Retain Advisory Desk</span>
                 </span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#C4AC79]" />
@@ -310,7 +310,7 @@ export function CuratedAssetsGrid() {
                       <span className="text-[10px] uppercase tracking-[0.25em] text-[#C4AC79] font-semibold block">
                         0{index + 1} • {item.subtitle}
                       </span>
-                      <h3 className="text-2xl sm:text-3xl font-serif text-[#F7F5F0] font-normal leading-snug darbaar-balance">
+                      <h3 className="text-2xl sm:text-3xl font-serif text-[#F7F5F0] font-normal leading-snug ravo-balance">
                         {item.title}
                       </h3>
                     </div>
@@ -338,7 +338,7 @@ export function CuratedAssetsGrid() {
                     <div className="pt-3 flex flex-wrap items-center gap-4">
                       <Link
                         href={item.link}
-                        className="darbaar-gold-sweep min-h-[44px] inline-flex items-center space-x-1.5 py-2 text-xs uppercase tracking-[0.18em] text-[#F7F5F0] hover:text-[#C4AC79] font-medium transition-colors"
+                        className="ravo-gold-sweep min-h-[44px] inline-flex items-center space-x-1.5 py-2 text-xs uppercase tracking-[0.18em] text-[#F7F5F0] hover:text-[#C4AC79] font-medium transition-colors"
                       >
                         <span>Read Department Treatise</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -347,7 +347,7 @@ export function CuratedAssetsGrid() {
                       <button
                         type="button"
                         onClick={() => openInquiryModal()}
-                        className="darbaar-gold-sweep min-h-[44px] inline-flex items-center space-x-1.5 py-2 text-xs uppercase tracking-[0.18em] text-[#C4AC79] hover:text-white font-medium transition-colors"
+                        className="ravo-gold-sweep min-h-[44px] inline-flex items-center space-x-1.5 py-2 text-xs uppercase tracking-[0.18em] text-[#C4AC79] hover:text-white font-medium transition-colors"
                       >
                         <span>Commission Sourcing Mandate</span>
                       </button>
@@ -374,9 +374,9 @@ export function CuratedAssetsGrid() {
               <button
                 type="button"
                 onClick={() => openInquiryModal()}
-                className="darbaar-gold-sweep w-full md:w-auto min-h-[44px] px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors duration-500"
+                className="ravo-gold-sweep w-full md:w-auto min-h-[44px] px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors duration-500"
               >
-                <span className="darbaar-text-roll" data-roll="Initiate Confidential Consultation">
+                <span className="ravo-text-roll" data-roll="Initiate Confidential Consultation">
                   <span>Initiate Confidential Consultation</span>
                 </span>
               </button>

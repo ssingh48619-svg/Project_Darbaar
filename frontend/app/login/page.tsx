@@ -17,13 +17,13 @@ import {
   RotateCw,
   ArrowLeft,
 } from "lucide-react";
-import { darbaarApi } from "@/lib/api";
-import { useDarbaar } from "@/features/context/DarbaarContext";
-import { DarbaarCrest } from "@/components/DarbaarCrest";
+import { ravoApi } from "@/lib/api";
+import { useRavo } from "@/features/context/RavoContext";
+import { RavoCrest } from "@/components/RavoCrest";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { loginUser } = useDarbaar();
+  const { loginUser } = useRavo();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -78,7 +78,7 @@ export default function LoginPage() {
     try {
       setLoading(true);
       const targetEmail = email.trim().toLowerCase();
-      const res = await darbaarApi.auth.login({
+      const res = await ravoApi.auth.login({
         email: targetEmail,
         password,
       });
@@ -143,7 +143,7 @@ export default function LoginPage() {
 
     try {
       setLoading(true);
-      const res = await darbaarApi.auth.verifyOtp({
+      const res = await ravoApi.auth.verifyOtp({
         email: otpEmail,
         otp: cleanOtp,
       });
@@ -182,7 +182,7 @@ export default function LoginPage() {
 
     try {
       setLoading(true);
-      const res = await darbaarApi.auth.forgotPassword({ email: targetEmail });
+      const res = await ravoApi.auth.forgotPassword({ email: targetEmail });
       setResetEmail(targetEmail);
       setResendMessage(
         res.message || "If an account matches this email, a reset token has been dispatched."
@@ -219,7 +219,7 @@ export default function LoginPage() {
 
     try {
       setLoading(true);
-      const res = await darbaarApi.auth.resetPassword({
+      const res = await ravoApi.auth.resetPassword({
         email: resetEmail.trim().toLowerCase(),
         token: resetToken.trim(),
         password: newPassword,
@@ -243,7 +243,7 @@ export default function LoginPage() {
       setResending(true);
       setError("");
       setResendMessage("");
-      const res = await darbaarApi.auth.resendOtp({ email: otpEmail });
+      const res = await ravoApi.auth.resendOtp({ email: otpEmail });
       setResendMessage(res.message || "A new 6-digit verification passkey has been dispatched.");
       setResendCountdown(60);
     } catch (err: any) {
@@ -266,7 +266,7 @@ export default function LoginPage() {
         <div className="text-center space-y-2">
           <Link href="/" className="inline-flex flex-col items-center group">
             <div className="relative p-0.5 rounded-sm bg-gradient-to-br from-[#C4AC79]/40 to-transparent mb-1.5 flex-shrink-0">
-              <DarbaarCrest className="w-12 h-12 shadow-md group-hover:scale-105 transition-transform" />
+              <RavoCrest className="w-12 h-12 shadow-md group-hover:scale-105 transition-transform" />
             </div>
             <span className="text-3xl font-serif tracking-[0.25em] text-[#111111] uppercase font-normal">
               RAVO

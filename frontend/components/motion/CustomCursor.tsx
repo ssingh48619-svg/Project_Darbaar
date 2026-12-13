@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { DARBAAR_EASE, ensureGsapPlugins, useReducedMotion } from "@/lib/motion";
+import { RAVO_EASE, ensureGsapPlugins, useReducedMotion } from "@/lib/motion";
 
 // Tweakable Collector's Loupe cursor constants
 const LOUPE_SIZE_PX = 72;
@@ -29,11 +29,11 @@ export function CustomCursor() {
 
         const xTo = gsap.quickTo(el, "x", {
           duration: CURSOR_FOLLOW_DURATION,
-          ease: DARBAAR_EASE,
+          ease: RAVO_EASE,
         });
         const yTo = gsap.quickTo(el, "y", {
           duration: CURSOR_FOLLOW_DURATION,
-          ease: DARBAAR_EASE,
+          ease: RAVO_EASE,
         });
 
         let active = false;
@@ -55,7 +55,7 @@ export function CustomCursor() {
               opacity: overArtifact ? 1 : 0,
               scale: overArtifact ? 1 : 0.65,
               duration: 0.32,
-              ease: DARBAAR_EASE,
+              ease: RAVO_EASE,
               overwrite: "auto",
             });
           }

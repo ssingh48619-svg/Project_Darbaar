@@ -8,16 +8,16 @@ import { ArrowUpRight } from "lucide-react";
 import { LuxuryImage } from "@/components/LuxuryImage";
 import { HairlineRule, Reveal, SplitLines } from "@/components/motion";
 import {
-  DARBAAR_APERTURE_DURATION,
-  DARBAAR_EASE,
-  DARBAAR_REDUCED_DURATION,
+  RAVO_APERTURE_DURATION,
+  RAVO_EASE,
+  RAVO_REDUCED_DURATION,
   ensureGsapPlugins,
   useReducedMotion,
 } from "@/lib/motion";
 
 // Tweakable Featured Categories Motion Constants
 const CARD_STAGGER = 0.14;
-const CLIP_REVEAL_DURATION = DARBAAR_APERTURE_DURATION;
+const CLIP_REVEAL_DURATION = RAVO_APERTURE_DURATION;
 const IMAGE_SCALE_START = 1.12;
 const TRIGGER_START = "top 82%";
 
@@ -72,9 +72,9 @@ export function FeaturedCategories() {
           { opacity: 0 },
           {
             opacity: 1,
-            duration: DARBAAR_REDUCED_DURATION,
+            duration: RAVO_REDUCED_DURATION,
             stagger: 0.08,
-            ease: DARBAAR_EASE,
+            ease: RAVO_EASE,
             scrollTrigger: { trigger: grid, start: TRIGGER_START, once: true },
           }
         );
@@ -91,7 +91,7 @@ export function FeaturedCategories() {
             opacity: 1,
             duration: CLIP_REVEAL_DURATION,
             stagger: CARD_STAGGER,
-            ease: DARBAAR_EASE,
+            ease: RAVO_EASE,
             clearProps: "clipPath",
             scrollTrigger: { trigger: grid, start: TRIGGER_START, once: true },
           }
@@ -104,7 +104,7 @@ export function FeaturedCategories() {
             scale: 1,
             duration: CLIP_REVEAL_DURATION + 0.1,
             stagger: CARD_STAGGER,
-            ease: DARBAAR_EASE,
+            ease: RAVO_EASE,
             clearProps: "transform",
             scrollTrigger: { trigger: grid, start: TRIGGER_START, once: true },
           }
@@ -142,7 +142,7 @@ export function FeaturedCategories() {
               opacity: 1,
               y: 0,
               duration: 0.85,
-              ease: DARBAAR_EASE,
+              ease: RAVO_EASE,
               clearProps: "transform",
               scrollTrigger: { trigger: card, start: "top 88%", once: true },
             }
@@ -160,7 +160,7 @@ export function FeaturedCategories() {
       data-chamber="II"
       className="py-20 sm:py-32 lg:py-36 bg-white border-b border-[#E5E5EA] overflow-x-hidden"
     >
-      <div className="darbaar-container">
+      <div className="ravo-container">
         {/* Section Header */}
         <div className="mb-12 sm:mb-16 space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -199,19 +199,19 @@ export function FeaturedCategories() {
               {/* Animated Gold Hairline Border Edges on Hover */}
               <span
                 aria-hidden="true"
-                className="darbaar-hairline-edge-x pointer-events-none absolute top-0 left-0 right-0 h-[1px] bg-[#A68A55] origin-left z-20"
+                className="ravo-hairline-edge-x pointer-events-none absolute top-0 left-0 right-0 h-[1px] bg-[#A68A55] origin-left z-20"
               />
               <span
                 aria-hidden="true"
-                className="darbaar-hairline-edge-y pointer-events-none absolute top-0 right-0 bottom-0 w-[1px] bg-[#A68A55] origin-top z-20"
+                className="ravo-hairline-edge-y pointer-events-none absolute top-0 right-0 bottom-0 w-[1px] bg-[#A68A55] origin-top z-20"
               />
               <span
                 aria-hidden="true"
-                className="darbaar-hairline-edge-x pointer-events-none absolute bottom-0 left-0 right-0 h-[1px] bg-[#A68A55] origin-right z-20"
+                className="ravo-hairline-edge-x pointer-events-none absolute bottom-0 left-0 right-0 h-[1px] bg-[#A68A55] origin-right z-20"
               />
               <span
                 aria-hidden="true"
-                className="darbaar-hairline-edge-y pointer-events-none absolute top-0 left-0 bottom-0 w-[1px] bg-[#A68A55] origin-bottom z-20"
+                className="ravo-hairline-edge-y pointer-events-none absolute top-0 left-0 bottom-0 w-[1px] bg-[#A68A55] origin-bottom z-20"
               />
 
               {/* Image Frame (Aperture Reveal + Loupe Target) */}
@@ -258,8 +258,8 @@ export function FeaturedCategories() {
                   {cat.description}
                 </p>
 
-                <div className="darbaar-gold-sweep min-h-[44px] pt-2 pb-1 flex items-center justify-between text-xs uppercase tracking-[0.18em] text-[#263A31] font-medium group-hover:text-[#A68A55] transition-colors duration-500">
-                  <span className="darbaar-text-roll" data-roll="Consult Department">
+                <div className="ravo-gold-sweep min-h-[44px] pt-2 pb-1 flex items-center justify-between text-xs uppercase tracking-[0.18em] text-[#263A31] font-medium group-hover:text-[#A68A55] transition-colors duration-500">
+                  <span className="ravo-text-roll" data-roll="Consult Department">
                     <span>Consult Department</span>
                   </span>
                   <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-500" />

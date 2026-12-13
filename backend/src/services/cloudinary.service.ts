@@ -18,7 +18,7 @@ export interface ArtworkUploadResult {
  */
 export async function uploadArtworkBuffer(
   buffer: Buffer,
-  folder: string = "darbaar/artworks"
+  folder: string = "ravo/artworks"
 ): Promise<ArtworkUploadResult> {
   if (!isCloudinaryConfigured()) {
     throw new Error(
@@ -110,8 +110,8 @@ export async function uploadPrivateDocumentBuffer(
   const resourceType: "raw" | "image" = options.mimeType === "application/pdf" ? "raw" : "image";
   const publicId =
     resourceType === "raw"
-      ? `darbaar/private-documents/${options.documentKey}.${options.extension}`
-      : `darbaar/private-documents/${options.documentKey}`;
+      ? `ravo/private-documents/${options.documentKey}.${options.extension}`
+      : `ravo/private-documents/${options.documentKey}`;
 
   return new Promise((resolve, reject) => {
     const uploadStream = cloudinary.uploader.upload_stream(

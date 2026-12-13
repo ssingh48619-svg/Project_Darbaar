@@ -4,9 +4,9 @@ import React, { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import {
-  DARBAAR_APERTURE_DURATION,
-  DARBAAR_EASE,
-  DARBAAR_REDUCED_DURATION,
+  RAVO_APERTURE_DURATION,
+  RAVO_EASE,
+  RAVO_REDUCED_DURATION,
   ensureGsapPlugins,
   useReducedMotion,
 } from "@/lib/motion";
@@ -46,9 +46,9 @@ export function ApertureReveal({
           { opacity: 0 },
           {
             opacity: 1,
-            duration: DARBAAR_REDUCED_DURATION,
+            duration: RAVO_REDUCED_DURATION,
             delay,
-            ease: DARBAAR_EASE,
+            ease: RAVO_EASE,
             scrollTrigger: { trigger: frame, start, once: true },
           }
         );
@@ -65,9 +65,9 @@ export function ApertureReveal({
           {
             clipPath: APERTURE_TO_CLIP,
             opacity: 1,
-            duration: DARBAAR_APERTURE_DURATION,
+            duration: RAVO_APERTURE_DURATION,
             delay,
-            ease: DARBAAR_EASE,
+            ease: RAVO_EASE,
             clearProps: "clipPath",
             scrollTrigger: { trigger: frame, start, once: true },
           }
@@ -78,9 +78,9 @@ export function ApertureReveal({
           { scale: APERTURE_INITIAL_SCALE },
           {
             scale: 1.0,
-            duration: DARBAAR_APERTURE_DURATION + 0.1,
+            duration: RAVO_APERTURE_DURATION + 0.1,
             delay,
-            ease: DARBAAR_EASE,
+            ease: RAVO_EASE,
             clearProps: "transform",
             scrollTrigger: { trigger: frame, start, once: true },
           }
@@ -96,7 +96,7 @@ export function ApertureReveal({
             opacity: 1,
             y: 0,
             duration: 0.85,
-            ease: DARBAAR_EASE,
+            ease: RAVO_EASE,
             clearProps: "transform",
             scrollTrigger: { trigger: frame, start: "top 88%", once: true },
           }

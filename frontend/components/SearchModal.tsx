@@ -2,12 +2,12 @@
 
 import React, { useState, useMemo } from "react";
 import { Search, X, ArrowUpRight, Sparkles, Filter } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
+import { useRavo } from "@/features/context/RavoContext";
 import { LuxuryImage } from "@/components/LuxuryImage";
 import { resolveVerificationDisplay } from "@/lib/disclosures";
 
 export function SearchModal() {
-  const { searchOpen, closeSearch, openSpecimenModal, openInquiryModal, formatRange, assets } = useDarbaar();
+  const { searchOpen, closeSearch, openSpecimenModal, openInquiryModal, formatRange, assets } = useRavo();
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
 

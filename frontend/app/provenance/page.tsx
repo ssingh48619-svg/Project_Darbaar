@@ -11,7 +11,7 @@ import {
   MapPin,
   Calendar,
 } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
+import { useRavo } from "@/features/context/RavoContext";
 import { ArchivalDossierModal } from "@/components/ArchivalDossierModal";
 import { CuratedAsset } from "@/lib/types";
 import { MagneticButton, Reveal } from "@/components/motion";
@@ -106,7 +106,7 @@ const FAQ_ITEMS = [
 ];
 
 export default function ProvenancePage() {
-  const { openInquiryModal } = useDarbaar();
+  const { openInquiryModal } = useRavo();
   const [sampleModalOpen, setSampleModalOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -114,12 +114,12 @@ export default function ProvenancePage() {
     <div className="w-full bg-white min-h-screen">
       {/* Header */}
       <section className="bg-[#F7F5F0] border-b border-[#E5E5EA] py-16 sm:py-24 lg:py-28">
-        <div className="darbaar-container space-y-4">
+        <div className="ravo-container space-y-4">
           <div className="max-w-3xl space-y-4">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#8C7243] font-semibold block">
               Academic &amp; Archival Standards
             </span>
-            <h1 className="text-[clamp(2.15rem,4.6vw,4rem)] font-serif text-[#111111] font-normal leading-tight darbaar-balance">
+            <h1 className="text-[clamp(2.15rem,4.6vw,4rem)] font-serif text-[#111111] font-normal leading-tight ravo-balance">
               Provenance &amp; Authentication Standards
             </h1>
             <p className="text-sm sm:text-base text-[#5A5A5A] font-light leading-relaxed max-w-[65ch]">
@@ -129,7 +129,7 @@ export default function ProvenancePage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-24 darbaar-container space-y-20">
+      <section className="py-16 sm:py-24 ravo-container space-y-20">
         {/* Framework Checklist */}
         <div className="space-y-6 max-w-3xl">
           <h2 className="text-2xl sm:text-3xl font-serif text-[#111111]">Our Due Diligence Framework</h2>
@@ -199,7 +199,7 @@ export default function ProvenancePage() {
               <button
                 type="button"
                 onClick={() => setSampleModalOpen(true)}
-                className="darbaar-gold-sweep min-h-[44px] inline-flex items-center space-x-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
+                className="ravo-gold-sweep min-h-[44px] inline-flex items-center space-x-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
               >
                 <Award className="w-4 h-4 text-[#C4AC79]" />
                 <span>Open Full PDF Dossier Preview</span>
@@ -356,7 +356,7 @@ export default function ProvenancePage() {
             <button
               type="button"
               onClick={() => openInquiryModal()}
-              className="darbaar-gold-sweep min-h-[44px] inline-flex items-center text-xs uppercase tracking-[0.18em] font-medium text-[#263A31] py-2"
+              className="ravo-gold-sweep min-h-[44px] inline-flex items-center text-xs uppercase tracking-[0.18em] font-medium text-[#263A31] py-2"
             >
               Request Documentation for a Live Mandate →
             </button>

@@ -1,8 +1,8 @@
 {
-  "name": "darbaar-root",
+  "name": "ravo-root",
   "version": "1.0.0",
   "private": true,
-  "description": "DARBAAR - A Global House of Fine Art, Rare Timepieces and Collectible Assets",
+  "description": "RAVO - A Global House of Fine Art, Rare Timepieces and Collectible Assets",
   "scripts": {
     "build": "cd frontend && npm run build",
     "start": "cd frontend && npm run start",
@@ -16,14 +16,14 @@
     "lint:frontend": "cd frontend && npm run lint"
   },
   "keywords": [
-    "darbaar",
+    "ravo",
     "fine-art",
     "rare-timepieces",
     "collectibles",
     "luxury-marketplace",
     "private-advisory"
   ],
-  "author": "DARBAAR Luxury Holdings",
+  "author": "RAVO Luxury Holdings",
   "license": "Private"
 }
 

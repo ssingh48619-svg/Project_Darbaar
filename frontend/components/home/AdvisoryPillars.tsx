@@ -4,11 +4,11 @@ import React, { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { BookOpen, KeyRound, ShieldAlert, Layers, ArrowUpRight, CheckCircle2 } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
+import { useRavo } from "@/features/context/RavoContext";
 import { HairlineRule, Reveal, SplitLines } from "@/components/motion";
 import {
-  DARBAAR_EASE,
-  DARBAAR_REDUCED_DURATION,
+  RAVO_EASE,
+  RAVO_REDUCED_DURATION,
   ensureGsapPlugins,
   useReducedMotion,
 } from "@/lib/motion";
@@ -19,7 +19,7 @@ const CARD_REVEAL_DURATION = 1.0;
 const CARD_STAGGER = 0.1;
 
 export function AdvisoryPillars() {
-  const { openInquiryModal } = useDarbaar();
+  const { openInquiryModal } = useRavo();
   const pillarsWrapRef = useRef<HTMLDivElement>(null);
   const leftLineRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
@@ -112,9 +112,9 @@ export function AdvisoryPillars() {
             { opacity: 0 },
             {
               opacity: 1,
-              duration: DARBAAR_REDUCED_DURATION,
+              duration: RAVO_REDUCED_DURATION,
               stagger: 0.08,
-              ease: DARBAAR_EASE,
+              ease: RAVO_EASE,
               scrollTrigger: { trigger: wrap, start: "top 84%", once: true },
             }
           );
@@ -146,7 +146,7 @@ export function AdvisoryPillars() {
             y: 0,
             duration: CARD_REVEAL_DURATION,
             stagger: CARD_STAGGER,
-            ease: DARBAAR_EASE,
+            ease: RAVO_EASE,
             clearProps: "transform",
             scrollTrigger: {
               trigger: wrap,
@@ -166,7 +166,7 @@ export function AdvisoryPillars() {
               clipPath: "inset(0% 0% 0% 0%)",
               duration: NUMERAL_FILL_DURATION,
               delay: 0.12 + idx * 0.06,
-              ease: DARBAAR_EASE,
+              ease: RAVO_EASE,
               scrollTrigger: {
                 trigger: card,
                 start: "top 85%",
@@ -187,7 +187,7 @@ export function AdvisoryPillars() {
 
   return (
     <section className="py-20 sm:py-32 lg:py-36 bg-white border-b border-[#E5E5EA] overflow-x-hidden">
-      <div className="darbaar-container">
+      <div className="ravo-container">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-20">
           <Reveal direction="up" duration={0.9}>
@@ -247,7 +247,7 @@ export function AdvisoryPillars() {
                           Pillar
                         </span>
                         <div className="relative text-4xl sm:text-5xl font-serif font-normal leading-none">
-                          <span className="darbaar-numeral-outline block">
+                          <span className="ravo-numeral-outline block">
                             {pillar.number}
                           </span>
                           <span
@@ -263,7 +263,7 @@ export function AdvisoryPillars() {
 
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <h3 className="text-xl font-serif text-[#111111] font-normal darbaar-balance">
+                        <h3 className="text-xl font-serif text-[#111111] font-normal ravo-balance">
                           {pillar.title}
                         </h3>
                         <p className="text-xs text-[#A68A55] tracking-wide mt-0.5">
@@ -299,7 +299,7 @@ export function AdvisoryPillars() {
                     <button
                       type="button"
                       onClick={() => openInquiryModal()}
-                      className="darbaar-gold-sweep min-h-[44px] inline-flex items-center space-x-2 py-2 text-xs uppercase tracking-[0.18em] font-medium text-[#263A31] hover:text-[#A68A55] transition-colors text-left"
+                      className="ravo-gold-sweep min-h-[44px] inline-flex items-center space-x-2 py-2 text-xs uppercase tracking-[0.18em] font-medium text-[#263A31] hover:text-[#A68A55] transition-colors text-left"
                     >
                       <span>Consult on {pillar.title}</span>
                       <ArrowUpRight className="w-4 h-4" />

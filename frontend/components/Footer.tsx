@@ -4,13 +4,13 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ShieldCheck, Mail, Globe, ArrowUpRight } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
-import { DarbaarCrest } from "@/components/DarbaarCrest";
+import { useRavo } from "@/features/context/RavoContext";
+import { RavoCrest } from "@/components/RavoCrest";
 import { MagneticButton } from "@/components/motion";
 import { ESCROW_SETTLEMENT_DISCLOSURE } from "@/lib/disclosures";
 import {
-  DARBAAR_EASE,
-  DARBAAR_REDUCED_DURATION,
+  RAVO_EASE,
+  RAVO_REDUCED_DURATION,
   ensureGsapPlugins,
   useReducedMotion,
 } from "@/lib/motion";
@@ -22,7 +22,7 @@ const FOOTER_LINKS_STAGGER = 0.06;
 const FOOTER_LINKS_Y_OFFSET = 20;
 
 export function Footer() {
-  const { openInquiryModal } = useDarbaar();
+  const { openInquiryModal } = useRavo();
   const footerRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
 
@@ -42,8 +42,8 @@ export function Footer() {
             { opacity: 0 },
             {
               opacity: 1,
-              duration: DARBAAR_REDUCED_DURATION,
-              ease: DARBAAR_EASE,
+              duration: RAVO_REDUCED_DURATION,
+              ease: RAVO_EASE,
               scrollTrigger: { trigger: crest, start: "top 92%", once: true },
             }
           );
@@ -54,9 +54,9 @@ export function Footer() {
             { opacity: 0 },
             {
               opacity: 1,
-              duration: DARBAAR_REDUCED_DURATION,
+              duration: RAVO_REDUCED_DURATION,
               stagger: 0.03,
-              ease: DARBAAR_EASE,
+              ease: RAVO_EASE,
               scrollTrigger: { trigger: el, start: "top 85%", once: true },
             }
           );
@@ -72,7 +72,7 @@ export function Footer() {
             opacity: 1,
             scale: 1,
             duration: FOOTER_CREST_DURATION,
-            ease: DARBAAR_EASE,
+            ease: RAVO_EASE,
             clearProps: "transform",
             scrollTrigger: { trigger: crest, start: "top 92%", once: true },
           }
@@ -88,7 +88,7 @@ export function Footer() {
             y: 0,
             duration: 0.95,
             stagger: FOOTER_LINKS_STAGGER,
-            ease: DARBAAR_EASE,
+            ease: RAVO_EASE,
             clearProps: "transform",
             scrollTrigger: { trigger: el, start: "top 82%", once: true },
           }
@@ -106,7 +106,7 @@ export function Footer() {
     >
       {/* Upper Subtle Distinction Bar */}
       <div className="border-b border-[#263A31]/30 py-10">
-        <div className="darbaar-container flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        <div className="ravo-container flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div className="space-y-1">
             <p className="text-xs uppercase tracking-[0.25em] text-[#C4AC79] font-medium">
               Private Client Advisory Desk
@@ -119,7 +119,7 @@ export function Footer() {
             <button
               type="button"
               onClick={() => openInquiryModal()}
-              className="darbaar-gold-sweep w-full md:w-auto min-h-[46px] inline-flex items-center justify-center space-x-2 text-xs uppercase tracking-[0.2em] text-[#111111] bg-[#C4AC79] hover:bg-[#d2bc89] px-6 py-3 font-medium transition-colors duration-500"
+              className="ravo-gold-sweep w-full md:w-auto min-h-[46px] inline-flex items-center justify-center space-x-2 text-xs uppercase tracking-[0.2em] text-[#111111] bg-[#C4AC79] hover:bg-[#d2bc89] px-6 py-3 font-medium transition-colors duration-500"
             >
               <span>Initiate Confidential Inquiry</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -129,7 +129,7 @@ export function Footer() {
       </div>
 
       {/* Main Footer Directory: 4 cols desktop, 2 tablet, 1 phone */}
-      <div className="darbaar-container py-12 sm:py-16 lg:py-20">
+      <div className="ravo-container py-12 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
           {/* Column 1: Brand */}
           <div className="space-y-5 min-w-0">
@@ -139,7 +139,7 @@ export function Footer() {
               className="min-h-[44px] inline-flex items-center space-x-3 group"
             >
               <div className="relative p-0.5 rounded-sm bg-gradient-to-br from-[#C4AC79]/40 to-transparent flex-shrink-0">
-                <DarbaarCrest className="w-10 h-10 sm:w-11 sm:h-11 shadow-md" />
+                <RavoCrest className="w-10 h-10 sm:w-11 sm:h-11 shadow-md" />
               </div>
               <div>
                 <span className="text-2xl font-serif tracking-[0.2em] text-white font-normal uppercase leading-tight block">
@@ -166,27 +166,27 @@ export function Footer() {
             </p>
             <ul className="space-y-1 text-xs text-[#EAE5DC]/85 font-light">
               <li data-footer-link="">
-                <Link href="/fine-art" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                <Link href="/fine-art" className="ravo-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Fine Art &amp; Miniatures
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/timepieces" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                <Link href="/timepieces" className="ravo-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Rare Timepieces
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/collectibles" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                <Link href="/collectibles" className="ravo-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Antique Collectibles
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/private-sales" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                <Link href="/private-sales" className="ravo-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Private Treaty Sales
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/sell" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                <Link href="/sell" className="ravo-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Consign With RAVO
                 </Link>
               </li>
@@ -200,27 +200,27 @@ export function Footer() {
             </p>
             <ul className="space-y-1 text-xs text-[#EAE5DC]/85 font-light">
               <li data-footer-link="">
-                <Link href="/advisory" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                <Link href="/advisory" className="ravo-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Acquisition Advisory
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/provenance" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                <Link href="/provenance" className="ravo-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Provenance &amp; Authentication
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/advisory#collection" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                <Link href="/advisory#collection" className="ravo-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Collection Management
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/advisory#valuations" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                <Link href="/advisory#valuations" className="ravo-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Valuation Coordination
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/dashboard" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                <Link href="/dashboard" className="ravo-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Client Vault Portal
                 </Link>
               </li>
@@ -234,27 +234,27 @@ export function Footer() {
             </p>
             <ul className="space-y-1 text-xs text-[#EAE5DC]/85 font-light">
               <li data-footer-link="">
-                <Link href="/about" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                <Link href="/about" className="ravo-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   About RAVO
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/contact" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                <Link href="/contact" className="ravo-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Private Appointments
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/privacy" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                <Link href="/privacy" className="ravo-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Privacy &amp; Discretion Policy
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/terms" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                <Link href="/terms" className="ravo-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Terms, Buyer &amp; Seller Policies
                 </Link>
               </li>
               <li data-footer-link="">
-                <Link href="/cookies" className="darbaar-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
+                <Link href="/cookies" className="ravo-gold-sweep min-h-[44px] inline-flex items-center hover:text-white transition-colors break-words">
                   Cookie &amp; Storage Policy
                 </Link>
               </li>

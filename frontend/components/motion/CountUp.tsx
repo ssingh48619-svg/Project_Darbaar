@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { DARBAAR_EASE, ensureGsapPlugins, useReducedMotion } from "@/lib/motion";
+import { RAVO_EASE, ensureGsapPlugins, useReducedMotion } from "@/lib/motion";
 
 // Tweakable CountUp constants
 const COUNTUP_DURATION = 1.3;
@@ -48,7 +48,7 @@ export function CountUp({
       gsap.to(counter, {
         val: end,
         duration,
-        ease: DARBAAR_EASE,
+        ease: RAVO_EASE,
         scrollTrigger: {
           trigger: el,
           start: COUNTUP_START,

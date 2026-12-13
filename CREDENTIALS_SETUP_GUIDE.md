@@ -1,6 +1,6 @@
-# DARBAAR — Credentials & Integrations Setup Guide
+# RAVO — Credentials & Integrations Setup Guide
 
-This guide explains how each of the three core services (**MongoDB**, **Cloudinary**, and **JWT Authentication**) are configured in DARBAAR.
+This guide explains how each of the three core services (**MongoDB**, **Cloudinary**, and **JWT Authentication**) are configured in RAVO.
 
 ---
 
@@ -11,19 +11,19 @@ This guide explains how each of the three core services (**MongoDB**, **Cloudina
 2. Under **Deployments**, click **Create** and select the **M0 (Free)** shared cluster.
 3. Choose your closest region (e.g. Mumbai / AWS) and click **Create Deployment**.
 4. **Security Quickstart**:
-   - **Database User**: Create a username (e.g., `darbaarAdmin`) and a secure password.
+   - **Database User**: Create a username (e.g., `ravoAdmin`) and a secure password.
    - **Network Access**: Under *Where would you like to connect from?*, select **Allow Access from Anywhere** (`0.0.0.0/0`) so your development server is not blocked.
 5. Click **Connect** -> Choose **Drivers** (Node.js).
 6. Copy the connection string:
    ```text
-   mongodb+srv://darbaarAdmin:<password>@cluster0.xxxxx.mongodb.net/darbaar?retryWrites=true&w=majority
+   mongodb+srv://ravoAdmin:<password>@cluster0.xxxxx.mongodb.net/ravo?retryWrites=true&w=majority
    ```
 7. Replace `<password>` with your database user password.
 
-### Where to Place in DARBAAR:
+### Where to Place in RAVO:
 Open `backend/.env` and update the line:
 ```env
-MONGODB_URI=mongodb+srv://darbaarAdmin:YourPassword@cluster0.xxxxx.mongodb.net/darbaar?retryWrites=true&w=majority
+MONGODB_URI=mongodb+srv://ravoAdmin:YourPassword@cluster0.xxxxx.mongodb.net/ravo?retryWrites=true&w=majority
 ```
 
 ### Verification Command:
@@ -39,11 +39,11 @@ cd backend && npm run seed
 1. Navigate to [cloudinary.com](https://cloudinary.com) and sign up for a free account.
 2. Log in to your Cloudinary Dashboard: [console.cloudinary.com](https://console.cloudinary.com).
 3. On the main Dashboard page under **Product Environment Credentials**, you will find:
-   - **Cloud Name** (e.g., `darbaar-vault`)
+   - **Cloud Name** (e.g., `ravo-vault`)
    - **API Key** (e.g., `781294829182391`)
    - **API Secret** (Click the copy icon to reveal)
 
-### Where to Place in DARBAAR:
+### Where to Place in RAVO:
 Open `backend/.env` and paste:
 ```env
 CLOUDINARY_CLOUD_NAME=your_cloud_name
@@ -76,7 +76,7 @@ COOKIE_SECRET=018ca5c4f830407f85085a892826e3b0ad5f510bffacfca6af5622407732695045
 
 ### Features:
 - **Password Hashing**: Bcrypt with 10 salt rounds (`bcrypt.genSalt(10)`).
-- **Dual Token Transmission**: Supports both `Authorization: Bearer <token>` and secure `HttpOnly` cookies (`darbaar_token`).
+- **Dual Token Transmission**: Supports both `Authorization: Bearer <token>` and secure `HttpOnly` cookies (`ravo_token`).
 - **RBAC**: Protected corridors enforce role permissions (`client`, `dealer`, `advisor`, `admin`).
 
 ---

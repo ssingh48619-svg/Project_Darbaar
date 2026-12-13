@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function PrivacyPage() {
   return (
     <div className="w-full bg-white min-h-screen py-16 sm:py-24">
-      <div className="darbaar-container">
+      <div className="ravo-container">
         <div className="max-w-4xl space-y-8">
           <div className="border-b border-[#E5E5EA] pb-6 space-y-2">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#A68A55] font-semibold block">

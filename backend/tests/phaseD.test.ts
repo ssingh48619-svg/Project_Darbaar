@@ -8,7 +8,7 @@ import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
 
 process.env.NODE_ENV = "test";
-process.env.JWT_SECRET = "test-suite-strong-jwt-secret-min-32-chars-2026-darbaar";
+process.env.JWT_SECRET = "test-suite-strong-jwt-secret-min-32-chars-2026-ravo";
 process.env.COOKIE_SECRET = "test-suite-strong-cookie-secret-2026";
 process.env.CLOUDINARY_CLOUD_NAME = "test-cloud";
 process.env.CLOUDINARY_API_KEY = "test-key";
@@ -567,7 +567,7 @@ describe("RAVO Phase D Consignment, Valuation, Documents & Operations Suite", ()
       const stream = new PassThrough();
       stream.on("finish", () => {
         cb(null, {
-          public_id: "darbaar/private-documents/random-uuid.pdf",
+          public_id: "ravo/private-documents/random-uuid.pdf",
           format: "pdf",
           bytes: 24,
         });
@@ -608,7 +608,7 @@ describe("RAVO Phase D Consignment, Valuation, Documents & Operations Suite", ()
       extension: "pdf",
       sizeBytes: 24,
       storageProvider: "cloudinary_authenticated",
-      storagePublicId: "darbaar/private-documents/random-uuid.pdf",
+      storagePublicId: "ravo/private-documents/random-uuid.pdf",
       storageFormat: "pdf",
       resourceType: "raw",
       uploadedByRole: "dealer",

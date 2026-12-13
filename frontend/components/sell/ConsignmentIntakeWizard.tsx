@@ -15,8 +15,8 @@ import {
   Save,
   Send,
 } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
-import { darbaarApi, getStoredToken } from "@/lib/api";
+import { useRavo } from "@/features/context/RavoContext";
+import { ravoApi, getStoredToken } from "@/lib/api";
 
 interface UploadedDocItem {
   id: string;
@@ -44,7 +44,7 @@ const LOCATIONS = [
 ] as const;
 
 export function ConsignmentIntakeWizard() {
-  const { currentUser, loadingAuth } = useDarbaar();
+  const { currentUser, loadingAuth } = useRavo();
 
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [submissionToken, setSubmissionToken] = useState<string>("");
@@ -186,7 +186,7 @@ export function ConsignmentIntakeWizard() {
     try {
       setUploadingFile(true);
       const docType = kind === "photograph" ? "photograph" : docTypeSelection;
-      const res = await darbaarApi.documents.upload(file, { documentType: docType }, token);
+      const res = await ravoApi.documents.upload(file, { documentType: docType }, token);
       if (res.success && res.document) {
         if (kind === "photograph") {
           setUploadedPhotos((prev) => [...prev, res.document]);
@@ -205,7 +205,7 @@ export function ConsignmentIntakeWizard() {
     const token = getStoredToken();
     if (!token) return;
     try {
-      await darbaarApi.documents.remove(id, token);
+      await ravoApi.documents.remove(id, token);
       if (kind === "photograph") {
         setUploadedPhotos((prev) => prev.filter((d) => d.id !== id));
       } else {
@@ -241,7 +241,7 @@ export function ConsignmentIntakeWizard() {
 
     try {
       setSubmitting(true);
-      const res = await darbaarApi.consignments.create(
+      const res = await ravoApi.consignments.create(
         {
           assetTitle: assetTitle.trim(),
           category,

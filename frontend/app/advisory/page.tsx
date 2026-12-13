@@ -2,21 +2,21 @@
 
 import React from "react";
 import { BookOpen, Shield, Layers, Scale } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
+import { useRavo } from "@/features/context/RavoContext";
 import { SERVICE_CLASSIFICATIONS } from "@/lib/disclosures";
 
 export default function AdvisoryPage() {
-  const { openInquiryModal } = useDarbaar();
+  const { openInquiryModal } = useRavo();
 
   return (
     <div className="w-full bg-white min-h-screen">
       <section className="bg-[#F7F5F0] border-b border-[#E5E5EA] py-12 sm:py-20 lg:py-24">
-        <div className="darbaar-container">
+        <div className="ravo-container">
           <div className="max-w-3xl space-y-4">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#A68A55] font-semibold block">
               Private Client Advisory
             </span>
-            <h1 className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif text-[#111111] font-normal leading-tight darbaar-balance">
+            <h1 className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif text-[#111111] font-normal leading-tight ravo-balance">
               Private Collection Advisory
             </h1>
             <p className="text-sm sm:text-base text-[#686868] font-light leading-relaxed max-w-[65ch]">
@@ -26,7 +26,7 @@ export default function AdvisoryPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-20 darbaar-container space-y-12 sm:space-y-16">
+      <section className="py-12 sm:py-20 ravo-container space-y-12 sm:space-y-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           <div className="min-w-0 p-6 sm:p-8 bg-[#F7F5F0] border border-[#E5E5EA] space-y-4">
             <div className="flex items-center justify-between gap-2">
@@ -37,7 +37,7 @@ export default function AdvisoryPage() {
                 Currently Operational
               </span>
             </div>
-            <h2 className="text-xl font-serif text-[#111111] darbaar-balance">Provenance Documentation Review</h2>
+            <h2 className="text-xl font-serif text-[#111111] ravo-balance">Provenance Documentation Review</h2>
             <p className="text-xs text-[#686868] font-light leading-relaxed">
               Reviewing inscriptions, seller-provided records, export manifests, and historical reference catalogues to organize clear ownership chronologies and flag gaps before transaction.
             </p>
@@ -52,7 +52,7 @@ export default function AdvisoryPage() {
                 Partner-Enabled
               </span>
             </div>
-            <h2 className="text-xl font-serif text-[#111111] darbaar-balance">Independent Expert Coordination</h2>
+            <h2 className="text-xl font-serif text-[#111111] ravo-balance">Independent Expert Coordination</h2>
             <p className="text-xs text-[#686868] font-light leading-relaxed">
               Coordinating optional third-party material inspections, horological evaluations, conservation assessments, and manufacturer archive extract applications with external specialists.
             </p>
@@ -67,7 +67,7 @@ export default function AdvisoryPage() {
                 Planned / Digital Operational
               </span>
             </div>
-            <h2 className="text-xl font-serif text-[#111111] darbaar-balance">Collection Organization &amp; Planning</h2>
+            <h2 className="text-xl font-serif text-[#111111] ravo-balance">Collection Organization &amp; Planning</h2>
             <p className="text-xs text-[#686868] font-light leading-relaxed">
               Digital portfolio cataloguing and preservation planning today, alongside planned expansion integrations with external storage and conservation providers.
             </p>
@@ -82,7 +82,7 @@ export default function AdvisoryPage() {
                 Partner-Enabled
               </span>
             </div>
-            <h2 className="text-xl font-serif text-[#111111] darbaar-balance">Valuation Coordination</h2>
+            <h2 className="text-xl font-serif text-[#111111] ravo-balance">Valuation Coordination</h2>
             <p className="text-xs text-[#686868] font-light leading-relaxed">
               Preparing indicative market benchmark summaries and coordinating formal insurance or estate valuations with external appraisers when required.
             </p>

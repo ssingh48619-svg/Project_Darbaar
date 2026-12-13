@@ -28,8 +28,8 @@ import {
   Unlock,
   LogOut,
 } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
-import { darbaarApi, getStoredToken } from "@/lib/api";
+import { useRavo } from "@/features/context/RavoContext";
+import { ravoApi, getStoredToken } from "@/lib/api";
 import { CreateAssetModal } from "@/components/admin/CreateAssetModal";
 import { ConsignmentOperationsPanel } from "@/components/admin/ConsignmentOperationsPanel";
 import { resolveVerificationDisplay } from "@/lib/disclosures";
@@ -45,7 +45,7 @@ export default function AdminDashboardPage() {
     currentUser,
     loadingAuth,
     logoutUser,
-  } = useDarbaar();
+  } = useRavo();
   const [activeSection, setActiveSection] = useState<
     "overview" | "consignments" | "assets" | "permissions" | "enquiries" | "verification" | "audit"
   >("overview");
@@ -101,8 +101,8 @@ export default function AdminDashboardPage() {
       }
 
       const [overviewRes, enquiriesRes] = await Promise.all([
-        darbaarApi.admin.getOverview(token),
-        darbaarApi.enquiries.getAll(token),
+        ravoApi.admin.getOverview(token),
+        ravoApi.enquiries.getAll(token),
       ]);
 
       if (overviewRes.success && overviewRes.stats) {
@@ -133,7 +133,7 @@ export default function AdminDashboardPage() {
       setLoadingAuditLogs(true);
       const token = getStoredToken();
       if (!token) return;
-      const res = await darbaarApi.admin.getAuditLogs(token, {
+      const res = await ravoApi.admin.getAuditLogs(token, {
         limit: 50,
         actor: auditFilters.actor.trim() || undefined,
         action: auditFilters.action.trim() || undefined,
@@ -163,7 +163,7 @@ export default function AdminDashboardPage() {
       setUpdatingEnquiryId(enquiryId);
       setActionNotification(null);
       const token = getStoredToken();
-      const res = await darbaarApi.enquiries.updateStatus(
+      const res = await ravoApi.enquiries.updateStatus(
         enquiryId,
         newStatus,
         token,
@@ -217,7 +217,7 @@ export default function AdminDashboardPage() {
     const token = getStoredToken();
     try {
       setSavingAssetEdit(true);
-      await darbaarApi.assets.update(
+      await ravoApi.assets.update(
         editingAssetId,
         {
           title: editAssetForm.title.trim(),
@@ -248,7 +248,7 @@ export default function AdminDashboardPage() {
       setLoadingUsers(true);
       const token = getStoredToken();
       if (token) {
-        const res = await darbaarApi.admin.getUsers(token);
+        const res = await ravoApi.admin.getUsers(token);
         if (res.success && Array.isArray(res.users)) {
           setUsersList(res.users);
         }
@@ -277,7 +277,7 @@ export default function AdminDashboardPage() {
       setUpdatingUserId(userId);
       setActionNotification(null);
       const token = getStoredToken();
-      const res = await darbaarApi.admin.updateUserPermissions(userId, { role, isKycVerified }, token);
+      const res = await ravoApi.admin.updateUserPermissions(userId, { role, isKycVerified }, token);
 
       if (res.success) {
         setActionNotification({

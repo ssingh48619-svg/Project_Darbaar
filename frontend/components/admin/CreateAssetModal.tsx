@@ -16,8 +16,8 @@ import {
   RefreshCw,
   LogOut,
 } from "lucide-react";
-import { darbaarApi, getStoredToken } from "@/lib/api";
-import { useDarbaar } from "@/features/context/DarbaarContext";
+import { ravoApi, getStoredToken } from "@/lib/api";
+import { useRavo } from "@/features/context/RavoContext";
 
 interface CreateAssetModalProps {
   isOpen: boolean;
@@ -26,7 +26,7 @@ interface CreateAssetModalProps {
 }
 
 export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAssetModalProps) {
-  const { formatAmount, currency } = useDarbaar();
+  const { formatAmount, currency } = useRavo();
 
   // Authorization State
   const [authChecking, setAuthChecking] = useState(true);
@@ -73,7 +73,7 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
         return;
       }
 
-      const res = await darbaarApi.auth.getMe(token);
+      const res = await ravoApi.auth.getMe(token);
       if (res.success && res.user) {
         const u = res.user;
         setCurrentUser(u);
@@ -119,7 +119,7 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
       setUploadingImage(true);
       setError("");
       const token = getStoredToken();
-      const res = await darbaarApi.media.uploadArtwork(file, token);
+      const res = await ravoApi.media.uploadArtwork(file, token);
       if (res.success && res.media?.url) {
         setImageUrl(res.media.url);
       }
@@ -199,7 +199,7 @@ export function CreateAssetModal({ isOpen, onClose, onAssetCreated }: CreateAsse
         },
       };
 
-      await darbaarApi.assets.create(payload, token);
+      await ravoApi.assets.create(payload, token);
       setSuccess(true);
       setTimeout(() => {
         setSuccess(false);

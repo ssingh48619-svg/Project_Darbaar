@@ -18,13 +18,13 @@ import {
   RotateCw,
   ArrowLeft,
 } from "lucide-react";
-import { darbaarApi } from "@/lib/api";
-import { useDarbaar } from "@/features/context/DarbaarContext";
-import { DarbaarCrest } from "@/components/DarbaarCrest";
+import { ravoApi } from "@/lib/api";
+import { useRavo } from "@/features/context/RavoContext";
+import { RavoCrest } from "@/components/RavoCrest";
 
 export default function RegisterPage() {
   const router = useRouter();
-  const { loginUser } = useDarbaar();
+  const { loginUser } = useRavo();
 
   // Form states
   const [fullName, setFullName] = useState("");
@@ -100,7 +100,7 @@ export default function RegisterPage() {
       const lastName = nameParts.slice(1).join(" ") || firstName;
       const targetEmail = email.trim().toLowerCase();
 
-      const res = await darbaarApi.auth.register({
+      const res = await ravoApi.auth.register({
         fullName: fullName.trim(),
         firstName,
         lastName,
@@ -156,7 +156,7 @@ export default function RegisterPage() {
 
     try {
       setLoading(true);
-      const res = await darbaarApi.auth.verifyOtp({
+      const res = await ravoApi.auth.verifyOtp({
         email: otpEmail,
         otp: cleanOtp,
       });
@@ -184,7 +184,7 @@ export default function RegisterPage() {
       setResending(true);
       setError("");
       setResendMessage("");
-      const res = await darbaarApi.auth.resendOtp({ email: otpEmail });
+      const res = await ravoApi.auth.resendOtp({ email: otpEmail });
       setResendMessage(res.message || "A new 6-digit verification passkey has been dispatched.");
       setResendCountdown(60);
     } catch (err: any) {
@@ -207,7 +207,7 @@ export default function RegisterPage() {
         <div className="text-center space-y-2">
           <Link href="/" className="inline-flex flex-col items-center group">
             <div className="relative p-0.5 rounded-sm bg-gradient-to-br from-[#C4AC79]/40 to-transparent mb-1.5 flex-shrink-0">
-              <DarbaarCrest className="w-12 h-12 shadow-md group-hover:scale-105 transition-transform" />
+              <RavoCrest className="w-12 h-12 shadow-md group-hover:scale-105 transition-transform" />
             </div>
             <span className="text-3xl font-serif tracking-[0.25em] text-[#111111] uppercase font-normal">
               RAVO

@@ -11,7 +11,7 @@ import mongoose from "mongoose";
 
 // Configure test environment BEFORE loading app & route-level rate limiters
 process.env.NODE_ENV = "test";
-process.env.JWT_SECRET = "test-suite-strong-jwt-secret-min-32-chars-2026-darbaar";
+process.env.JWT_SECRET = "test-suite-strong-jwt-secret-min-32-chars-2026-ravo";
 process.env.COOKIE_SECRET = "test-suite-strong-cookie-secret-2026";
 process.env.RATE_LIMIT_AUTH_MAX = "5";
 process.env.RATE_LIMIT_OTP_MAX = "5";
@@ -378,7 +378,7 @@ describe("RAVO Phase A Security & Data Integrity Suite", () => {
       process.env.NODE_ENV = "production";
       process.env.MONGODB_URI = "mongodb+srv://user:pass@cluster.example.net/db";
       process.env.COOKIE_SECRET = "valid-strong-cookie-secret-12345678";
-      process.env.JWT_SECRET = "darbaar_luxury_ultra_secure_jwt_secret_key_2026";
+      process.env.JWT_SECRET = "ravo_luxury_ultra_secure_jwt_secret_key_2026";
 
       assert.throws(() => validateProductionEnv(), /Security Startup Failure/i);
 

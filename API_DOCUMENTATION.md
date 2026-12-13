@@ -1,4 +1,4 @@
-# DARBAAR — REST API ARCHITECTURE & SPECIFICATION
+# RAVO — REST API ARCHITECTURE & SPECIFICATION
 
 **Brand Tagline:** Where Heritage Meets Rarity  
 **Architecture:** Node.js, Express.js, TypeScript, Mongoose, MongoDB Atlas  
@@ -12,7 +12,7 @@
 Creates a private client or dealer account with Argon2/bcrypt password hashing.
 - **Request Body:** `{ "fullName": "string", "email": "string", "password": "string", "role": "client" | "dealer" }`
 - **Response (201):** `{ "user": { "id": "...", "fullName": "...", "email": "...", "role": "..." } }`
-- **Cookie:** Sets HttpOnly `darbaar_session_token`.
+- **Cookie:** Sets HttpOnly `ravo_session_token`.
 
 ### `POST /api/auth/login`
 Authenticates principal credentials and issues secure session token.

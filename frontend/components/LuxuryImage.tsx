@@ -58,7 +58,7 @@ export function LuxuryImage({
       <Image
         src={src}
         alt={alt}
-        className={`${disableGrading ? "" : "darbaar-grade-img"} ${className}`}
+        className={`${disableGrading ? "" : "ravo-grade-img"} ${className}`}
         onError={() => setHasError(true)}
         onLoad={(e) => {
           scheduleScrollTriggerRefresh();

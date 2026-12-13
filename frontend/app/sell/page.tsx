@@ -9,12 +9,12 @@ export default function SellPage() {
   return (
     <div className="w-full bg-white min-h-screen">
       <section className="bg-[#263A31] text-white py-12 sm:py-20 lg:py-24 border-b border-[#1B2A23]">
-        <div className="darbaar-container">
+        <div className="ravo-container">
           <div className="max-w-3xl space-y-4">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#C4AC79] font-semibold block">
               Consignment &amp; Private Treaty
             </span>
-            <h1 className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif font-normal leading-tight darbaar-balance">
+            <h1 className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif font-normal leading-tight ravo-balance">
               Consign With RAVO
             </h1>
             <p className="text-sm sm:text-base text-[#EAE5DC]/80 font-light leading-relaxed max-w-[65ch]">
@@ -24,7 +24,7 @@ export default function SellPage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 darbaar-container space-y-12">
+      <section className="py-16 sm:py-20 ravo-container space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           <div className="min-w-0 p-6 bg-[#F7F5F0] border border-[#E5E5EA] space-y-3">
             <div className="flex items-center justify-between gap-2">

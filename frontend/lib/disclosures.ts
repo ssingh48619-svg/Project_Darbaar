@@ -109,7 +109,7 @@ const INSPECTOR_PLACEHOLDER_PATTERNS = [
   "unassigned",
   "pending",
   "tbd",
-  "darbaar curatorial directorate",
+  "ravo curatorial directorate",
   "ravo curatorial directorate",
 ];
 

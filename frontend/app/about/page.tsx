@@ -3,18 +3,18 @@
 import React from "react";
 import Link from "next/link";
 import { Sparkles, Shield, Compass, Landmark, ArrowRight, FileText } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
+import { useRavo } from "@/features/context/RavoContext";
 import { LuxuryImage } from "@/components/LuxuryImage";
 import { MagneticButton, Reveal } from "@/components/motion";
 
 export default function AboutPage() {
-  const { openInquiryModal } = useDarbaar();
+  const { openInquiryModal } = useRavo();
 
   return (
     <div className="w-full bg-white min-h-screen">
       {/* Editorial Header */}
       <section className="bg-[#F7F5F0] border-b border-[#E5E5EA] py-16 sm:py-24 lg:py-32">
-        <div className="darbaar-container space-y-4">
+        <div className="ravo-container space-y-4">
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.25em] text-[#8C7243] font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
@@ -31,7 +31,7 @@ export default function AboutPage() {
       </section>
 
       {/* Main Philosophy Section */}
-      <section className="py-16 sm:py-28 darbaar-container space-y-24">
+      <section className="py-16 sm:py-28 ravo-container space-y-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <Reveal direction="up" className="lg:col-span-6 min-w-0 space-y-6">
             <h2 className="text-3xl sm:text-4xl font-serif text-[#111111]">
@@ -109,7 +109,7 @@ export default function AboutPage() {
                 <button
                   type="button"
                   onClick={() => openInquiryModal()}
-                  className="darbaar-gold-sweep min-h-[44px] inline-flex items-center space-x-2 px-6 py-3 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
+                  className="ravo-gold-sweep min-h-[44px] inline-flex items-center space-x-2 px-6 py-3 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
                 >
                   <span>Speak With Our Desk</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#C4AC79]" />
@@ -117,7 +117,7 @@ export default function AboutPage() {
               </MagneticButton>
               <Link
                 href="/provenance"
-                className="darbaar-gold-sweep min-h-[44px] inline-flex items-center space-x-2 px-5 py-3 text-xs uppercase tracking-[0.18em] font-medium text-[#263A31] border border-[#E5E5EA] bg-white hover:border-[#A68A55] transition-colors"
+                className="ravo-gold-sweep min-h-[44px] inline-flex items-center space-x-2 px-5 py-3 text-xs uppercase tracking-[0.18em] font-medium text-[#263A31] border border-[#E5E5EA] bg-white hover:border-[#A68A55] transition-colors"
               >
                 <FileText className="w-3.5 h-3.5 text-[#8C7243]" />
                 <span>View Sample Dossier</span>

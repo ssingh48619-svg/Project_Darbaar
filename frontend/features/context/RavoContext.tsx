@@ -10,9 +10,9 @@ import {
 } from "@/lib/currency";
 import { CuratedAsset } from "@/lib/types";
 import { normalizeAssetRecord } from "@/lib/assetMapper";
-import { darbaarApi } from "@/lib/api";
+import { ravoApi } from "@/lib/api";
 
-interface DarbaarContextType {
+interface RavoContextType {
   currency: SupportedCurrency;
   setCurrency: (c: SupportedCurrency) => void;
   rates: Record<SupportedCurrency, number>;
@@ -55,9 +55,9 @@ interface DarbaarContextType {
   refreshCurrentUser: () => Promise<void>;
 }
 
-const DarbaarContext = createContext<DarbaarContextType | undefined>(undefined);
+const RavoContext = createContext<RavoContextType | undefined>(undefined);
 
-export function DarbaarProvider({ children }: { children: React.ReactNode }) {
+export function RavoProvider({ children }: { children: React.ReactNode }) {
   const [currency, setCurrencyState] = useState<SupportedCurrency>("INR");
   const [rates, setRates] = useState<Record<SupportedCurrency, number>>(DEFAULT_RATES);
   const [ratesLastUpdated, setRatesLastUpdated] = useState<string>("Nov 2026 Live Interbank");
@@ -67,7 +67,7 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       if (typeof window !== "undefined") {
-        const saved = (localStorage.getItem("ravo_currency") || localStorage.getItem("darbaar_currency")) as SupportedCurrency;
+        const saved = (localStorage.getItem("ravo_currency")) as SupportedCurrency;
         if (saved && CURRENCIES[saved]) {
           setCurrencyState(saved);
         } else {
@@ -100,27 +100,25 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
   const refreshCurrentUser = async () => {
     try {
       if (typeof window === "undefined") return;
-      const token = localStorage.getItem("ravo_token") || localStorage.getItem("darbaar_token");
+      const token = localStorage.getItem("ravo_token");
       if (!token) {
         setCurrentUser(null);
         setLoadingAuth(false);
         return;
       }
-      const cached = localStorage.getItem("ravo_user") || localStorage.getItem("darbaar_user");
+      const cached = localStorage.getItem("ravo_user");
       if (cached) {
         try {
           setCurrentUser(JSON.parse(cached));
         } catch {}
       }
-      const res = await darbaarApi.auth.getMe(token);
+      const res = await ravoApi.auth.getMe(token);
       if (res.success && res.user) {
         setCurrentUser(res.user);
         localStorage.setItem("ravo_user", JSON.stringify(res.user));
       } else {
         localStorage.removeItem("ravo_token");
         localStorage.removeItem("ravo_user");
-        localStorage.removeItem("darbaar_token");
-        localStorage.removeItem("darbaar_user");
         setCurrentUser(null);
       }
     } catch {
@@ -140,13 +138,11 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
 
   const logoutUser = () => {
     try {
-      darbaarApi.auth.logout().catch(() => {});
+      ravoApi.auth.logout().catch(() => {});
     } catch {}
     if (typeof window !== "undefined") {
       localStorage.removeItem("ravo_token");
       localStorage.removeItem("ravo_user");
-      localStorage.removeItem("darbaar_token");
-      localStorage.removeItem("darbaar_user");
     }
     setCurrentUser(null);
   };
@@ -163,13 +159,13 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
   const refreshCollection = async () => {
     try {
       if (typeof window === "undefined") return;
-      const token = localStorage.getItem("ravo_token") || localStorage.getItem("darbaar_token");
+      const token = localStorage.getItem("ravo_token");
       if (!token) {
         setSavedAssetIds([]);
         return;
       }
       setLoadingCollection(true);
-      const res = await darbaarApi.collection.getMy(token);
+      const res = await ravoApi.collection.getMy(token);
       if (res.success && res.collection && Array.isArray(res.collection.assetIds)) {
         const ids = res.collection.assetIds.map((entry: any) =>
           typeof entry === "string" ? entry : String(entry._id || entry.id || "")
@@ -194,7 +190,7 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
       };
     }
 
-    const token = typeof window !== "undefined" ? (localStorage.getItem("ravo_token") || localStorage.getItem("darbaar_token")) : null;
+    const token = typeof window !== "undefined" ? (localStorage.getItem("ravo_token")) : null;
     if (!token) {
       return {
         ok: false,
@@ -207,8 +203,8 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
     const currentlySaved = savedAssetIds.includes(asset.id);
     try {
       const res = currentlySaved
-        ? await darbaarApi.collection.remove(asset.id, token)
-        : await darbaarApi.collection.add({ assetId: asset.id }, token);
+        ? await ravoApi.collection.remove(asset.id, token)
+        : await ravoApi.collection.add({ assetId: asset.id }, token);
 
       if (res.success && res.collection && Array.isArray(res.collection.assetIds)) {
         const ids = res.collection.assetIds.map((entry: any) =>
@@ -234,7 +230,7 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
   const refreshAssets = async () => {
     try {
       setLoadingAssets(true);
-      const res = await darbaarApi.assets.list({ limit: 12 });
+      const res = await ravoApi.assets.list({ limit: 12 });
       if (res.success && Array.isArray(res.assets) && res.assets.length > 0) {
         setAssets(res.assets.map(normalizeAssetRecord));
       } else {
@@ -262,7 +258,7 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
   // Sync theme with localStorage & document element on mount
   useEffect(() => {
     try {
-      const savedTheme = (localStorage.getItem("ravo_theme") || localStorage.getItem("darbaar_theme")) as "light" | "dark" | null;
+      const savedTheme = (localStorage.getItem("ravo_theme")) as "light" | "dark" | null;
       if (savedTheme === "dark") {
         setTheme("dark");
         document.documentElement.classList.add("dark");
@@ -361,7 +357,7 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
   const closeSearch = () => setSearchOpen(false);
 
   return (
-    <DarbaarContext.Provider
+    <RavoContext.Provider
       value={{
         currency,
         setCurrency,
@@ -397,14 +393,14 @@ export function DarbaarProvider({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
-    </DarbaarContext.Provider>
+    </RavoContext.Provider>
   );
 }
 
-export function useDarbaar() {
-  const ctx = useContext(DarbaarContext);
+export function useRavo() {
+  const ctx = useContext(RavoContext);
   if (!ctx) {
-    throw new Error("useDarbaar must be used within a DarbaarProvider");
+    throw new Error("useRavo must be used within a RavoProvider");
   }
   return ctx;
 }

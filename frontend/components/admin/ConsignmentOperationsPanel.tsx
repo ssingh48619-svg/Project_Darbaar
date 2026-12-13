@@ -13,7 +13,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { darbaarApi, getStoredToken } from "@/lib/api";
+import { ravoApi, getStoredToken } from "@/lib/api";
 
 interface Props {
   userRole: string;
@@ -103,7 +103,7 @@ export function ConsignmentOperationsPanel({ userRole, onDataChanged }: Props) {
       setLoading(true);
       setError("");
       const [conRes, valRes, docRes] = await Promise.all([
-        darbaarApi.consignments.listAdmin(
+        ravoApi.consignments.listAdmin(
           {
             status: statusFilter,
             category: categoryFilter,
@@ -113,8 +113,8 @@ export function ConsignmentOperationsPanel({ userRole, onDataChanged }: Props) {
           },
           token
         ),
-        darbaarApi.valuations.listAdmin({ page: 1, limit: 30 }, token),
-        darbaarApi.documents.listAdmin({}, token),
+        ravoApi.valuations.listAdmin({ page: 1, limit: 30 }, token),
+        ravoApi.documents.listAdmin({}, token),
       ]);
 
       setConsignments(Array.isArray(conRes?.consignments) ? conRes.consignments : []);
@@ -183,7 +183,7 @@ export function ConsignmentOperationsPanel({ userRole, onDataChanged }: Props) {
     try {
       setBusyAction(true);
       setNotice(null);
-      const res = await darbaarApi.consignments.transitionStatus(
+      const res = await ravoApi.consignments.transitionStatus(
         selectedConsignment._id,
         {
           status: transitionTarget,
@@ -217,7 +217,7 @@ export function ConsignmentOperationsPanel({ userRole, onDataChanged }: Props) {
     try {
       setBusyAction(true);
       setNotice(null);
-      const res = await darbaarApi.consignments.requestDocumentation(
+      const res = await ravoApi.consignments.requestDocumentation(
         selectedConsignment._id,
         { message: docReqMessage.trim(), moveToDocumentationRequired: true },
         token
@@ -253,7 +253,7 @@ export function ConsignmentOperationsPanel({ userRole, onDataChanged }: Props) {
       setBusyAction(true);
       setNotice(null);
       if (selectedValuation?._id) {
-        const res = await darbaarApi.valuations.update(
+        const res = await ravoApi.valuations.update(
           selectedValuation._id,
           {
             min,
@@ -268,7 +268,7 @@ export function ConsignmentOperationsPanel({ userRole, onDataChanged }: Props) {
         );
         setNotice({ type: "success", message: res.message || "Valuation proposal revised." });
       } else {
-        const res = await darbaarApi.valuations.create(
+        const res = await ravoApi.valuations.create(
           {
             consignmentId: selectedConsignment._id,
             min,
@@ -300,7 +300,7 @@ export function ConsignmentOperationsPanel({ userRole, onDataChanged }: Props) {
   const handleOpenAuthorizedDoc = async (docId: string) => {
     const token = getStoredToken();
     try {
-      const res = await darbaarApi.documents.getAccessUrl(docId, token);
+      const res = await ravoApi.documents.getAccessUrl(docId, token);
       if (res.accessUrl) {
         window.open(res.accessUrl, "_blank", "noopener,noreferrer");
       }
@@ -317,7 +317,7 @@ export function ConsignmentOperationsPanel({ userRole, onDataChanged }: Props) {
     try {
       setBusyAction(true);
       setNotice(null);
-      await darbaarApi.documents.upload(
+      await ravoApi.documents.upload(
         file,
         { documentType: staffDocType, consignmentId: selectedConsignment._id },
         token

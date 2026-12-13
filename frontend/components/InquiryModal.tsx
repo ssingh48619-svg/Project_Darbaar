@@ -10,8 +10,8 @@ import {
   ArrowLeft,
   Sparkles,
 } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
-import { darbaarApi } from "@/lib/api";
+import { useRavo } from "@/features/context/RavoContext";
+import { ravoApi } from "@/lib/api";
 import { PLANNED_EXPANSION_CITIES, ESCROW_SETTLEMENT_DISCLOSURE } from "@/lib/disclosures";
 
 const INTEREST_OPTIONS = [
@@ -36,7 +36,7 @@ const ENGAGEMENT_OPTIONS = [
 ];
 
 export function InquiryModal() {
-  const { inquiryOpen, inquiryAsset, closeInquiryModal } = useDarbaar();
+  const { inquiryOpen, inquiryAsset, closeInquiryModal } = useRavo();
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [department, setDepartment] = useState<string>(inquiryAsset?.category || "fine-art");
@@ -76,7 +76,7 @@ export function InquiryModal() {
     }`;
 
     try {
-      const res = await darbaarApi.enquiries.create({
+      const res = await ravoApi.enquiries.create({
         assetId: inquiryAsset?.id,
         assetTitle: inquiryAsset?.title || `Private ${inquiryType} — ${activeDept}`,
         department: activeDept as "fine-art" | "timepieces" | "collectibles" | "advisory",

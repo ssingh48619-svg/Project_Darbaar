@@ -3,7 +3,7 @@
 import React, { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { DARBAAR_EASE, ensureGsapPlugins, useReducedMotion } from "@/lib/motion";
+import { RAVO_EASE, ensureGsapPlugins, useReducedMotion } from "@/lib/motion";
 
 // Tweakable MagneticButton constants (Desktop hover-capable pointer >= 768px only)
 const MAX_PULL_PX = 6;
@@ -47,7 +47,7 @@ export function MagneticButton({
             x: clampedX,
             y: clampedY,
             duration: 0.42,
-            ease: DARBAAR_EASE,
+            ease: RAVO_EASE,
             overwrite: "auto",
           });
         };
@@ -57,7 +57,7 @@ export function MagneticButton({
             x: 0,
             y: 0,
             duration: RETURN_DURATION,
-            ease: DARBAAR_EASE,
+            ease: RAVO_EASE,
             overwrite: "auto",
           });
         };

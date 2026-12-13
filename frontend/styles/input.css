@@ -85,13 +85,13 @@ body {
 }
 
 /* Standard container & long heading wrapping */
-.darbaar-container {
+.ravo-container {
   max-width: 1280px;
   margin-inline: auto;
   padding-inline: clamp(16px, 5vw, 64px);
 }
 
-.darbaar-balance {
+.ravo-balance {
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
@@ -129,7 +129,7 @@ body {
 }
 
 /* Unified green/warm museum film color grade across editorial images */
-.darbaar-grade-img {
+.ravo-grade-img {
   filter: saturate(0.86) contrast(1.04) sepia(0.11);
 }
 
@@ -316,18 +316,18 @@ html.lenis.lenis-smooth {
 }
 
 /* Lightweight static 64x64 PNG noise grain overlay */
-.darbaar-film-grain {
+.ravo-film-grain {
   background-image: url("/images/grain.png");
   background-repeat: repeat;
   background-size: 64px 64px;
 }
 
 /* Slow Gold Underline Sweep on Hover (desktop hover-capable only) */
-.darbaar-gold-sweep {
+.ravo-gold-sweep {
   position: relative;
 }
 
-.darbaar-gold-sweep::after {
+.ravo-gold-sweep::after {
   content: "";
   position: absolute;
   left: 0;
@@ -341,32 +341,32 @@ html.lenis.lenis-smooth {
   pointer-events: none;
 }
 
-.darbaar-hairline-edge-x {
+.ravo-hairline-edge-x {
   transform: scaleX(0);
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.darbaar-hairline-edge-y {
+.ravo-hairline-edge-y {
   transform: scaleY(0);
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Tactile Vertical Text Roll for Primary CTAs (hover-capable desktop only) */
-.darbaar-text-roll {
+.ravo-text-roll {
   position: relative;
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
 }
 
-.darbaar-text-roll > span {
+.ravo-text-roll > span {
   display: inline-block;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
 @media (hover: hover) {
-  .darbaar-text-roll::after {
+  .ravo-text-roll::after {
     content: attr(data-roll);
     position: absolute;
     left: 0;
@@ -376,41 +376,41 @@ html.lenis.lenis-smooth {
     pointer-events: none;
   }
 
-  .group:hover .darbaar-text-roll > span,
-  button:hover .darbaar-text-roll > span,
-  a:hover .darbaar-text-roll > span,
-  .group:hover .darbaar-text-roll::after,
-  button:hover .darbaar-text-roll::after,
-  a:hover .darbaar-text-roll::after {
+  .group:hover .ravo-text-roll > span,
+  button:hover .ravo-text-roll > span,
+  a:hover .ravo-text-roll > span,
+  .group:hover .ravo-text-roll::after,
+  button:hover .ravo-text-roll::after,
+  a:hover .ravo-text-roll::after {
     transform: translateY(-100%);
   }
 
-  .darbaar-gold-sweep:hover::after,
-  .darbaar-gold-sweep:focus-visible::after {
+  .ravo-gold-sweep:hover::after,
+  .ravo-gold-sweep:focus-visible::after {
     transform: scaleX(1);
   }
 
-  .group:hover .darbaar-hairline-edge-x {
+  .group:hover .ravo-hairline-edge-x {
     transform: scaleX(1);
   }
 
-  .group:hover .darbaar-hairline-edge-y {
+  .group:hover .ravo-hairline-edge-y {
     transform: scaleY(1);
   }
 }
 
 /* Outlined Numeral Base for Advisory Section */
-.darbaar-numeral-outline {
+.ravo-numeral-outline {
   color: transparent;
   -webkit-text-stroke: 1px rgba(166, 138, 85, 0.6);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .darbaar-gold-sweep::after,
-  .darbaar-hairline-edge-x,
-  .darbaar-hairline-edge-y,
-  .darbaar-text-roll > span,
-  .darbaar-text-roll::after {
+  .ravo-gold-sweep::after,
+  .ravo-hairline-edge-x,
+  .ravo-hairline-edge-y,
+  .ravo-text-roll > span,
+  .ravo-text-roll::after {
     transition-duration: 0.01ms !important;
   }
 }

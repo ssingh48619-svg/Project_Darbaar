@@ -1,9 +1,9 @@
-# DARBAAR
+# RAVO
 
 > **Where Heritage Meets Rarity**  
 > *A Global House of Fine Art, Rare Timepieces and Collectible Assets.*
 
-DARBAAR is an ultra-premium global luxury marketplace and private advisory platform inspired by India's royal courts, Maharajas, historic palaces, and the curatorial sophistication of international auction houses (Sotheby's, Christie's, Phillips).
+RAVO is an ultra-premium global luxury marketplace and private advisory platform inspired by India's royal courts, Maharajas, historic palaces, and the curatorial sophistication of international auction houses (Sotheby's, Christie's, Phillips).
 
 ---
 
@@ -35,7 +35,7 @@ DARBAAR is an ultra-premium global luxury marketplace and private advisory platf
 ## Repository Structure
 
 ```
-DARBAAR/
+RAVO/
 ├── frontend/
 │   ├── app/
 │   │   ├── layout.tsx             # Root layout with fonts, metadata & providers
@@ -49,7 +49,7 @@ DARBAAR/
 │   │   ├── advisory/              # Advisory Services & Stewardship
 │   │   ├── provenance/            # Provenance & Authentication standards
 │   │   ├── sell/                  # Consignment & Valuations
-│   │   ├── about/                 # About DARBAAR & Heritage Philosophy
+│   │   ├── about/                 # About RAVO & Heritage Philosophy
 │   │   ├── contact/               # Private Appointments & Salons
 │   │   ├── privacy/               # Client Privacy & Discretion Policy
 │   │   ├── terms/                 # Terms of Private Treaty
@@ -69,7 +69,7 @@ DARBAAR/
 │   │       ├── PrivateSales.tsx
 │   │       └── TrustIntegrity.tsx
 │   ├── features/context/
-│   │   └── DarbaarContext.tsx     # Currency exchange & modal controller
+│   │   └── RavoContext.tsx     # Currency exchange & modal controller
 │   ├── lib/
 │   │   ├── currency.ts            # Dynamic multi-currency engine (USD, GBP, EUR, CHF, AED, INR, SGD, HKD)
 │   │   ├── data.ts                # Curated demonstration assets & scorecards
@@ -128,10 +128,10 @@ npm run dev
 
 ## Phase 1 Implementation Highlights
 
-1. **Brand System Established:** Strict usage of DARBAAR throughout, royal Indian heritage motifs blended with understated Swiss and British auction house minimalism.
+1. **Brand System Established:** Strict usage of RAVO throughout, royal Indian heritage motifs blended with understated Swiss and British auction house minimalism.
 2. **Dynamic Multi-Currency Engine:** Live rates for USD, GBP, EUR, CHF, AED, INR, SGD, and HKD with locale-aware currency formatting.
 3. **Interactive Specimen Inspection Modal:** Physical condition scorecards (case, dial, movement, originality ratings), archival documentation timelines, independent specialist laboratory references.
 4. **Confidential Advisory System:** Private inquiry intake modal with target salon corridor preferences (Geneva, London, New York, Singapore, Mumbai, Dubai).
 5. **Real-time Catalogue Search:** Search modal with instant filtering across artists, periods, references, and categories.
-6. **Regulatory Transparency:** Demonstration markers on sample records, distinct service boundaries between direct DARBAAR advisory and third-party laboratory verification.
+6. **Regulatory Transparency:** Demonstration markers on sample records, distinct service boundaries between direct RAVO advisory and third-party laboratory verification.
 

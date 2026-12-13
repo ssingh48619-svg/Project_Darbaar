@@ -16,7 +16,7 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
 });
-import { DarbaarProvider } from "@/features/context/DarbaarContext";
+import { RavoProvider } from "@/features/context/RavoContext";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SpecimenModal } from "@/components/SpecimenModal";
@@ -172,7 +172,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                if (localStorage.getItem('ravo_theme') === 'dark' || localStorage.getItem('darbaar_theme') === 'dark') {
+                if (localStorage.getItem('ravo_theme') === 'dark') {
                   document.documentElement.classList.add('dark');
                 }
               } catch (e) {}
@@ -184,7 +184,7 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <DarbaarProvider>
+        <RavoProvider>
           <Preloader />
           <SmoothScroll />
           <ScrollProgress />
@@ -199,7 +199,7 @@ export default function RootLayout({
           <SpecimenModal />
           <InquiryModal />
           <SearchModal />
-        </DarbaarProvider>
+        </RavoProvider>
       </body>
     </html>
   );

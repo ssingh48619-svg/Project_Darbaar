@@ -4,9 +4,9 @@ import React, { useMemo, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Lock, FileSearch, Handshake, Scale, ArrowRight } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
+import { useRavo } from "@/features/context/RavoContext";
 import { MagneticButton, Reveal, SplitLines } from "@/components/motion";
-import { DARBAAR_EASE, ensureGsapPlugins, useReducedMotion } from "@/lib/motion";
+import { RAVO_EASE, ensureGsapPlugins, useReducedMotion } from "@/lib/motion";
 import { ESCROW_SETTLEMENT_DISCLOSURE } from "@/lib/disclosures";
 
 // Tweakable Private Treaty Banner Motion Constants
@@ -18,7 +18,7 @@ const TREATY_PARAGRAPH =
   "The world's most extraordinary objects seldom cross public auction podiums. RAVO provides discreet brokerage, private treaty mediation, and bespoke acquisition advisory for high-net-worth patrons, family offices, and institutions.";
 
 export function PrivateSales() {
-  const { openInquiryModal } = useDarbaar();
+  const { openInquiryModal } = useRavo();
   const sectionRef = useRef<HTMLElement>(null);
   const darkShiftRef = useRef<HTMLDivElement>(null);
   const paragraphRef = useRef<HTMLParagraphElement>(null);
@@ -96,7 +96,7 @@ export function PrivateSales() {
             opacity: 1,
             y: 0,
             duration: 0.95,
-            ease: DARBAAR_EASE,
+            ease: RAVO_EASE,
             clearProps: "transform",
           });
         };
@@ -153,7 +153,7 @@ export function PrivateSales() {
         style={{ opacity: 0 }}
       />
 
-      <div className="relative z-10 darbaar-container">
+      <div className="relative z-10 ravo-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
           {/* Left Column: Editorial Headline & Overview */}
           <div className="lg:col-span-5 min-w-0 space-y-5 sm:space-y-6">
@@ -197,9 +197,9 @@ export function PrivateSales() {
                 <button
                   type="button"
                   onClick={() => openInquiryModal()}
-                  className="darbaar-gold-sweep w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center space-x-3 px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.2em] sm:tracking-[0.22em] font-medium text-[#111111] bg-[#F7F5F0] hover:bg-white border border-[#A68A55]/60 transition-colors duration-500 shadow-md"
+                  className="ravo-gold-sweep w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center space-x-3 px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.2em] sm:tracking-[0.22em] font-medium text-[#111111] bg-[#F7F5F0] hover:bg-white border border-[#A68A55]/60 transition-colors duration-500 shadow-md"
                 >
-                  <span className="darbaar-text-roll" data-roll="Initiate Private Mandate">
+                  <span className="ravo-text-roll" data-roll="Initiate Private Mandate">
                     <span>Initiate Private Mandate</span>
                   </span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#263A31]" />

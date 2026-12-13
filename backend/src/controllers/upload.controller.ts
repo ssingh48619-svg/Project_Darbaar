@@ -22,7 +22,7 @@ export async function uploadArtwork(req: AuthenticatedRequest, res: Response): P
       return;
     }
 
-    const result = await uploadArtworkBuffer(req.file.buffer, "darbaar/artworks");
+    const result = await uploadArtworkBuffer(req.file.buffer, "ravo/artworks");
 
     res.status(201).json({
       success: true,

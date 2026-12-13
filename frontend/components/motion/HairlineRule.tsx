@@ -4,8 +4,8 @@ import React, { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import {
-  DARBAAR_EASE,
-  DARBAAR_REDUCED_DURATION,
+  RAVO_EASE,
+  RAVO_REDUCED_DURATION,
   ensureGsapPlugins,
   useReducedMotion,
 } from "@/lib/motion";
@@ -36,8 +36,8 @@ export function HairlineRule({
           { opacity: 0 },
           {
             opacity: 1,
-            duration: DARBAAR_REDUCED_DURATION,
-            ease: DARBAAR_EASE,
+            duration: RAVO_REDUCED_DURATION,
+            ease: RAVO_EASE,
             scrollTrigger: { trigger: el, start, once: true },
           }
         );
@@ -51,7 +51,7 @@ export function HairlineRule({
           scaleX: 1,
           transformOrigin: "left center",
           duration: HAIRLINE_DURATION,
-          ease: DARBAAR_EASE,
+          ease: RAVO_EASE,
           scrollTrigger: {
             trigger: el,
             start,

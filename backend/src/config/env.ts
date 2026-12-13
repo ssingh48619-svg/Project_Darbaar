@@ -1,8 +1,8 @@
 import crypto from "crypto";
 
 const WEAK_SECRET_LITERALS = new Set([
-  "darbaar-secret",
-  "darbaar_luxury_ultra_secure_jwt_secret_key_2026",
+  "ravo-secret",
+  "ravo_luxury_ultra_secure_jwt_secret_key_2026",
   "your_locally_generated_64_byte_crypto_hex_secret",
   "your_locally_generated_cookie_salt_secret",
   "secret",

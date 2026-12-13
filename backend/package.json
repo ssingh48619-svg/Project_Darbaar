@@ -1,7 +1,7 @@
 {
-  "name": "darbaar-backend",
+  "name": "ravo-backend",
   "version": "1.0.0",
-  "description": "DARBAAR Luxury House & Advisory Platform Backend API",
+  "description": "RAVO Luxury House & Advisory Platform Backend API",
   "main": "dist/server.js",
   "scripts": {
     "build": "tsc",

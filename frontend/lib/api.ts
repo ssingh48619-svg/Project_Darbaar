@@ -50,10 +50,10 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
 
 export function getStoredToken(): string {
   if (typeof window === "undefined") return "";
-  return localStorage.getItem("ravo_token") || localStorage.getItem("darbaar_token") || "";
+  return localStorage.getItem("ravo_token") || "";
 }
 
-export const darbaarApi = {
+export const ravoApi = {
   // Authentication
   auth: {
     login: (credentials: { email: string; password: string }) =>

@@ -1,5 +1,5 @@
 /**
- * DARBAAR — Direct Database Asset Inscriber
+ * RAVO — Direct Database Asset Inscriber
  * 
  * Usage:
  *   cd backend
@@ -12,7 +12,7 @@ require("dotenv").config({ path: path.join(__dirname, "../.env") });
 
 const MONGODB_URI = process.env.MONGODB_URI;
 if (!MONGODB_URI) {
-  console.error("[DARBAAR] Error: MONGODB_URI environment variable is required in backend/.env");
+  console.error("[RAVO] Error: MONGODB_URI environment variable is required in backend/.env");
   process.exit(1);
 }
 
@@ -25,7 +25,7 @@ const newProduct = {
   year: "Circa 1750",
   category: "collectibles", // Options: "fine-art", "timepieces", "collectibles", "private-sales"
   categoryLabel: "Palace Toshakhana & Antiquities",
-  referenceNumber: "DARBAAR-KHA-1750",
+  referenceNumber: "RAVO-KHA-1750",
   dimensionsOrSpecs: "92cm Crucible Wootz Damascus Steel, 24k Gold Koftgari Basket Hilt",
   conditionSummary: "Pristine museum preservation, razor-sharp geometric blade with original jauhar pattern",
   provenanceSummary: "Preserved in private sovereign trust; documented in royal armory inventory register.",
@@ -42,7 +42,7 @@ const newProduct = {
   summary:
     "An exceptional sovereign court khanda forged from high-carbon crucible wootz steel. Adorned with 24-carat gold koftgari floral calligraphy along the reinforced spine and broad basket guard.",
   historicalContext:
-    "Carried during ceremonial Darbaar assemblies under the reign of the Maharanas of Udaipur. Authenticated through non-invasive metallurgical analysis and court seal translation.",
+    "Carried during ceremonial Ravo assemblies under the reign of the Maharanas of Udaipur. Authenticated through non-invasive metallurgical analysis and court seal translation.",
   specimenDetails: {
     conditionScorecard: {
       overallGrade: "Grade I — Imperial Standard",
@@ -51,7 +51,7 @@ const newProduct = {
       dialOrSurface: "Authentic crystalline jauhar water pattern",
       movementOrStructure: "Crucible steel metallurgical integrity verified",
       originalityRating: "100% Period Authentic",
-      inspectionLocation: "DARBAAR Mumbai Vault Suite",
+      inspectionLocation: "RAVO Mumbai Vault Suite",
     },
     provenanceTimeline: [
       {
@@ -62,9 +62,9 @@ const newProduct = {
         isVerified: true,
       },
     ],
-    independentInspector: "DARBAAR Curatorial Directorate",
+    independentInspector: "RAVO Curatorial Directorate",
     inspectionDate: "Current Season",
-    dossierReference: "DARBAAR-REF-KHA-1750",
+    dossierReference: "RAVO-REF-KHA-1750",
     availableReports: ["Archival Metallurgical Dossier"],
   },
 };

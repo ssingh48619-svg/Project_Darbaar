@@ -19,9 +19,9 @@ import {
   Sparkles,
   ChevronDown,
 } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
+import { useRavo } from "@/features/context/RavoContext";
 import { LuxuryImage } from "@/components/LuxuryImage";
-import { darbaarApi, getStoredToken } from "@/lib/api";
+import { ravoApi, getStoredToken } from "@/lib/api";
 import { resolveVerificationDisplay } from "@/lib/disclosures";
 
 type DashboardTab =
@@ -51,7 +51,7 @@ export default function ClientDashboardPage() {
     refreshCurrentUser,
     refreshCollection,
     currency,
-  } = useDarbaar();
+  } = useRavo();
 
   const [activeTab, setActiveTab] = useState<DashboardTab>("overview");
   const [loadingData, setLoadingData] = useState(true);
@@ -111,11 +111,11 @@ export default function ClientDashboardPage() {
       setLoadingData(true);
       setLoadError("");
       const [colRes, enqRes, conRes, valRes, docRes] = await Promise.all([
-        darbaarApi.collection.getMy(token),
-        darbaarApi.enquiries.getMy(token),
-        darbaarApi.consignments.getMy({ limit: 50 }, token),
-        darbaarApi.valuations.getMy(token),
-        darbaarApi.documents.getMy(token),
+        ravoApi.collection.getMy(token),
+        ravoApi.enquiries.getMy(token),
+        ravoApi.consignments.getMy({ limit: 50 }, token),
+        ravoApi.valuations.getMy(token),
+        ravoApi.documents.getMy(token),
       ]);
 
       const rawSaved = Array.isArray(colRes?.collection?.assetIds)
@@ -167,7 +167,7 @@ export default function ClientDashboardPage() {
     try {
       setBusyId(assetId);
       setNotice(null);
-      await darbaarApi.collection.remove(assetId, token);
+      await ravoApi.collection.remove(assetId, token);
       await Promise.all([loadDashboardData(), refreshCollection()]);
       setNotice({ type: "success", message: "Asset removed from your saved collection." });
     } catch (err: any) {
@@ -183,7 +183,7 @@ export default function ClientDashboardPage() {
     try {
       setBusyId(consignmentId);
       setNotice(null);
-      const res = await darbaarApi.consignments.submitDraft(consignmentId, token);
+      const res = await ravoApi.consignments.submitDraft(consignmentId, token);
       await loadDashboardData();
       setNotice({
         type: "success",
@@ -202,7 +202,7 @@ export default function ClientDashboardPage() {
     try {
       setBusyId(consignmentId);
       setNotice(null);
-      await darbaarApi.consignments.transitionStatus(
+      await ravoApi.consignments.transitionStatus(
         consignmentId,
         {
           status: "Under Review",
@@ -225,7 +225,7 @@ export default function ClientDashboardPage() {
     try {
       setBusyId(consignmentId);
       setNotice(null);
-      await darbaarApi.consignments.transitionStatus(
+      await ravoApi.consignments.transitionStatus(
         consignmentId,
         {
           status: "Withdrawn",
@@ -256,7 +256,7 @@ export default function ClientDashboardPage() {
     try {
       setBusyId(consignmentId);
       setNotice(null);
-      await darbaarApi.documents.upload(
+      await ravoApi.documents.upload(
         file,
         { documentType: "provenance", consignmentId },
         token
@@ -282,7 +282,7 @@ export default function ClientDashboardPage() {
     try {
       setBusyId(valuationId);
       setNotice(null);
-      const res = await darbaarApi.valuations.respond(
+      const res = await ravoApi.valuations.respond(
         valuationId,
         {
           decision,
@@ -308,7 +308,7 @@ export default function ClientDashboardPage() {
     try {
       setBusyId(docId);
       setNotice(null);
-      const res = await darbaarApi.documents.getAccessUrl(docId, token);
+      const res = await ravoApi.documents.getAccessUrl(docId, token);
       if (res.accessUrl) {
         window.open(res.accessUrl, "_blank", "noopener,noreferrer");
       }
@@ -325,7 +325,7 @@ export default function ClientDashboardPage() {
     try {
       setBusyId(docId);
       setNotice(null);
-      await darbaarApi.documents.remove(docId, token);
+      await ravoApi.documents.remove(docId, token);
       await loadDashboardData();
       setNotice({ type: "success", message: "Private document deleted." });
     } catch (err: any) {
@@ -342,7 +342,7 @@ export default function ClientDashboardPage() {
     try {
       setSavingProfile(true);
       setNotice(null);
-      await darbaarApi.auth.updateMe(
+      await ravoApi.auth.updateMe(
         {
           fullName: profileFullName.trim(),
           phone: profilePhone.trim(),
@@ -416,7 +416,7 @@ export default function ClientDashboardPage() {
     <div className="w-full bg-[#F7F5F0] min-h-screen pb-24">
       {/* Top Client Profile Header Bar */}
       <div className="bg-[#263A31] text-white border-b border-[#1B2A23] py-8 sm:py-10">
-        <div className="darbaar-container flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div className="ravo-container flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="space-y-1">
             <div className="flex items-center space-x-2 text-[10px] uppercase tracking-[0.2em] text-[#C4AC79]">
               <Shield className="w-3.5 h-3.5 flex-shrink-0" />
@@ -453,7 +453,7 @@ export default function ClientDashboardPage() {
 
       {/* Navigation Tabs */}
       <div className="bg-white border-b border-[#E5E5EA]">
-        <div className="darbaar-container flex flex-wrap items-center gap-x-5 sm:gap-x-7 gap-y-1 text-[11px] uppercase tracking-[0.14em]">
+        <div className="ravo-container flex flex-wrap items-center gap-x-5 sm:gap-x-7 gap-y-1 text-[11px] uppercase tracking-[0.14em]">
           {[
             { id: "overview", label: "Overview" },
             { id: "collection", label: `My Collection (${collectionData.assets.length})` },
@@ -478,7 +478,7 @@ export default function ClientDashboardPage() {
         </div>
       </div>
 
-      <div className="darbaar-container pt-8 space-y-6">
+      <div className="ravo-container pt-8 space-y-6">
         {notice && (
           <div
             role="status"

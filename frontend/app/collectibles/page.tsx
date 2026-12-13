@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { ShieldCheck, Gem, Sparkles, ArrowRight, CheckCircle2 } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
+import { useRavo } from "@/features/context/RavoContext";
 import { LuxuryImage } from "@/components/LuxuryImage";
 import { CURRENCIES } from "@/lib/currency";
 import {
@@ -15,7 +15,7 @@ import {
 } from "@/components/motion";
 
 export default function CollectiblesPage() {
-  const { assets, formatRange, currency, openSpecimenModal, openInquiryModal } = useDarbaar();
+  const { assets, formatRange, currency, openSpecimenModal, openInquiryModal } = useRavo();
 
   const departmentAssets = assets.filter((a) => a.category === "collectibles");
 
@@ -53,7 +53,7 @@ export default function CollectiblesPage() {
     <div className="w-full bg-[#FFFFFF] min-h-screen">
       {/* Department Hero */}
       <section className="bg-[#263A31] text-white py-12 sm:py-20 lg:py-24 border-b border-[#1B2A23]">
-        <div className="darbaar-container">
+        <div className="ravo-container">
           <div className="max-w-4xl space-y-4">
             <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[#C4AC79] font-semibold">
               <Gem className="w-3.5 h-3.5 flex-shrink-0" />
@@ -63,7 +63,7 @@ export default function CollectiblesPage() {
               as="h1"
               triggerOnScroll={false}
               lines={[{ text: "Antique & Heritage Collectibles" }]}
-              className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif font-normal leading-tight darbaar-balance"
+              className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif font-normal leading-tight ravo-balance"
             />
             <p className="text-sm sm:text-base text-[#EAE5DC]/80 font-light leading-relaxed max-w-[65ch]">
               Curated preservation of India&apos;s royal court treasures. We advise patrons, family trusts, and institutions on the acquisition, provenance reconstruction, and conservation of imperial arms, royal jewelry, and palace regalia.
@@ -73,7 +73,7 @@ export default function CollectiblesPage() {
       </section>
 
       {/* Main Department Treatise */}
-      <section className="py-12 sm:py-20 lg:py-24 darbaar-container space-y-14 sm:space-y-20">
+      <section className="py-12 sm:py-20 lg:py-24 ravo-container space-y-14 sm:space-y-20">
         <div className="space-y-8 sm:space-y-12">
           <div className="space-y-4 pb-5 sm:pb-6">
             <div>
@@ -245,7 +245,7 @@ export default function CollectiblesPage() {
 
         {/* Advisory Action Section */}
         <div className="p-6 sm:p-12 bg-[#263A31] text-[#F7F5F0] text-center space-y-5 sm:space-y-6 max-w-3xl mx-auto rounded-xs">
-          <h2 className="text-xl sm:text-3xl font-serif text-white darbaar-balance">
+          <h2 className="text-xl sm:text-3xl font-serif text-white ravo-balance">
             Commission a Palace Heritage Consultation
           </h2>
           <p className="text-xs sm:text-sm text-[#EAE5DC]/80 font-light max-w-xl mx-auto leading-relaxed">
@@ -257,7 +257,7 @@ export default function CollectiblesPage() {
               onClick={() => openInquiryModal()}
               className="w-full sm:w-auto min-h-[44px] px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-medium text-[#111111] bg-[#C4AC79] hover:bg-white transition-colors"
             >
-              <span className="darbaar-text-roll" data-roll="Initiate Heritage Consultation">
+              <span className="ravo-text-roll" data-roll="Initiate Heritage Consultation">
                 <span>Initiate Heritage Consultation</span>
               </span>
             </button>

@@ -17,9 +17,9 @@ import {
   LogOut,
   ArrowUpRight,
 } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
+import { useRavo } from "@/features/context/RavoContext";
 import { CURRENCIES, SupportedCurrency } from "@/lib/currency";
-import { DarbaarCrest } from "@/components/DarbaarCrest";
+import { RavoCrest } from "@/components/RavoCrest";
 import { MagneticButton } from "@/components/motion";
 import { useReducedMotion } from "@/lib/motion";
 
@@ -87,7 +87,7 @@ export function Header() {
     toggleTheme,
     currentUser,
     logoutUser,
-  } = useDarbaar();
+  } = useRavo();
   const reducedMotion = useReducedMotion();
   const [currencyDropdownOpen, setCurrencyDropdownOpen] = useState(false);
   const [accountDropdownOpen, setAccountDropdownOpen] = useState(false);
@@ -191,7 +191,7 @@ export function Header() {
 
   // Body scroll lock, Lenis stop event, Escape key & focus trap for mobile drawer (<1024px)
   useEffect(() => {
-    window.dispatchEvent(new CustomEvent("darbaar:drawer", { detail: mobileMenuOpen }));
+    window.dispatchEvent(new CustomEvent("ravo:drawer", { detail: mobileMenuOpen }));
     if (!mobileMenuOpen) {
       document.body.style.overflow = "";
       return;
@@ -296,7 +296,7 @@ export function Header() {
       >
         {/* 1. Top Utility Row — Desktop (>=1024px) full controls; Mobile/Tablet single-line truncated tagline */}
         <div className="bg-[#263A31] text-[#F7F5F0] text-xs py-1.5 lg:py-2 border-b border-[#1B2A23]">
-          <div className="darbaar-container flex items-center justify-between gap-4">
+          <div className="ravo-container flex items-center justify-between gap-4">
             <div className="flex items-center space-x-2 text-[10px] lg:text-[11px] tracking-[0.2em] uppercase text-[#EAE5DC]/90 font-light min-w-0">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C4AC79] flex-shrink-0"></span>
               <span className="truncate">Where Heritage Meets Rarity</span>
@@ -472,7 +472,7 @@ export function Header() {
         </div>
 
         {/* 2. Main Editorial Header Bar */}
-        <div className="darbaar-container">
+        <div className="ravo-container">
           <div className="flex items-center justify-between h-16 sm:h-20 gap-4">
             {/* Left: Brand Crest & Typography */}
             <Link
@@ -480,7 +480,7 @@ export function Header() {
               className="group min-h-[46px] py-1 flex items-center space-x-2.5 sm:space-x-3 min-w-0 sm:flex-shrink-0"
             >
               <div className="relative p-0.5 rounded-sm bg-gradient-to-br from-[#C4AC79]/40 via-transparent to-[#A68A55]/20 flex-shrink-0">
-                <DarbaarCrest className="w-9 h-9 sm:w-10 sm:h-10 shadow-sm transition-transform" />
+                <RavoCrest className="w-9 h-9 sm:w-10 sm:h-10 shadow-sm transition-transform" />
               </div>
               <div className="flex flex-col items-start min-w-0">
                 <span className="text-lg sm:text-2xl font-serif tracking-[0.16em] sm:tracking-[0.22em] text-[#111111] font-normal group-hover:text-[#745B2D] transition-colors uppercase leading-tight whitespace-nowrap">
@@ -501,7 +501,7 @@ export function Header() {
               {/* 1. THE HOUSE */}
               <Link
                 href="/about"
-                className={`darbaar-gold-sweep text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-300 py-2 border-b-2 ${
+                className={`ravo-gold-sweep text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-300 py-2 border-b-2 ${
                   pathname === "/about"
                     ? "text-[#111111] border-[#A68A55] font-semibold"
                     : "text-[#5A5A5A] border-transparent hover:text-[#111111]"
@@ -539,7 +539,7 @@ export function Header() {
                       }, 20);
                     }
                   }}
-                  className={`darbaar-gold-sweep inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-300 py-2 border-b-2 ${
+                  className={`ravo-gold-sweep inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-300 py-2 border-b-2 ${
                     isCollectionsActive || activeDropdown === "collections"
                       ? "text-[#111111] border-[#A68A55] font-semibold"
                       : "text-[#5A5A5A] border-transparent hover:text-[#111111]"
@@ -632,7 +632,7 @@ export function Header() {
               {/* 3. PRIVATE SALES */}
               <Link
                 href="/private-sales"
-                className={`darbaar-gold-sweep text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-300 py-2 border-b-2 ${
+                className={`ravo-gold-sweep text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-300 py-2 border-b-2 ${
                   pathname === "/private-sales"
                     ? "text-[#111111] border-[#A68A55] font-semibold"
                     : "text-[#5A5A5A] border-transparent hover:text-[#111111]"
@@ -670,7 +670,7 @@ export function Header() {
                       }, 20);
                     }
                   }}
-                  className={`darbaar-gold-sweep inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-300 py-2 border-b-2 ${
+                  className={`ravo-gold-sweep inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-300 py-2 border-b-2 ${
                     isAdvisoryActive || activeDropdown === "advisory"
                       ? "text-[#111111] border-[#A68A55] font-semibold"
                       : "text-[#5A5A5A] border-transparent hover:text-[#111111]"
@@ -742,7 +742,7 @@ export function Header() {
                 <button
                   type="button"
                   onClick={() => openInquiryModal()}
-                  className="darbaar-gold-sweep min-h-[44px] inline-flex items-center justify-center px-4 xl:px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] border border-[#263A31] transition-colors duration-500 shadow-xs whitespace-nowrap"
+                  className="ravo-gold-sweep min-h-[44px] inline-flex items-center justify-center px-4 xl:px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] border border-[#263A31] transition-colors duration-500 shadow-xs whitespace-nowrap"
                 >
                   Private Advisory
                 </button>
@@ -777,7 +777,7 @@ export function Header() {
           {/* Drawer Header Bar */}
           <div className="flex items-center justify-between px-4 sm:px-6 h-16 border-b border-[#E5E5EA] bg-white flex-shrink-0">
             <div className="flex items-center space-x-2.5">
-              <DarbaarCrest className="w-8 h-8" />
+              <RavoCrest className="w-8 h-8" />
               <span className="text-lg font-serif tracking-[0.18em] uppercase text-[#111111]">
                 RAVO
               </span>

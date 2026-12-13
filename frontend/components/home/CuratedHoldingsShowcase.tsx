@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { ShieldCheck, Eye, ArrowRight, ArrowUpRight, Scale } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
+import { useRavo } from "@/features/context/RavoContext";
 import { CURRENCIES } from "@/lib/currency";
 import { LuxuryImage } from "@/components/LuxuryImage";
 import {
@@ -16,14 +16,14 @@ import {
 } from "@/components/motion";
 
 export function CuratedHoldingsShowcase() {
-  const { assets, formatRange, currency, openSpecimenModal, openInquiryModal } = useDarbaar();
+  const { assets, formatRange, currency, openSpecimenModal, openInquiryModal } = useRavo();
 
   // Take the primary curated specimens
   const specimens = assets.slice(0, 6);
 
   return (
     <section id="curated-specimens" className="py-20 sm:py-32 lg:py-36 bg-white border-b border-[#E5E5EA] overflow-x-hidden">
-      <div className="darbaar-container space-y-12 sm:space-y-14">
+      <div className="ravo-container space-y-12 sm:space-y-14">
         {/* Section Header */}
         <div className="space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
@@ -79,7 +79,7 @@ export function CuratedHoldingsShowcase() {
                   onClick={() => openInquiryModal()}
                   className="min-h-[44px] inline-flex items-center justify-center space-x-2 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] px-6 py-3 transition-colors"
                 >
-                  <span className="darbaar-text-roll" data-roll="Initiate Private Mandate">
+                  <span className="ravo-text-roll" data-roll="Initiate Private Mandate">
                     <span>Initiate Private Mandate</span>
                   </span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#C4AC79]" />
@@ -89,7 +89,7 @@ export function CuratedHoldingsShowcase() {
                 href="/sell"
                 className="min-h-[44px] inline-flex items-center justify-center space-x-2 text-xs uppercase tracking-[0.2em] font-medium text-[#263A31] bg-white border border-[#263A31] hover:bg-[#F7F5F0] px-6 py-3 transition-colors"
               >
-                <span className="darbaar-text-roll" data-roll="Consign an Heirloom">
+                <span className="ravo-text-roll" data-roll="Consign an Heirloom">
                   <span>Consign an Heirloom</span>
                 </span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -172,7 +172,7 @@ export function CuratedHoldingsShowcase() {
                         onClick={() => openInquiryModal(asset)}
                         className="w-full min-h-[44px] text-center py-2 text-[10px] uppercase tracking-[0.16em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors"
                       >
-                        <span className="darbaar-text-roll" data-roll="Inquire">
+                        <span className="ravo-text-roll" data-roll="Inquire">
                           <span>Inquire</span>
                         </span>
                       </button>
@@ -190,9 +190,9 @@ export function CuratedHoldingsShowcase() {
           <MagneticButton className="w-full sm:w-auto inline-block">
             <Link
               href="/marketplace"
-              className="darbaar-gold-sweep w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center space-x-2 px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors duration-500 shadow-sm"
+              className="ravo-gold-sweep w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center space-x-2 px-6 sm:px-8 py-3.5 text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] transition-colors duration-500 shadow-sm"
             >
-              <span className="darbaar-text-roll" data-roll="See what's coming">
+              <span className="ravo-text-roll" data-roll="See what's coming">
                 <span>See what&apos;s coming</span>
               </span>
               <ArrowRight className="w-3.5 h-3.5 text-[#C4AC79] flex-shrink-0" />

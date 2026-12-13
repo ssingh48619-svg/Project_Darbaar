@@ -4,9 +4,9 @@ import React, { useMemo, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import {
-  DARBAAR_EASE,
-  DARBAAR_MASK_EASE,
-  DARBAAR_REDUCED_DURATION,
+  RAVO_EASE,
+  RAVO_MASK_EASE,
+  RAVO_REDUCED_DURATION,
   ensureGsapPlugins,
   useReducedMotion,
 } from "@/lib/motion";
@@ -78,10 +78,10 @@ export function SplitText({
           { opacity: 0 },
           {
             opacity: 1,
-            duration: DARBAAR_REDUCED_DURATION,
+            duration: RAVO_REDUCED_DURATION,
             stagger: 0.04,
             delay,
-            ease: DARBAAR_EASE,
+            ease: RAVO_EASE,
             scrollTrigger: triggerOnScroll
               ? { trigger: el, start, once: true }
               : undefined,
@@ -99,7 +99,7 @@ export function SplitText({
           duration,
           delay,
           stagger: stagger ?? (mode === "lines" ? LINE_STAGGER : WORD_STAGGER),
-          ease: DARBAAR_MASK_EASE,
+          ease: RAVO_MASK_EASE,
           clearProps: "transform",
           scrollTrigger: triggerOnScroll
             ? { trigger: el, start, once: true }

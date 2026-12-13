@@ -7,7 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ensureGsapPlugins, useReducedMotion, scheduleScrollTriggerRefresh } from "@/lib/motion";
-import { useDarbaar } from "@/features/context/DarbaarContext";
+import { useRavo } from "@/features/context/RavoContext";
 
 // Tweakable SmoothScroll constants (Desktop >= 768px + pointer:fine only)
 const LENIS_LERP = 0.09;
@@ -16,7 +16,7 @@ const LENIS_WHEEL_MULTIPLIER = 0.92;
 export function SmoothScroll() {
   const pathname = usePathname();
   const reducedMotion = useReducedMotion();
-  const { specimenAsset, inquiryOpen, searchOpen } = useDarbaar();
+  const { specimenAsset, inquiryOpen, searchOpen } = useRavo();
   const lenisRef = useRef<Lenis | null>(null);
 
   useGSAP(
@@ -61,11 +61,11 @@ export function SmoothScroll() {
           if (open) lenis.stop();
           else lenis.start();
         };
-        window.addEventListener("darbaar:drawer", onDrawerToggle);
+        window.addEventListener("ravo:drawer", onDrawerToggle);
 
         return () => {
           window.removeEventListener("load", handleLoad);
-          window.removeEventListener("darbaar:drawer", onDrawerToggle);
+          window.removeEventListener("ravo:drawer", onDrawerToggle);
           gsap.ticker.remove(tick);
           lenis.off("scroll", ScrollTrigger.update);
           lenis.destroy();

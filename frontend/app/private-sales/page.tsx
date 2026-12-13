@@ -3,21 +3,21 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Lock } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
+import { useRavo } from "@/features/context/RavoContext";
 import { ESCROW_SETTLEMENT_DISCLOSURE } from "@/lib/disclosures";
 
 export default function PrivateSalesPage() {
-  const { openInquiryModal } = useDarbaar();
+  const { openInquiryModal } = useRavo();
 
   return (
     <div className="w-full bg-white min-h-screen">
       <section className="bg-[#263A31] text-white py-12 sm:py-20 lg:py-24 border-b border-[#1B2A23]">
-        <div className="darbaar-container">
+        <div className="ravo-container">
           <div className="max-w-3xl space-y-4">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#C4AC79] font-semibold block">
               Discreet Off-Market Advisory
             </span>
-            <h1 className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif font-normal leading-tight darbaar-balance">
+            <h1 className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif font-normal leading-tight ravo-balance">
               Private Treaty Sales
             </h1>
             <p className="text-sm sm:text-base text-[#EAE5DC]/80 font-light leading-relaxed max-w-[65ch]">
@@ -27,7 +27,7 @@ export default function PrivateSalesPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-20 darbaar-container space-y-10 sm:space-y-12">
+      <section className="py-12 sm:py-20 ravo-container space-y-10 sm:space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           <div className="min-w-0 p-6 sm:p-8 bg-[#F7F5F0] border border-[#E5E5EA] space-y-3">
             <div className="flex items-center justify-between gap-2">
@@ -36,7 +36,7 @@ export default function PrivateSalesPage() {
                 Currently Operational
               </span>
             </div>
-            <h2 className="text-xl font-serif text-[#111111] darbaar-balance">Targeted Acquisition Advisory</h2>
+            <h2 className="text-xl font-serif text-[#111111] ravo-balance">Targeted Acquisition Advisory</h2>
             <p className="text-xs text-[#686868] font-light leading-relaxed">
               Sourcing mandates for rare mechanical watches, Indian court miniatures, and heritage collectibles through private collector networks.
             </p>
@@ -49,7 +49,7 @@ export default function PrivateSalesPage() {
                 Currently Operational
               </span>
             </div>
-            <h2 className="text-xl font-serif text-[#111111] darbaar-balance">Seller Representation</h2>
+            <h2 className="text-xl font-serif text-[#111111] ravo-balance">Seller Representation</h2>
             <p className="text-xs text-[#686868] font-light leading-relaxed">
               Private introductions between consignors and prospective buyers under mutual non-disclosure agreements, avoiding public auction exposure.
             </p>
@@ -69,7 +69,7 @@ export default function PrivateSalesPage() {
                 Partner-Enabled
               </span>
             </div>
-            <h2 className="text-xl font-serif text-[#111111] darbaar-balance">Settlement Coordination</h2>
+            <h2 className="text-xl font-serif text-[#111111] ravo-balance">Settlement Coordination</h2>
             <p className="text-xs text-[#686868] font-light leading-relaxed">
               {ESCROW_SETTLEMENT_DISCLOSURE}
             </p>
@@ -77,7 +77,7 @@ export default function PrivateSalesPage() {
         </div>
 
         <div className="p-6 sm:p-12 bg-[#F7F5F0] border border-[#E5E5EA] text-center space-y-5 sm:space-y-6 max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-serif text-[#111111] darbaar-balance">
+          <h2 className="text-2xl sm:text-3xl font-serif text-[#111111] ravo-balance">
             Initiate a Confidential Sourcing or Consignment Mandate
           </h2>
           <p className="text-xs sm:text-sm text-[#686868] font-light max-w-xl mx-auto">

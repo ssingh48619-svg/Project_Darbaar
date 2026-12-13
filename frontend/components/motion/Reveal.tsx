@@ -4,9 +4,9 @@ import React, { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import {
-  DARBAAR_DURATION,
-  DARBAAR_EASE,
-  DARBAAR_REDUCED_DURATION,
+  RAVO_DURATION,
+  RAVO_EASE,
+  RAVO_REDUCED_DURATION,
   ensureGsapPlugins,
   useReducedMotion,
 } from "@/lib/motion";
@@ -51,9 +51,9 @@ export function Reveal({
           { opacity: 0 },
           {
             opacity: 1,
-            duration: DARBAAR_REDUCED_DURATION,
+            duration: RAVO_REDUCED_DURATION,
             delay,
-            ease: DARBAAR_EASE,
+            ease: RAVO_EASE,
             scrollTrigger: triggerOnScroll
               ? { trigger: el, start, once: true }
               : undefined,
@@ -74,9 +74,9 @@ export function Reveal({
           opacity: 1,
           x: 0,
           y: 0,
-          duration: duration || DARBAAR_DURATION,
+          duration: duration || RAVO_DURATION,
           delay,
-          ease: DARBAAR_EASE,
+          ease: RAVO_EASE,
           clearProps: "transform",
           scrollTrigger: triggerOnScroll
             ? { trigger: el, start, once: true }

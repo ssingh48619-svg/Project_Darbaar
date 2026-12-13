@@ -2,11 +2,11 @@
 
 import React, { useState } from "react";
 import { Mail, CheckCircle2, Shield } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
-import { darbaarApi } from "@/lib/api";
+import { useRavo } from "@/features/context/RavoContext";
+import { ravoApi } from "@/lib/api";
 
 export default function ContactPage() {
-  const { openInquiryModal } = useDarbaar();
+  const { openInquiryModal } = useRavo();
   const [submitted, setSubmitted] = useState(false);
   const [referenceNumber, setReferenceNumber] = useState("");
   const [formData, setFormData] = useState({
@@ -32,7 +32,7 @@ export default function ContactPage() {
     setErrorMessage("");
     try {
       setLoading(true);
-      const res = await darbaarApi.enquiries.create({
+      const res = await ravoApi.enquiries.create({
         fullName: formData.name.trim(),
         email: formData.email.trim(),
         assetTitle: "Private Viewing & Curatorial Consultation",
@@ -65,12 +65,12 @@ export default function ContactPage() {
   return (
     <div className="w-full bg-white min-h-screen">
       <section className="bg-[#F7F5F0] border-b border-[#E5E5EA] py-12 sm:py-20 lg:py-24">
-        <div className="darbaar-container">
+        <div className="ravo-container">
           <div className="max-w-3xl space-y-4">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#A68A55] font-semibold block">
               Private Communication
             </span>
-            <h1 className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif text-[#111111] font-normal leading-tight darbaar-balance">
+            <h1 className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif text-[#111111] font-normal leading-tight ravo-balance">
               Private Appointments & Inquiries
             </h1>
             <p className="text-sm sm:text-base text-[#686868] font-light leading-relaxed max-w-[65ch]">
@@ -80,7 +80,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-20 darbaar-container">
+      <section className="py-12 sm:py-20 ravo-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12">
           {/* Left Column: Direct Inquiries Form */}
           <div className="lg:col-span-7 min-w-0 bg-[#F7F5F0] p-5 sm:p-8 border border-[#E5E5EA]">

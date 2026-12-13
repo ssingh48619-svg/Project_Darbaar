@@ -17,8 +17,8 @@ import {
   AlertCircle,
   Info,
 } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
-import { darbaarApi } from "@/lib/api";
+import { useRavo } from "@/features/context/RavoContext";
+import { ravoApi } from "@/lib/api";
 import { normalizeAssetRecord } from "@/lib/assetMapper";
 import { CuratedAsset } from "@/lib/types";
 import { LuxuryImage } from "@/components/LuxuryImage";
@@ -34,7 +34,7 @@ export default function MarketplacePage() {
     openInquiryModal,
     savedAssetIds,
     toggleSavedAsset,
-  } = useDarbaar();
+  } = useRavo();
 
   // Server query states
   const [searchInput, setSearchInput] = useState("");
@@ -170,7 +170,7 @@ export default function MarketplacePage() {
         return;
       }
 
-      const res = await darbaarApi.assets.list({
+      const res = await ravoApi.assets.list({
         search: debouncedSearch || undefined,
         category: categoryFilter !== "all" ? categoryFilter : undefined,
         department: departmentFilter !== "all" ? departmentFilter : undefined,
@@ -262,7 +262,7 @@ export default function MarketplacePage() {
     <div className="w-full bg-[#FFFFFF] min-h-screen">
       {/* Editorial Header */}
       <section className="bg-[#263A31] text-white py-12 sm:py-20 border-b border-[#1B2A23]">
-        <div className="darbaar-container space-y-3">
+        <div className="ravo-container space-y-3">
           <div className="inline-flex items-center space-x-2 text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[#C4AC79] font-semibold">
             <Sparkles className="w-3.5 h-3.5 flex-shrink-0" />
             <span>Curated Advisory Catalogue</span>
@@ -271,7 +271,7 @@ export default function MarketplacePage() {
             as="h1"
             triggerOnScroll={false}
             lines={[{ text: "The RAVO Catalogue" }]}
-            className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif font-normal leading-tight darbaar-balance"
+            className="text-[clamp(1.85rem,4vw,3.15rem)] font-serif font-normal leading-tight ravo-balance"
           />
           <p className="text-xs sm:text-sm text-[#EAE5DC]/80 font-light max-w-2xl leading-relaxed">
             Browse available private listings and illustrative demonstration examples. Verification statuses reflect only recorded documentation—never default assumptions.
@@ -280,7 +280,7 @@ export default function MarketplacePage() {
       </section>
 
       {/* Main Filter & Catalogue Container */}
-      <section className="darbaar-container py-8 sm:py-12 space-y-6 sm:space-y-8">
+      <section className="ravo-container py-8 sm:py-12 space-y-6 sm:space-y-8">
         {/* Transparent Demonstration Banner when only Demonstration entries are active */}
         {catalogueMeta?.demoModeActive && (
           <div className="p-4 bg-[#F7F5F0] border-l-4 border-[#A68A55] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">

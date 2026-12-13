@@ -6,8 +6,8 @@ import { useGSAP } from "@gsap/react";
 import { UserCheck, FileCheck, SearchCode, Eye, ShieldCheck, FileKey } from "lucide-react";
 import { HairlineRule, Reveal, SplitLines } from "@/components/motion";
 import {
-  DARBAAR_EASE,
-  DARBAAR_REDUCED_DURATION,
+  RAVO_EASE,
+  RAVO_REDUCED_DURATION,
   ensureGsapPlugins,
   useReducedMotion,
 } from "@/lib/motion";
@@ -82,8 +82,8 @@ export function TrustIntegrity() {
             {
               opacity: 1,
               y: 0,
-              duration: reducedMotion ? DARBAAR_REDUCED_DURATION : 0.9,
-              ease: DARBAAR_EASE,
+              duration: reducedMotion ? RAVO_REDUCED_DURATION : 0.9,
+              ease: RAVO_EASE,
               clearProps: "transform",
               scrollTrigger: { trigger: row || container, start: "top 88%", once: true },
             }
@@ -127,7 +127,7 @@ export function TrustIntegrity() {
             x: 0,
             y: 0,
             duration: STEP_REVEAL_DURATION,
-            ease: DARBAAR_EASE,
+            ease: RAVO_EASE,
             clearProps: "transform",
             scrollTrigger: {
               trigger: row,
@@ -144,7 +144,7 @@ export function TrustIntegrity() {
             {
               scale: 1.25,
               duration: NODE_PULSE_DURATION * 0.5,
-              ease: DARBAAR_EASE,
+              ease: RAVO_EASE,
               yoyo: true,
               repeat: 1,
               clearProps: "transform",
@@ -165,7 +165,7 @@ export function TrustIntegrity() {
               scale: 2.0,
               opacity: 0,
               duration: NODE_PULSE_DURATION + 0.25,
-              ease: DARBAAR_EASE,
+              ease: RAVO_EASE,
               scrollTrigger: {
                 trigger: row,
                 start: "top 84%",
@@ -195,7 +195,7 @@ export function TrustIntegrity() {
       data-chamber="IV"
       className="py-20 sm:py-32 lg:py-36 bg-[#FFFFFF] border-b border-[#E5E5EA] overflow-x-hidden"
     >
-      <div className="darbaar-container">
+      <div className="ravo-container">
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-20">
           <Reveal direction="up" duration={0.9}>
             <span className="text-xs uppercase tracking-[0.25em] text-[#8C7243] font-semibold block">

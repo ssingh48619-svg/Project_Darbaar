@@ -1,11 +1,11 @@
 import React from "react";
 
-interface DarbaarCrestProps {
+interface RavoCrestProps {
   className?: string;
   size?: number;
 }
 
-export function RavoCrest({ className = "w-8 h-8", size }: DarbaarCrestProps) {
+export function RavoCrest({ className = "w-8 h-8", size }: RavoCrestProps) {
   const sizeStyle = size ? { width: `${size}px`, height: `${size}px` } : undefined;
 
   return (
@@ -179,4 +179,3 @@ export function RavoCrest({ className = "w-8 h-8", size }: DarbaarCrestProps) {
   );
 }
 
-export const DarbaarCrest = RavoCrest;

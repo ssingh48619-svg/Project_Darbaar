@@ -9,7 +9,7 @@ export function FilmGrain() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-50 pointer-events-none darbaar-film-grain"
+      className="fixed inset-0 z-50 pointer-events-none ravo-film-grain"
       style={{ opacity: GRAIN_OPACITY }}
     />
   );

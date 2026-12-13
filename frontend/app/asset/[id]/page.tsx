@@ -17,8 +17,8 @@ import {
   Info,
   AlertCircle,
 } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
-import { darbaarApi } from "@/lib/api";
+import { useRavo } from "@/features/context/RavoContext";
+import { ravoApi } from "@/lib/api";
 import { normalizeAssetRecord } from "@/lib/assetMapper";
 import { CuratedAsset } from "@/lib/types";
 import { LuxuryImage } from "@/components/LuxuryImage";
@@ -35,7 +35,7 @@ export default function AssetDetailPage() {
     openInquiryModal,
     savedAssetIds,
     toggleSavedAsset,
-  } = useDarbaar();
+  } = useRavo();
 
   const [asset, setAsset] = useState<CuratedAsset | null>(null);
   const [relatedAssets, setRelatedAssets] = useState<CuratedAsset[]>([]);
@@ -60,7 +60,7 @@ export default function AssetDetailPage() {
       setFetchError("");
       setActiveImageIndex(0);
 
-      const res = await darbaarApi.assets.getById(slugOrId);
+      const res = await ravoApi.assets.getById(slugOrId);
       if (!res?.success || !res.asset) {
         setNotFoundError(true);
         setAsset(null);
@@ -71,7 +71,7 @@ export default function AssetDetailPage() {
       setAsset(normalized);
 
       // Load related assets cleanly from backend endpoint
-      darbaarApi.assets
+      ravoApi.assets
         .getRelated(slugOrId)
         .then((relRes) => {
           if (relRes?.success && Array.isArray(relRes.relatedAssets)) {
@@ -99,7 +99,7 @@ export default function AssetDetailPage() {
 
   if (loading) {
     return (
-      <div className="darbaar-container py-16 space-y-8" aria-busy="true">
+      <div className="ravo-container py-16 space-y-8" aria-busy="true">
         <div className="h-6 bg-[#EAE5DC] w-48 animate-pulse" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-7 h-[420px] bg-[#F7F5F0] border border-[#E5E5EA] animate-pulse" />
@@ -115,7 +115,7 @@ export default function AssetDetailPage() {
 
   if (fetchError) {
     return (
-      <div className="darbaar-container py-24 max-w-2xl text-center space-y-4">
+      <div className="ravo-container py-24 max-w-2xl text-center space-y-4">
         <AlertCircle className="w-8 h-8 text-red-700 mx-auto" />
         <h1 className="text-2xl font-serif text-[#111111]">Unable to Load Asset Record</h1>
         <p className="text-xs text-[#686868]">{fetchError}</p>
@@ -140,7 +140,7 @@ export default function AssetDetailPage() {
 
   if (notFoundError || !asset) {
     return (
-      <div className="py-24 darbaar-container max-w-2xl text-center space-y-4">
+      <div className="py-24 ravo-container max-w-2xl text-center space-y-4">
         <span className="text-[10px] uppercase tracking-[0.25em] text-[#A68A55] font-semibold block">
           404 • Catalogue Entry Not Found
         </span>
@@ -177,7 +177,7 @@ export default function AssetDetailPage() {
     <div className="w-full bg-white min-h-screen">
       {/* Back Breadcrumb Bar */}
       <div className="border-b border-[#E5E5EA] bg-[#F7F5F0] py-3.5 sm:py-4">
-        <div className="darbaar-container flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="ravo-container flex flex-wrap items-center justify-between gap-2 text-xs">
           <Link
             href="/marketplace"
             className="min-h-[40px] inline-flex items-center space-x-1.5 text-[#686868] hover:text-[#111111] transition-colors"
@@ -196,7 +196,7 @@ export default function AssetDetailPage() {
       {/* Prominent Demonstration Banner when applicable */}
       {asset.isDemonstration && (
         <div className="bg-[#111111] text-[#F7F5F0] border-b border-[#C4AC79]/40">
-          <div className="darbaar-container py-3 flex items-center space-x-2.5 text-xs">
+          <div className="ravo-container py-3 flex items-center space-x-2.5 text-xs">
             <Info className="w-4 h-4 text-[#C4AC79] flex-shrink-0" />
             <span>
               <strong className="text-[#C4AC79] uppercase tracking-wider mr-1.5">
@@ -209,7 +209,7 @@ export default function AssetDetailPage() {
       )}
 
       {/* Main Asset Detail Layout */}
-      <div className="darbaar-container py-8 sm:py-12 lg:py-16 space-y-16">
+      <div className="ravo-container py-8 sm:py-12 lg:py-16 space-y-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
           {/* Left Column: Visual Gallery & Descriptions */}
           <div className="lg:col-span-7 space-y-5">

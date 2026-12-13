@@ -4,7 +4,7 @@ import React, { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Sparkles, ChevronRight } from "lucide-react";
-import { useDarbaar } from "@/features/context/DarbaarContext";
+import { useRavo } from "@/features/context/RavoContext";
 import { LuxuryImage } from "@/components/LuxuryImage";
 import {
   CountUp,
@@ -14,7 +14,7 @@ import {
   Reveal,
   SplitLines,
 } from "@/components/motion";
-import { DARBAAR_APERTURE_DURATION, DARBAAR_EASE, ensureGsapPlugins, useReducedMotion } from "@/lib/motion";
+import { RAVO_APERTURE_DURATION, RAVO_EASE, ensureGsapPlugins, useReducedMotion } from "@/lib/motion";
 
 // Tweakable Hero Motion Constants
 const HERO_H1_STAGGER = 0.11;
@@ -28,7 +28,7 @@ const WATCH_PARALLAX_FROM_Y = 8;
 const WATCH_PARALLAX_TO_Y = -12;
 
 export function Hero() {
-  const { openInquiryModal } = useDarbaar();
+  const { openInquiryModal } = useRavo();
   const sectionRef = useRef<HTMLElement>(null);
   const palaceFrameRef = useRef<HTMLDivElement>(null);
   const palaceScaleRef = useRef<HTMLDivElement>(null);
@@ -49,8 +49,8 @@ export function Hero() {
           { clipPath: "inset(10% 10% 10% 10%)" },
           {
             clipPath: "inset(0% 0% 0% 0%)",
-            duration: DARBAAR_APERTURE_DURATION,
-            ease: DARBAAR_EASE,
+            duration: RAVO_APERTURE_DURATION,
+            ease: RAVO_EASE,
             clearProps: "clipPath",
           }
         );
@@ -59,8 +59,8 @@ export function Hero() {
           { scale: PALACE_INITIAL_SCALE },
           {
             scale: 1,
-            duration: DARBAAR_APERTURE_DURATION + 0.1,
-            ease: DARBAAR_EASE,
+            duration: RAVO_APERTURE_DURATION + 0.1,
+            ease: RAVO_EASE,
             clearProps: "transform",
           }
         );
@@ -87,7 +87,7 @@ export function Hero() {
       {/* Decorative Subtle Royal Watermark Texture / Framing */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#263A31_1px,transparent_1px)] [background-size:24px_24px]"></div>
 
-      <div className="darbaar-container w-full py-12 sm:py-20 lg:py-28">
+      <div className="ravo-container w-full py-12 sm:py-20 lg:py-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 lg:gap-16 items-center">
           {/* Left Text / Editorial Content */}
           <div className="lg:col-span-6 min-w-0 space-y-6 sm:space-y-8">
@@ -143,9 +143,9 @@ export function Hero() {
                   <button
                     type="button"
                     onClick={scrollToCollection}
-                    className="darbaar-gold-sweep w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center px-7 sm:px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] border border-[#263A31] shadow-sm hover:shadow transition-colors duration-500 group"
+                    className="ravo-gold-sweep w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center px-7 sm:px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-white bg-[#263A31] hover:bg-[#1B2A23] border border-[#263A31] shadow-sm hover:shadow transition-colors duration-500 group"
                   >
-                    <span className="darbaar-text-roll" data-roll="Curatorial Disciplines">
+                    <span className="ravo-text-roll" data-roll="Curatorial Disciplines">
                       <span>Curatorial Disciplines</span>
                     </span>
                     <ChevronRight className="w-3.5 h-3.5 ml-2 group-hover:translate-x-1 transition-transform duration-500" />
@@ -156,9 +156,9 @@ export function Hero() {
                   <button
                     type="button"
                     onClick={() => openInquiryModal()}
-                    className="darbaar-gold-sweep w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center px-7 sm:px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-[#111111] bg-white hover:bg-[#F7F5F0] border border-[#E5E5EA] transition-colors duration-500"
+                    className="ravo-gold-sweep w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center px-7 sm:px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-[#111111] bg-white hover:bg-[#F7F5F0] border border-[#E5E5EA] transition-colors duration-500"
                   >
-                    <span className="darbaar-text-roll" data-roll="Request Private Advisory">
+                    <span className="ravo-text-roll" data-roll="Request Private Advisory">
                       <span>Request Private Advisory</span>
                     </span>
                   </button>
