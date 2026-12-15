@@ -85,7 +85,7 @@ export function getAllowedOrigins(): string[] {
     .map((o) => o.trim())
     .filter(Boolean);
 
-  const productionDefaults = ["https://project-darbaar.vercel.app"];
+  const productionDefaults = ["https://ravo-house.vercel.app"];
   if (isProductionEnv()) {
     return Array.from(new Set([...productionDefaults, ...configured]));
   }

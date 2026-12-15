@@ -32,7 +32,7 @@ import {
   ArchivalScrollIndex,
 } from "@/components/motion";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://project-darbaar.vercel.app";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ravo-house.vercel.app";
 
 export const viewport: Viewport = {
   width: "device-width",

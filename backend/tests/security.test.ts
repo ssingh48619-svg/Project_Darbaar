@@ -16,7 +16,7 @@ process.env.COOKIE_SECRET = "test-suite-strong-cookie-secret-2026";
 process.env.RATE_LIMIT_AUTH_MAX = "5";
 process.env.RATE_LIMIT_OTP_MAX = "5";
 process.env.RATE_LIMIT_ENQUIRY_MAX = "5";
-process.env.CORS_ORIGIN = "http://localhost:3001,https://project-darbaar.vercel.app";
+process.env.CORS_ORIGIN = "http://localhost:3001,https://ravo-house.vercel.app";
 
 const { createApp } = require("../src/app");
 const { validateProductionEnv, getJwtSecret } = require("../src/config/env");
@@ -400,12 +400,12 @@ describe("RAVO Phase A Security & Data Integrity Suite", () => {
     assert.equal(blocked.headers.get("access-control-allow-origin"), null);
 
     const allowed = await apiRequest("/api/health", {
-      headers: { Origin: "https://project-darbaar.vercel.app" },
+      headers: { Origin: "https://ravo-house.vercel.app" },
     });
     assert.equal(allowed.status, 200);
     assert.equal(
       allowed.headers.get("access-control-allow-origin"),
-      "https://project-darbaar.vercel.app"
+      "https://ravo-house.vercel.app"
     );
   });
 

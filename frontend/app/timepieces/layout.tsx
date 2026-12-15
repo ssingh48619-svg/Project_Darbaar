@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://project-darbaar.vercel.app";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ravo-house.vercel.app";
 
 const PAGE_TITLE = "Rare Timepieces & Haute Horlogerie | RAVO";
 const PAGE_DESCRIPTION =

@@ -479,7 +479,7 @@ export async function forgotPassword(req: Request, res: Response): Promise<void>
 
     const frontendUrl =
       process.env.CORS_ORIGIN?.split(",")[0]?.trim() ||
-      (isProductionEnv() ? "https://project-darbaar.vercel.app" : "http://localhost:3000");
+      (isProductionEnv() ? "https://ravo-house.vercel.app" : "http://localhost:3000");
 
     const resetUrl = `${frontendUrl}/login?resetToken=${encodeURIComponent(
       rawToken

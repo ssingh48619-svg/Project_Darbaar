@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://project-darbaar.vercel.app";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ravo-house.vercel.app";
 
 function getBackendBaseUrl(): string {
   const configured = process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/+$/, "");
